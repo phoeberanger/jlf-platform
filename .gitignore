@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+Icon?
+# Python
+__pycache__/
+*.pyc
+.venv/
+# Build artefacts (deployment zips are built, never committed)
+*.zip
+# Secrets and local config: never commit
+.env
+*.pem
+*accessKeys*.csv
+rootkey*.csv

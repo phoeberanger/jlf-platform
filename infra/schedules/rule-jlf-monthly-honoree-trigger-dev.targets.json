@@ -1,0 +1,9 @@
+{
+    "Targets": [
+        {
+            "Id": "honoree-workflow-target",
+            "Arn": "arn:aws:states:us-east-1:123456789012:stateMachine:jlf-honoree-workflow-dev",
+            "RoleArn": "arn:aws:iam::123456789012:role/jlf-eventbridge-stepfunctions-role"
+        }
+    ]
+}

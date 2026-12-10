@@ -1,0 +1,48 @@
+{
+  "Comment": "JLF monthly honoree selection workflow with human approval gate",
+  "StartAt": "GenerateHonoreeList",
+  "States": {
+    "GenerateHonoreeList": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke.waitForTaskToken",
+      "Parameters": {
+        "FunctionName": "arn:aws:lambda:us-east-1:123456789012:function:jlf-honoree-generator-dev",
+        "Payload": {
+          "task_token.$": "$$.Task.Token"
+        }
+      },
+      "TimeoutSeconds": 604800,
+      "Next": "ApproveHonorees",
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "Next": "WorkflowFailed"
+        }
+      ]
+    },
+    "ApproveHonorees": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "arn:aws:lambda:us-east-1:123456789012:function:jlf-honoree-approver-dev",
+        "Payload.$": "$"
+      },
+      "Next": "WorkflowComplete",
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "Next": "WorkflowFailed"
+        }
+      ]
+    },
+    "WorkflowComplete": {
+      "Type": "Succeed"
+    },
+    "WorkflowFailed": {
+      "Type": "Fail",
+      "Error": "WorkflowFailed",
+      "Cause": "An error occurred in the honoree workflow"
+    }
+  }
+}
+

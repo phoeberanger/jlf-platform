@@ -1,0 +1,9 @@
+{
+    "Name": "jlf-monthly-honoree-trigger-dev",
+    "Arn": "arn:aws:events:us-east-1:123456789012:rule/jlf-monthly-honoree-trigger-dev",
+    "ScheduleExpression": "cron(0 6 1 * ? *)",
+    "State": "ENABLED",
+    "Description": "Triggers monthly honoree selection on the 1st of each month at 6AM Jamaica time",
+    "EventBusName": "default",
+    "CreatedBy": "123456789012"
+}
