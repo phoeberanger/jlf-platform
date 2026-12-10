@@ -1,0 +1,4 @@
+# Tools for local runs and CI. Production Lambdas do not use this file.
+dbt-core~=1.11.0
+dbt-duckdb~=1.10.0
+ruff~=0.8.0
