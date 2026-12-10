@@ -257,3 +257,40 @@ tr:last-child td { border-bottom: none; }
   grid-template-columns: 1fr 1fr 1fr 1fr;
   gap: 0;
 }
+
+/* ─── DEMO BANNER AND AI CAPTION (added 2026-12-10) ─────────── */
+/* The banner tells visitors the site is a pre-launch demonstration.
+   The caption under the hero buttons labels the AI-generated hero image. Both serve the
+   transparency promise: nothing illustrative is presented as real. */
+.demo-banner {
+  /* Fixed badge, outside the page flow: it never shifts the layout,
+     so scroll animations measure the same positions as before. */
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 1000;
+  max-width: 300px;
+  background: rgba(29, 58, 40, 0.92);
+  color: #f4ecd8;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  padding: 8px 12px;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  pointer-events: none;  /* never blocks a click on the page underneath */
+}
+@media (max-width: 640px) {
+  .demo-banner { left: 8px; right: 8px; bottom: 8px; max-width: none; text-align: center; }
+}
+
+/* AI image disclosure, under the hero buttons. In the normal flow,
+   not positioned over the image, so the hero animation is unaffected. */
+.ai-caption {
+  margin: 16px 0 0;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.6);
+}

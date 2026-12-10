@@ -14,7 +14,7 @@ I had the idea for JLF years ago, long before I had the technical skills to buil
 The goal is change at a systemic level, not a one-off campaign. This repository holds the data platform that makes that possible. It turns each of these aims into something anyone can measure and check: who read, how consistently, who was recognised, and where the money went.
 
 > **Status: built, paused before launch.**
-> The platform ran end to end on AWS in a development environment from February to July 2026. The programme launches in 2027. To keep running cost near zero until launch, the operational database is kept as an encrypted snapshot and all schedules are disabled.
+> The platform ran end to end on AWS in a development environment from February to July 2026. The launch date is to be announced. To keep running cost near zero until launch, the operational database is kept as an encrypted snapshot and all schedules are disabled.
 >
 > **All names in this repository are fictional demonstration data.** No real child's data is stored here.
 
