@@ -436,29 +436,29 @@
       <span class="safeguard-status status-live"><span class="status-dot"></span>Live · Enforced</span>
     </div>
     <div class="safeguard-body">
-      <p class="prose" style="margin-bottom:28px;">The Bronze layer in S3 has Object Lock enabled. Every event — every session, every consent record, every withdrawal — is written once and locked. Not even the system administrator can delete a Bronze record. This is the audit trail that makes the programme's claims verifiable.</p>
+      <p class="prose" style="margin-bottom:28px;">The Bronze layer in S3 has Object Lock enabled. Every session event is written once and kept for seven years. Ordinary users cannot change or delete a Bronze record. Only an administrator with a specific bypass permission can, so that a guardian's request to erase a child's data can still be honoured. This is the audit trail that makes the programme's claims verifiable.</p>
       <div class="rule-list">
         <div class="rule-item">
           <svg class="rule-icon rule-icon-live" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
           <div>
             <div class="rule-title">S3 Object Lock on the Bronze layer</div>
-            <div class="rule-desc">Every raw event written to S3 is locked in COMPLIANCE mode. Compliance mode means the lock cannot be overridden by any IAM user, including the account root. The record exists for the retention period regardless of what happens to the operational database.</div>
+            <div class="rule-desc">Every raw event written to S3 is locked in Governance mode for seven years. Ordinary users cannot delete or overwrite it. Only an administrator with the bypass permission can, and the request must say so explicitly. Compliance mode was rejected because it would make erasure impossible. The record exists regardless of what happens to the operational database.</div>
             <span class="rule-tag tag-live">Live · jlf-data-bronze-dev</span>
           </div>
         </div>
         <div class="rule-item">
           <svg class="rule-icon rule-icon-live" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
           <div>
-            <div class="rule-title">Dual-write on every event</div>
-            <div class="rule-desc">Every session check-in, checkout, and reading log is written to both PostgreSQL and S3 simultaneously by the Lambda function. If the database is ever lost or corrupted, the complete event history can be reconstructed from S3.</div>
-            <span class="rule-tag tag-live">Live · Lambda dual-write</span>
+            <div class="rule-title">Outbox on every session event</div>
+            <div class="rule-desc">Every check-in and checkout is committed to PostgreSQL together with an outbox row, in one transaction. A relay worker then sends each event to S3 through SQS. If the database is ever lost or corrupted, the complete session history can be rebuilt from S3.</div>
+            <span class="rule-tag tag-live">Built · Outbox pattern</span>
           </div>
         </div>
         <div class="rule-item">
           <svg class="rule-icon rule-icon-live" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
           <div>
             <div class="rule-title">Consent withdrawals are appended, not deleted</div>
-            <div class="rule-desc">When a guardian withdraws consent, the withdrawal event is written as a new record. The original consent record is not removed — both exist, with timestamps. The child's profile is anonymised at the operational layer, but the event history is intact in the audit trail.</div>
+            <div class="rule-desc">When a guardian withdraws consent, the withdrawal event is written as a new record. The original consent record is not removed. Both exist, with timestamps. The child's profile is anonymised at the operational layer, but the event history is intact in the audit trail.</div>
             <span class="rule-tag tag-blocker">Consent module required</span>
           </div>
         </div>

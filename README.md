@@ -144,6 +144,10 @@ The script generates a five-month programme season (14 fictional branches, about
 
 The synthetic season contains planted cases with known correct outcomes: a repeat honouree, a tie, a child on an age-bracket boundary, and one case for each anomaly signal. Golden tests in `dbt/tests/synthetic/` check each outcome. In production the same models run unchanged on Athena; the macros in `dbt/macros/cross_engine.sql` handle the differences between the two engines.
 
+## Architecture decisions
+
+The main design choices are recorded as short ADRs in [`docs/adr/`](docs/adr/README.md): why PostgreSQL, why the outbox, why Object Lock runs in Governance mode, why one dbt codebase runs on two engines, why a human approves every honouree, and what changed after the December 2026 audit.
+
 ## Image credits
 
 Some images on the public site are AI-generated and are labelled on the site. See [`CREDITS.md`](CREDITS.md).
