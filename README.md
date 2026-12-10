@@ -119,6 +119,8 @@ Health models (`rpt_bronze_health_daily`, `rpt_silver_health_daily`) report pipe
 - **Public display rule.** Children appear publicly as first initial, surname, parish and age only. A first name is never shown.
 - **Policy acknowledgement.** Librarians acknowledge the safeguarding policy at every login. Changing the policy version forces everyone to acknowledge it again.
 - **Authenticated capture.** Every event carries a librarian identity from Cognito, verified at the API Gateway before any code runs.
+- **Consent and anonymisation.** Recognition consent is recorded for each child. Anonymisation removes a child's personal data and excludes them from every API query.
+- **Known limitation.** The monthly ranking does not yet check recognition consent, because the Bronze child record does not carry the consent flag. Adding it is the next safeguarding change.
 - **No real child data in this repository.** All names are fictional.
 
 ## Running cost
