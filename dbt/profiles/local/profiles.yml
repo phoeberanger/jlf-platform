@@ -1,0 +1,12 @@
+# Local and CI profile: DuckDB, reading synthetic Bronze files.
+# Used only when DBT_PROFILES_DIR points here (scripts/run_local.sh does this).
+# Production uses the Athena profile in ~/.dbt/profiles.yml, which is never committed.
+jlf_silver:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('JLF_DUCKDB_PATH', '../synthetic_data/jlf_local.duckdb') }}"
+      threads: 4
+      settings:
+        TimeZone: UTC   # timestamps parse to UTC, matching Athena

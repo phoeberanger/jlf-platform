@@ -14,8 +14,9 @@ typed as (
         payload.librarian_id                               as librarian_id,
 
         -- timestamps (Athena)
-        cast(from_iso8601_timestamp(payload.checked_in_at) as timestamp)      as checked_in_at,
-        cast(from_iso8601_timestamp(payload.checked_out_at) as timestamp)     as checked_out_at,
+        -- Parsing is engine-specific; the macro emits the original Athena SQL on Athena.
+        {{ jlf_parse_iso_ts('payload.checked_in_at') }}      as checked_in_at,
+        {{ jlf_parse_iso_ts('payload.checked_out_at') }}     as checked_out_at,
 
         -- metrics
         cast(payload.minutes_read as integer)               as minutes_read,

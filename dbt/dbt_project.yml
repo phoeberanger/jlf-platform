@@ -6,6 +6,9 @@ profile: 'jlf_silver'
 
 model-paths: ["models"]
 test-paths: ["tests"]
+# Synthetic runs point this at their own fictional branch list
+# (scripts/run_local.sh sets JLF_SEED_PATH). Production uses seeds/.
+seed-paths: ["{{ env_var('JLF_SEED_PATH', 'seeds') }}"]
 
 models:
   jlf_silver:

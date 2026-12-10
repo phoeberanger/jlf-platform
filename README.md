@@ -132,7 +132,17 @@ Health models (`rpt_bronze_health_daily`, `rpt_silver_health_daily`) report pipe
 
 ## Running it yourself
 
-Running the full platform today requires the AWS resources above. A local mode with a synthetic data generator is in progress, so that the dbt models and tests can run without an AWS account.
+The data pipeline runs locally on synthetic data. No AWS account is needed.
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install "dbt-core~=1.11.0" "dbt-duckdb~=1.10.0"
+scripts/run_local.sh
+```
+
+The script generates a five-month programme season (14 fictional branches, about 200 children) in the same file layout as S3 Bronze. It then builds every model on DuckDB and runs every test.
+
+The synthetic season contains planted cases with known correct outcomes: a repeat honouree, a tie, a child on an age-bracket boundary, and one case for each anomaly signal. Golden tests in `dbt/tests/synthetic/` check each outcome. In production the same models run unchanged on Athena; the macros in `dbt/macros/cross_engine.sql` handle the differences between the two engines.
 
 ## Image credits
 

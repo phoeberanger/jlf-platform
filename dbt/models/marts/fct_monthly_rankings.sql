@@ -16,6 +16,9 @@
 --      (parish_rank = 1 AND repeat_eligible) found no honouree for that group.
 -- The fix decides eligibility first (one row per child per month), then ranks
 -- eligible children above ineligible ones, with deterministic tie-breakers.
+--
+-- Age and month arithmetic use cross-engine macros (macros/cross_engine.sql).
+-- On Athena they emit the same SQL as before.
 
 with scores as (
     select * from {{ ref('fct_monthly_scores') }}
@@ -26,12 +29,10 @@ bracketed as (
         s.*,
         case
             when cast(date_of_birth as date) is null then 'Unknown'
-            when date_diff('year',
-                cast(date_of_birth as date),
-                cast(date_trunc('month', score_month) as date)) < 6 then null
-            when date_diff('year',
-                cast(date_of_birth as date),
-                cast(date_trunc('month', score_month) as date)) <= 11 then 'Primary'
+            when {{ jlf_years_between('cast(date_of_birth as date)',
+                                      "cast(date_trunc('month', score_month) as date)") }} < 6 then null
+            when {{ jlf_years_between('cast(date_of_birth as date)',
+                                      "cast(date_trunc('month', score_month) as date)") }} <= 11 then 'Primary'
             else 'Secondary'
         end as age_bracket
     from scores s
@@ -60,8 +61,8 @@ eligibility as (
     left join prior_honorees h
         on  h.child_id = cast(b.child_id as varchar)
         and h.honoree_month between
-                date_add('month', -3, cast(b.score_month as date))
-            and date_add('month', -1, cast(b.score_month as date))
+                {{ jlf_add_months('cast(b.score_month as date)', -3) }}
+            and {{ jlf_add_months('cast(b.score_month as date)', -1) }}
     group by b.child_id, b.score_month
 ),
 

@@ -15,7 +15,8 @@ exploded as (
     select
         b.book_title,
         b.book_genre,
-        to_hex(md5(to_utf8(lower(coalesce(nullif(trim(b.book_title), ''), 'unknown'))))) as book_key
+        -- MD5 is engine-specific; the macro emits the original Athena SQL on Athena.
+        {{ jlf_md5_hex("lower(coalesce(nullif(trim(b.book_title), ''), 'unknown'))") }} as book_key
     from sessions s
     cross join unnest(s.books) as t(b)
     where nullif(trim(b.book_title), '') is not null

@@ -17,6 +17,6 @@ where r.repeat_eligible = false
       from honours h
       where h.child_id = cast(r.child_id as varchar)
         and h.honoree_month between
-                date_add('month', -3, cast(r.score_month as date))
-            and date_add('month', -1, cast(r.score_month as date))
+                {{ jlf_add_months('cast(r.score_month as date)', -3) }}
+            and {{ jlf_add_months('cast(r.score_month as date)', -1) }}
   )

@@ -6,7 +6,8 @@ with sessions as (
         coalesce(s.parish, e.parish)                            as parish,
         coalesce(s.date_of_birth, cast(e.date_of_birth as varchar)) as date_of_birth,
         date_trunc('month', s.checked_in_at)                    as score_month,
-        date(s.checked_in_at)                                   as session_date,
+        -- cast(... as date) replaces date(...): same result on Athena, and it also runs on DuckDB
+        cast(s.checked_in_at as date)                           as session_date,
         s.session_id,
         s.checked_out_at
     from {{ ref('stg_checkouts') }} s

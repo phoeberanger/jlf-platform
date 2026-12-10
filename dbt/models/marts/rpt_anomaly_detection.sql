@@ -34,6 +34,10 @@
   top_child_sessions  sessions from that child (CONCENTRATION only)
   top_child_pct       share of branch sessions from that child
   notes               human-readable description of the flag
+  Date handling uses cross-engine macros (macros/cross_engine.sql). On Athena
+  they emit the original SQL. The reference date is current_date unless the
+  var anomaly_as_of is set, which synthetic runs use to test SILENCE on
+  historical data.
 */
 
 with daily_counts as (
@@ -125,7 +129,7 @@ active_branches as (
         branch_name,
         parish
     from daily_counts
-    where partition_dt >= cast(date_format(date_add('day', -28, current_date), '%Y-%m-%d') as varchar)
+    where partition_dt >= {{ jlf_date_str_days_before(28) }}
 ),
 
 silence_candidates as (
@@ -164,7 +168,7 @@ silence as (
         and sc.branch_id    = dc.branch_id
     where dc.branch_id is null
       -- only flag recent silences to avoid noise from historical gaps
-      and sc.partition_dt >= cast(date_format(date_add('day', -7, current_date), '%Y-%m-%d') as varchar)
+      and sc.partition_dt >= {{ jlf_date_str_days_before(7) }}
 ),
 
 -- Signal 3: child concentration
@@ -248,6 +252,6 @@ select
     top_child_sessions,
     top_child_pct,
     notes,
-    cast(date_format(now(), '%Y-%m-%d %H:%i:%s') as varchar) as flagged_at
+    {{ jlf_now_str() }} as flagged_at
 from all_flags
 order by partition_dt desc, flag_type, branch_name

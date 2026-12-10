@@ -1,9 +1,15 @@
 version: 2
 
+# On Athena these sources are Glue tables over S3 Bronze.
+# On DuckDB (local runs and CI) the same names read synthetic Bronze files,
+# laid out exactly like S3. The explicit column types below mirror the Glue
+# table definitions, so a field missing from a file still appears as NULL,
+# as it does on Athena. The path comes from the var bronze_path.
+
 sources:
   - name: bronze
-    database: AwsDataCatalog
-    schema: jlf_bronze
+    database: "{{ 'AwsDataCatalog' if target.type == 'athena' else target.database }}"
+    schema: "{{ 'jlf_bronze' if target.type == 'athena' else 'main' }}"
     freshness:
       warn_after: {count: 1, period: day}
       error_after: {count: 2, period: day}
@@ -11,7 +17,27 @@ sources:
     tables:
       - name: bronze_checkouts_raw
         description: "Raw checkout and checkin events from S3 Bronze layer"
+        meta:
+          formatter: oldstyle  # braces in the column spec are literal, not placeholders
+          external_location: >-
+            read_json('{{ var("bronze_path", "../synthetic_data/bronze") }}/event_type=*/dt=*/*.json',
+              columns={
+                'envelope': 'STRUCT(event_id VARCHAR, event_type VARCHAR, source_system VARCHAR, partition_date VARCHAR, schema_version VARCHAR, event_timestamp VARCHAR)',
+                'payload': 'STRUCT(session_id VARCHAR, child_id VARCHAR, branch_id VARCHAR, librarian_id VARCHAR, client_id VARCHAR, checked_in_at VARCHAR, checked_out_at VARCHAR, minutes_read INTEGER, auto_checkout BOOLEAN, parish VARCHAR, date_of_birth VARCHAR, books STRUCT(book_title VARCHAR, book_genre VARCHAR, notes VARCHAR)[])'
+              },
+              hive_partitioning=true,
+              hive_types_autocast=false)
       - name: children_dim
         description: "Child dimension written by Lambda on registration. One JSON file per child."
+        meta:
+          formatter: oldstyle  # braces in the column spec are literal, not placeholders
+          external_location: >-
+            read_json('{{ var("bronze_path", "../synthetic_data/bronze") }}/children_dim/*.json',
+              columns={'child_id': 'VARCHAR', 'parish': 'VARCHAR', 'date_of_birth': 'VARCHAR'})
       - name: monthly_honorees
         description: "Honoree history written by approver Lambda on each approval. One JSON file per honoree per month. Used by fct_monthly_rankings for repeat-prevention logic instead of static seed."
+        meta:
+          formatter: oldstyle  # braces in the column spec are literal, not placeholders
+          external_location: >-
+            read_json('{{ var("bronze_path", "../synthetic_data/bronze") }}/monthly_honorees/*.json',
+              columns={'child_id': 'VARCHAR', 'parish': 'VARCHAR', 'score_month': 'VARCHAR', 'total_score': 'VARCHAR', 'age_bracket': 'VARCHAR', 'approved_by': 'VARCHAR', 'approved_at': 'VARCHAR'})

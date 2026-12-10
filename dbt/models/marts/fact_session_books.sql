@@ -7,10 +7,25 @@
   )
 }}
 
-with sessions as (
-    select *
+-- Fixed 2026-12-10: books now come only from the winning checkout event per
+-- session, the same event fact_sessions keeps (latest checked_out_at, then
+-- highest event_id). Before, a session with two checkout events (for example a
+-- redelivered event with a new event_id) had its books counted twice, which
+-- inflated total_books and the volume score. Found by the synthetic data run.
+with ranked_events as (
+    select
+        *,
+        row_number() over (
+            partition by session_id
+            order by checked_out_at desc, event_id desc
+        ) as rn
     from {{ ref('stg_checkout_events') }}
-    where books is not null
+),
+sessions as (
+    select *
+    from ranked_events
+    where rn = 1
+      and books is not null
 ),
 exploded as (
     select
@@ -20,7 +35,8 @@ exploded as (
         s.checked_out_at,
         s.is_auto_checkout,
         s.partition_dt,
-        to_hex(md5(to_utf8(lower(coalesce(nullif(trim(b.book_title), ''), 'unknown'))))) as book_key,
+        -- MD5 is engine-specific; the macro emits the original Athena SQL on Athena.
+        {{ jlf_md5_hex("lower(coalesce(nullif(trim(b.book_title), ''), 'unknown'))") }} as book_key,
         b.notes as notes
     from sessions s
     cross join unnest(s.books) as t(b)
