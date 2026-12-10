@@ -9,3 +9,6 @@ EOF
 
 # Local DuckDB profile: no credentials, safe to commit
 !profiles/local/profiles.yml
+
+# dbt writes an anonymous usage ID here on every run
+.user.yml
