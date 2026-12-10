@@ -621,6 +621,30 @@
     .dbt-grid { grid-template-columns: 1fr; }
     .metrics-grid { grid-template-columns: 1fr 1fr; }
   }
+  /* ─── CODE LAYOUT ────────────────────────────────── */
+  /* Keep the line breaks and indentation of real code excerpts. */
+  .code-block, .dark-code { white-space: pre; }
+
+  /* ─── STATUS CHIPS ───────────────────────────────── */
+  /* Every section states whether it is built, paused or planned,
+     so nothing planned reads as live. */
+  .status {
+    display: inline-block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 3px 8px; margin: 0 6px 14px 0;
+    border: 1px solid currentColor;
+    vertical-align: middle;
+  }
+  .status-built   { color: #235f43; background: rgba(35,95,67,0.06); }
+  .status-paused  { color: #8a6a1f; background: rgba(201,169,106,0.12); }
+  .status-planned { color: #8A8478; background: transparent; border-style: dashed; }
+  .section-dark .status-built   { color: #A8C5A0; background: rgba(168,197,160,0.08); }
+  .section-dark .status-paused  { color: #C9A96A; background: rgba(201,169,106,0.08); }
+  .section-dark .status-planned { color: rgba(255,255,255,0.5); }
+  .status-legend { margin-top: 8px; }
+  .status-legend .status { margin-bottom: 6px; }
+
 </style>
 </head>
 
@@ -663,40 +687,45 @@
     <div class="hero-grid">
       <div>
         <h1>How the data behind JLF works</h1>
-        <h4> — Conceptualized, architected, and built by <a href="https://phoeberanger.com" target="_blank" style="color:#235f43;" rel="noopener" >Phoebe Ranger</a>. </h4>
+        <h4>Conceived, designed and built by <a href="https://phoebeRanger.com" target="_blank" style="color:#235f43;" rel="noopener">Phoebe Ranger</a>.</h4>
         <hr class="terra-rule">
         <h4 style="font-family:'Cormorant Garamond',serif; font-weight:400; font-style:italic; color:var(--terra); font-size:20px; line-height:1.4; margin-top:0;">
-          Every reading session. Every ranking. Every scholarship selection. All of it is tracked, tested, and auditable.
+          Every reading session. Every ranking. Every honouree decision. Tracked, tested and auditable.
         </h4>
       </div>
       <div class="hero-prose">
-        <p>JLF's data platform is designed around a single obligation: that any number we report to a donor, a parent, or Jamaica Library Service leadership can be traced back to its source event—a child checking in at a library branch, a librarian logging a book title, a session closing.</p>
-        <p>This page documents the architecture that makes that traceability possible. It is written for donors who want to understand what they are trusting, for program leadership who depend on the rankings, and for engineers who will eventually maintain or extend the system.</p>
-        <p>Nothing here is obfuscated. The pipeline stages, transformation logic, testing regimen, access controls, and approval workflows are all described exactly as they are implemented.</p>
+        <p>JLF's data platform is designed around a single obligation: any number we report to a donor, a parent or Jamaica Library Service leadership must trace back to its source event. That event is a child checking in at a library branch, a librarian logging a book title, or a session closing.</p>
+        <p>This page documents the architecture that makes that traceability possible. It is written for engineers who will review, maintain or extend the system.</p>
+        <p>Every section carries a status, so nothing planned is presented as live:</p>
+        <p class="status-legend">
+          <span class="status status-built">Built · tested</span>
+          <span class="status status-paused">Built · paused before launch</span>
+          <span class="status status-planned">Planned</span>
+        </p>
       </div>
     </div>
 
-    <!-- Metrics -->
+    <!-- Metrics: verifiable facts, dated -->
     <div class="metrics-grid">
       <div class="metric-cell">
-        <div class="metric-val">100%</div>
-        <div class="metric-label">Pipeline success rate</div>
-        <div class="metric-sub">EC2 cron daily runs</div>
+        <div class="metric-val">57</div>
+        <div class="metric-label">Checks on every push</div>
+        <div class="metric-sub">Every model and test, run by GitHub Actions on synthetic data (December 2026)</div>
       </div>
       <div class="metric-cell">
-        <div class="metric-val">29</div>
-        <div class="metric-label">dbt tests passing</div>
-        <div class="metric-sub">Uniqueness, non-null, referential integrity, accepted values</div>
+        <div class="metric-val">2</div>
+        <div class="metric-label">Engines, one codebase</div>
+        <div class="metric-sub">Athena in production, DuckDB locally and in CI, with results proven identical</div>
       </div>
       <div class="metric-cell">
-        <div class="metric-val">Dual</div>
-        <div class="metric-label">Write pattern</div>
-        <div class="metric-sub">Every event written to PostgreSQL and S3 Bronze simultaneously</div>
+        <div class="metric-val">5</div>
+        <div class="metric-label">Selection faults fixed</div>
+        <div class="metric-sub">Found in a self-audit, each now guarded by a test that fails if it returns</div>
       </div>
       <div class="metric-cell">
-        <div class="metric-val">6 AM</div>
-        <div class="metric-label">Daily pipeline run</div>
-        <div class="metric-sub">Jamaica time — reports ready before library branches open</div>
+        <div class="metric-val">0</div>
+        <div class="metric-label">Credentials in CI</div>
+        <div class="metric-sub">The test pipeline needs no AWS account and holds no keys</div>
       </div>
     </div>
   </div>
@@ -705,16 +734,16 @@
 <!-- ── PIPELINE DIAGRAM ───────────────────────────────── -->
 <section class="section section-alt" id="pipeline">
   <div class="container">
-    <span class="label">End-to-End Data Pipeline</span>
+    <span class="label">End-to-End Data Pipeline</span><span class="status status-paused">Built · paused before launch</span>
     <div style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start;">
       <div>
-        <h2>Ingestion to insight, fully automated</h2>
+        <h2>Ingestion to insight, automated except for one decision</h2>
         <hr class="terra-rule">
-        <p class="hero-prose" style="margin-top:0;">From the moment a librarian checks in a child to the moment a donor sees a parish impact figure, no human intervention is required. The pipeline runs end to end on a schedule, with tests at every layer that prevent corrupt or incomplete data from advancing downstream.</p>
+        <p class="hero-prose" style="margin-top:0;">From the moment a librarian checks a child in to the moment a ranking is ready, no manual step is needed. The one deliberate human step is approving each month's honourees. Until launch, the schedules are switched off; the same pipeline runs on every code change against synthetic data.</p>
       </div>
       <div class="hero-prose">
-        <p>The architecture separates operational data (PostgreSQL) from analytical data (S3 + Athena + dbt). This is a deliberate engineering choice: reporting queries never contend with live library transactions, and the analytical layer can be rebuilt from scratch at any time from immutable Bronze events.</p>
-        <p>Each stage has a defined contract. Data that fails a contract is flagged and held — it does not silently corrupt downstream reports.</p>
+        <p>The architecture separates operational data (PostgreSQL) from analytical data (S3, Athena and dbt). This is a deliberate engineering choice: reporting queries never contend with live library transactions, and the analytical layer can be rebuilt from scratch at any time from the Bronze events.</p>
+        <p>Each stage has a contract, expressed as dbt tests. When a test fails, dbt stops everything downstream of it, so a broken model cannot feed a ranking.</p>
       </div>
     </div>
 
@@ -759,15 +788,15 @@
         <div class="pipe-stage">
           <div class="pipe-header">03 · Bronze · Raw</div>
           <div class="pipe-body">
-            <div class="pipe-item">S3 · jlf-data-bronze</div>
-            <div class="pipe-item pipe-item-dim">Object Lock (WORM)</div>
+            <div class="pipe-item">S3 · jlf-data-bronze-dev</div>
+            <div class="pipe-item pipe-item-dim">Object Lock · 7 years</div>
             <div class="pipe-item">Partition projection</div>
-            <div class="pipe-item pipe-item-dim">year= / month= / day=</div>
-            <div class="pipe-item">PostgreSQL</div>
-            <div class="pipe-item pipe-item-dim">operational source</div>
+            <div class="pipe-item pipe-item-dim">event_type= / dt=</div>
+            <div class="pipe-item">children_dim · monthly_honorees</div>
+            <div class="pipe-item pipe-item-dim">reference data</div>
           </div>
-          <span class="pipe-sub">Bronze Writer Lambda consumes SQS.<br>Deterministic S3 key. Idempotent.</span>
-          <span class="pipe-tag pipe-tag-terra">Immutable</span>
+          <span class="pipe-sub">Bronze Writer Lambda consumes SQS.<br>Key = event ID. Idempotent.</span>
+          <span class="pipe-tag pipe-tag-terra">Retained</span>
         </div>
 
         <div class="pipe-arrow">→</div>
@@ -783,8 +812,8 @@
             <div class="pipe-item pipe-item-dim">fact_sessions</div>
             <div class="pipe-item pipe-item-dim">dim_books</div>
           </div>
-          <span class="pipe-sub">Tested at every model.<br>29 tests passing.</span>
-          <span class="pipe-tag pipe-tag-green">29 tests</span>
+          <span class="pipe-sub">Tested at every model.<br>Same SQL on two engines.</span>
+          <span class="pipe-tag pipe-tag-green">Tested</span>
         </div>
 
         <div class="pipe-arrow">→</div>
@@ -798,9 +827,9 @@
             <div class="pipe-item">fct_monthly_rankings</div>
             <div class="pipe-item pipe-item-dim">parish · age bracket</div>
             <div class="pipe-item">rpt_branch_daily</div>
-            <div class="pipe-item pipe-item-dim">program leadership</div>
+            <div class="pipe-item pipe-item-dim">programme leadership</div>
           </div>
-          <span class="pipe-sub">Human approval gate<br>before honoree write.</span>
+          <span class="pipe-sub">Human approval gate before<br>any honouree is recorded.</span>
           <span class="pipe-tag pipe-tag-terra">Approval gated</span>
         </div>
 
@@ -811,21 +840,21 @@
           <div class="pipe-header">06 · Serving</div>
           <div class="pipe-body">
             <div class="pipe-item">Metabase</div>
-            <div class="pipe-item pipe-item-dim">branch dashboards</div>
-            <div class="pipe-item">Public Site API</div>
-            <div class="pipe-item pipe-item-dim">impact stats · donor wall</div>
+            <div class="pipe-item pipe-item-dim">dashboards · local for now</div>
+            <div class="pipe-item">Public site</div>
+            <div class="pipe-item pipe-item-dim">S3 + CloudFront</div>
             <div class="pipe-item">Guardian View</div>
-            <div class="pipe-item pipe-item-dim">read-only history</div>
+            <div class="pipe-item pipe-item-dim">planned</div>
           </div>
-          <span class="pipe-sub">Read-only. No writes<br>from serving layer.</span>
+          <span class="pipe-sub">Read-only. No writes<br>from the serving layer.</span>
           <span class="pipe-tag pipe-tag-green">Read-only</span>
         </div>
       </div>
     </div>
 
     <div class="info-bar" style="margin-top:24px;">
-      <div class="info-bar-left">ⓘ &nbsp; THE BRONZE LAYER CAN NEVER BE MODIFIED OR DELETED AFTER WRITE — S3 OBJECT LOCK ENFORCES THIS AT THE STORAGE LEVEL</div>
-      <div class="info-bar-right">WHY THIS MATTERS →</div>
+      <div class="info-bar-left">ⓘ &nbsp; EVERY BRONZE OBJECT IS RETAINED FOR SEVEN YEARS UNDER S3 OBJECT LOCK, ENFORCED BY AWS STORAGE, NOT APPLICATION CODE</div>
+      <a href="#storage" class="info-bar-right" style="text-decoration:none;">Why this matters →</a>
     </div>
   </div>
 </section>
@@ -833,13 +862,13 @@
 <!-- ── DBT MODELS ──────────────────────────────────────── -->
 <section class="section" id="models">
   <div class="container">
-    <span class="label">Transformation Layer · dbt on Athena</span>
+    <span class="label">Transformation Layer · dbt on Athena and DuckDB</span><span class="status status-built">Built · tested</span>
     <div style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start;">
       <div>
         <h2>What dbt models exist and what they do</h2>
         <hr class="terra-rule">
       </div>
-      <p class="hero-prose" style="margin-top:8px;">dbt (data build tool) is the transformation layer between raw Bronze events and the rankings and reports that program leadership and donors see. Every model is a versioned SQL file. Every model is tested. No model advances to production if its tests fail.</p>
+      <p class="hero-prose" style="margin-top:8px;">dbt (data build tool) is the transformation layer between raw Bronze events and the rankings and reports. Every model is a versioned SQL file with tests. The same models run on Athena in production and on DuckDB locally and in CI; a small set of macros handles the differences between the two engines.</p>
     </div>
 
     <div class="dbt-grid">
@@ -849,7 +878,7 @@
         <span class="dbt-role-badge">Raw → Clean · Rename · Type-cast</span>
         <div class="dbt-model"><span>stg_checkout_events</span><span class="dbt-status-dot dot-green"></span></div>
         <div class="dbt-model"><span>stg_checkouts</span><span class="dbt-status-dot dot-green"></span></div>
-        <p class="dbt-note">Normalizes raw Bronze events. Renames columns to consistent snake_case. Casts timestamps. Applies no business logic — staging models are a direct mirror of the source with clean contracts.</p>
+        <p class="dbt-note">Mirrors raw Bronze events with clean names and types, and parses timestamps. Applies no business logic.</p>
       </div>
 
       <!-- Marts -->
@@ -859,78 +888,70 @@
         <div class="dbt-model"><span>fact_sessions</span><span class="dbt-status-dot dot-green"></span></div>
         <div class="dbt-model"><span>dim_books</span><span class="dbt-status-dot dot-green"></span></div>
         <div class="dbt-model"><span>fact_session_books</span><span class="dbt-status-dot dot-green"></span></div>
-        <p class="dbt-note">One row per reading session with all session attributes resolved. dim_books is the book dimension — deduplicated titles with genre classification. fact_session_books is the bridge table linking sessions to books.</p>
+        <p class="dbt-note">fact_sessions holds one row per reading session, keeping the latest checkout event if a session has more than one. dim_books holds one row per title with its genre. fact_session_books links sessions to books, built from the same winning event as fact_sessions.</p>
       </div>
 
       <!-- Reporting -->
       <div class="dbt-card">
         <div class="dbt-card-head">Reporting Layer</div>
-        <span class="dbt-role-badge">Metabase · Leadership dashboards</span>
+        <span class="dbt-role-badge">Metabase dashboards</span>
         <div class="dbt-model"><span>rpt_branch_daily</span><span class="dbt-status-dot dot-green"></span></div>
         <div class="dbt-model"><span>rpt_bronze_health_daily</span><span class="dbt-status-dot dot-green"></span></div>
         <div class="dbt-model"><span>rpt_silver_health_daily</span><span class="dbt-status-dot dot-green"></span></div>
-        <p class="dbt-note">Branch daily activity for program leadership. Bronze and Silver health checks expose pipeline failures in Metabase before they affect downstream reports.</p>
+        <div class="dbt-model"><span>rpt_anomaly_detection</span><span class="dbt-status-dot dot-green"></span></div>
+        <p class="dbt-note">Daily branch activity, health checks that expose pipeline faults before they reach a ranking, and anomaly flags for activity that may indicate gaming: session spikes, silent branches, and one child dominating a branch's day.</p>
       </div>
 
       <!-- Gold: Scores -->
       <div class="dbt-card">
         <div class="dbt-card-head">Gold · Scoring</div>
-        <span class="dbt-role-badge">Monthly program output · Live · jlf_gold · partitioned</span>
+        <span class="dbt-role-badge">Monthly output · jlf_gold · partitioned</span>
         <div class="dbt-model"><span>fct_monthly_scores</span><span class="dbt-status-dot dot-green"></span></div>
         <div class="dbt-model"><span>int_monthly_metrics</span><span class="dbt-status-dot dot-green"></span></div>
-        <p class="dbt-note">Applies the four-factor weighted scoring algorithm: consistency 40%, volume 30%, diversity 20%, completeness 10%. Intermediate model aggregates per-child metrics before score calculation. Deployed to jlf_gold schema, partitioned, returning data.</p>
+        <p class="dbt-note">Four capped factors: consistency 40%, volume 30%, diversity 20%, completeness 10%. int_monthly_metrics first aggregates each child's month.</p>
       </div>
 
       <!-- Gold: Rankings -->
       <div class="dbt-card">
         <div class="dbt-card-head">Gold · Rankings</div>
-        <span class="dbt-role-badge">Parish · Age bracket · Live · jlf_gold</span>
+        <span class="dbt-role-badge">Parish · Age bracket · jlf_gold</span>
         <div class="dbt-model"><span>fct_monthly_rankings</span><span class="dbt-status-dot dot-green"></span></div>
-        <p class="dbt-note">ROW_NUMBER() OVER (PARTITION BY parish, age_bracket ORDER BY total_score DESC). Rank 1 per partition = monthly honouree candidate. Repeat-selection prevention logic prevents any child from dominating the programme. Step Functions reads this model as the basis for the approval workflow.</p>
+        <p class="dbt-note">Ranks children within parish, age bracket and month. Eligibility is decided first: a child honoured in the previous three months ranks below every eligible child, so rank 1 is always the best eligible reader. Ties are settled by visit days, then books, then a fixed ID, so the same data always gives the same result.</p>
       </div>
 
       <!-- Tests -->
       <div class="dbt-card">
         <div class="dbt-card-head">Test Coverage</div>
-        <span class="dbt-role-badge">29 tests · 100% passing</span>
-        <div class="dbt-model"><span>unique</span><span class="dbt-status-dot dot-green"></span></div>
-        <div class="dbt-model"><span>not_null</span><span class="dbt-status-dot dot-green"></span></div>
-        <div class="dbt-model"><span>relationships</span><span class="dbt-status-dot dot-green"></span></div>
-        <div class="dbt-model"><span>accepted_values</span><span class="dbt-status-dot dot-green"></span></div>
-        <p class="dbt-note">If any test fails, the pipeline run aborts. Reports and dashboards do not update. Leadership is notified before they see stale data — they never see silently wrong data.</p>
+        <span class="dbt-role-badge">44 data tests · every push (December 2026)</span>
+        <div class="dbt-model"><span>unique · not_null · accepted_values</span><span class="dbt-status-dot dot-green"></span></div>
+        <div class="dbt-model"><span>custom assertions</span><span class="dbt-status-dot dot-green"></span></div>
+        <div class="dbt-model"><span>golden tests (synthetic data)</span><span class="dbt-status-dot dot-green"></span></div>
+        <p class="dbt-note">Golden tests plant known cases in synthetic data (a repeat honouree, a tie, a child on an age-bracket boundary, one case per anomaly signal) and check the exact outcome. Each was proven by reintroducing the fault it guards against and watching it fail.</p>
       </div>
     </div>
 
-    <!-- dbt scoring SQL block -->
+    <!-- dbt scoring SQL -->
     <div style="margin-top:40px;">
-      <span class="label">Scoring Algorithm · Exact SQL Implementation</span>
-      <div class="code-block">
-<span class="code-comment">-- fct_monthly_scores.sql</span>
-<span class="code-comment">-- Four-factor weighted score. All factors capped at 1.0 before weight applied.</span>
+      <span class="label">Scoring · excerpt from dbt/models/marts/fct_monthly_scores.sql</span>
+      <div class="code-block"><span class="code-comment">-- Each factor is capped at 1.0, then weighted. Maximum total: 100.</span>
+<span class="code-fn">round</span>(<span class="code-fn">least</span>(<span class="code-fn">cast</span>(visit_days as double) / <span class="code-val">16.0</span>, <span class="code-val">1.0</span>) * <span class="code-val">40</span>, <span class="code-val">2</span>)    as consistency_score,
+<span class="code-fn">round</span>(<span class="code-fn">least</span>(<span class="code-fn">cast</span>(total_books as double) / <span class="code-val">20.0</span>, <span class="code-val">1.0</span>) * <span class="code-val">30</span>, <span class="code-val">2</span>)   as volume_score,
+<span class="code-fn">round</span>(<span class="code-fn">least</span>(<span class="code-fn">cast</span>(genre_count as double) / <span class="code-val">5.0</span>, <span class="code-val">1.0</span>) * <span class="code-val">20</span>, <span class="code-val">2</span>)    as diversity_score,
+<span class="code-fn">round</span>(<span class="code-fn">coalesce</span>(completeness_ratio, <span class="code-val">1.0</span>) * <span class="code-val">10</span>, <span class="code-val">2</span>)          as completeness_score</div>
+    </div>
 
-SELECT
-    child_id,
-    parish,
-    age_bracket,
-    month,
-
-    <span class="code-comment">-- Factor 1: Consistency (40%) — regular library visits reward discipline</span>
-    <span class="code-fn">LEAST</span>(visit_days / <span class="code-val">16.0</span>, <span class="code-val">1.0</span>) * <span class="code-val">40</span> AS consistency_score,
-
-    <span class="code-comment">-- Factor 2: Volume (30%) — total books completed</span>
-    <span class="code-fn">LEAST</span>(books_completed / <span class="code-val">20.0</span>, <span class="code-val">1.0</span>) * <span class="code-val">30</span> AS volume_score,
-
-    <span class="code-comment">-- Factor 3: Diversity (20%) — range of genres explored</span>
-    <span class="code-fn">LEAST</span>(distinct_genres / <span class="code-val">5.0</span>, <span class="code-val">1.0</span>) * <span class="code-val">20</span> AS diversity_score,
-
-    <span class="code-comment">-- Factor 4: Completeness (10%) — proper session checkout with book logged</span>
-    (<span class="code-val">1.0</span> - empty_sessions / <span class="code-fn">NULLIF</span>(total_sessions, <span class="code-val">0</span>)) * <span class="code-val">10</span> AS completeness_score,
-
-    <span class="code-comment">-- Total</span>
-    consistency_score + volume_score + diversity_score + completeness_score AS total_score
-
-FROM {{ ref('int_monthly_metrics') }}
-      </div>
+    <div style="margin-top:32px;">
+      <span class="label">Ranking order · excerpt from dbt/models/marts/fct_monthly_rankings.sql</span>
+      <div class="code-block"><span class="code-comment">-- Eligible children first, then score, then fixed tie-breakers.</span>
+<span class="code-fn">row_number</span>() over (
+    partition by b.parish, b.age_bracket, b.score_month
+    order by
+        case when e.repeat_eligible then <span class="code-val">0</span> else <span class="code-val">1</span> end,
+        b.total_score desc,
+        b.visit_days desc,
+        b.total_books desc,
+        b.child_id
+) as parish_rank</div>
     </div>
   </div>
 </section>
@@ -938,53 +959,50 @@ FROM {{ ref('int_monthly_metrics') }}
 <!-- ── GOVERNANCE ──────────────────────────────────────── -->
 <section class="section section-alt" id="governance">
   <div class="container">
-    <span class="label label-terra">Monthly Workflow · Orchestration & Human Approval</span>
+    <span class="label label-terra">Monthly Workflow · Orchestration &amp; Human Approval</span><span class="status status-paused">Built · paused before launch</span>
     <div style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; margin-bottom:40px;">
       <div>
-        <h2>No honoree is selected without a human approving it</h2>
+        <h2>No honouree is selected without a human approving it</h2>
         <hr class="terra-rule">
       </div>
-      <p class="hero-prose" style="margin-top:8px;">Automation handles data quality. Humans make the final call. The Step Functions state machine can pause for days waiting for an approval signal — it does not time out, and it does not proceed without it. This is the engineering translation of the program's core principle: earned recognition requires human judgment, not just an algorithm.</p>
+      <p class="hero-prose" style="margin-top:8px;">Automation prepares the decision; a person makes it. The workflow emails the candidate list and waits up to seven days for approval. If nobody approves, the run ends and no honourees are recorded. It never proceeds on its own. This is the engineering form of the programme's core principle: earned recognition requires human judgement, not only an algorithm.</p>
     </div>
 
     <!-- Step flow -->
     <div class="step-grid">
       <div class="step-col">
-        <p class="step-intro">The monthly workflow is triggered automatically on the 1st of each month by EventBridge. It runs through five stages, with a mandatory pause at the human approval gate before any data reaches the honorees table or guardian notifications.</p>
+        <p class="step-intro">The workflow starts on the 1st of each month at 6:00 am Jamaica time. It has two stages, with the approval gate between them.</p>
       </div>
       <div class="step-col">
         <hr class="step-rule">
         <span class="step-num">01</span>
-        <div class="step-heading">EventBridge triggers Step Functions</div>
-        <p class="step-body">On the 1st of each month, EventBridge fires a scheduled rule that starts the honoree selection state machine. This is fully automatic — no manual initiation required.</p>
+        <div class="step-heading">EventBridge Scheduler starts the workflow</div>
+        <p class="step-body">A schedule starts the Step Functions state machine on the 1st of each month. No manual start is needed.</p>
       </div>
       <div class="step-col">
         <hr class="step-rule">
         <span class="step-num">02</span>
-        <div class="step-heading">dbt builds Gold layer models</div>
-        <p class="step-body">Step Functions invokes dbt to run fct_monthly_scores and fct_monthly_rankings for the closed month. All 29 tests must pass. If any test fails, the state machine aborts and escalates — no partial honoree lists are generated.</p>
+        <div class="step-heading">Candidates are generated</div>
+        <p class="step-body">A Lambda queries that month's rankings in the Gold layer through Athena and selects the top eligible child in each parish and age bracket. The rankings come from the daily dbt run, which tests every model before anything downstream is built.</p>
       </div>
       <div class="step-col">
         <hr class="step-rule">
         <span class="step-num">03</span>
         <div class="step-heading">Human approval gate</div>
-        <p class="step-body">The state machine enters a wait state using the Step Functions callback token pattern. It sends the candidate honoree list via SNS to program leadership and halts. It does not proceed until a signed approval token is returned — this can take hours or days.</p>
+        <p class="step-body">The state machine pauses on a Step Functions task token and emails the candidate list through SNS, with an approval link. It resumes only when that link returns the token. After seven days without a decision, the run ends with no honourees recorded.</p>
       </div>
     </div>
 
-    <!-- Expand: what happens on approval -->
     <div style="margin-top:40px;">
       <button class="expand-trigger" onclick="toggleExpand(this)">
-        <span class="expand-label">What happens when leadership approves</span>
+        <span class="expand-label">What happens when an approval is received</span>
         <svg class="expand-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#8A8478" stroke-width="1.5"><path d="M4 6l4 4 4-4"/></svg>
       </button>
       <div class="expand-body">
-        <p>When leadership submits the approval token, Step Functions resumes execution immediately. The state machine:</p>
-        <p>1. Writes the approved children to the <code style="font-family:'JetBrains Mono',monospace; font-size:11.5px;">monthly_honorees</code> table in PostgreSQL with the approving user's identity recorded.</p>
-        <p>2. Triggers SES notifications to guardian email addresses registered for each honoree child — congratulations messages with program details.</p>
-        <p>3. Triggers a regeneration of the public honorees page on the public site.</p>
-        <p>4. Writes a completion event to the Bronze layer with the full approval audit trail including approver identity, timestamp, and any override notes.</p>
-        <p>None of these steps execute if the approval gate is not passed. There is no way to write to monthly_honorees outside of this workflow without direct database access, which requires AWS credentials.</p>
+        <p>The approval endpoint returns the task token to Step Functions, and the workflow resumes. The approver Lambda then:</p>
+        <p>1. Writes each approved child to the <code style="font-family:'JetBrains Mono',monospace; font-size:11.5px;">monthly_honorees</code> table in PostgreSQL.</p>
+        <p>2. Writes the same record to S3 Bronze, with who approved it and when. dbt reads this history to apply the three-month repeat rule, so the history is never maintained by hand.</p>
+        <p><span class="status status-planned">Planned</span> Email notifications to guardians through SES, and automatic regeneration of the public honourees page.</p>
       </div>
 
       <button class="expand-trigger" onclick="toggleExpand(this)">
@@ -992,19 +1010,19 @@ FROM {{ ref('int_monthly_metrics') }}
         <svg class="expand-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#8A8478" stroke-width="1.5"><path d="M4 6l4 4 4-4"/></svg>
       </button>
       <div class="expand-body">
-        <p>Before the candidate honoree list is sent for approval, the state machine checks each rank-1 candidate against the <code style="font-family:'JetBrains Mono',monospace; font-size:11.5px;">monthly_honorees</code> table for their recent selection history. A child who has been selected in the past three months is automatically skipped in favor of the rank-2 candidate in the same parish and age bracket.</p>
-        <p>This is enforced at the data layer — it is not a UI control or a policy document. The ranking model's SQL uses a window function over the honorees table to calculate selection recency. No amount of reading volume can override this constraint.</p>
-        <p>The logic exists to distribute recognition across the broadest possible group of consistent readers, not to reward only the highest-scoring few indefinitely.</p>
+        <p>The rule lives in the ranking model, not in the workflow. For each child and month, the model checks whether the child was an honouree in any of the three previous months. Ineligible children rank below every eligible child, so rank 1 always goes to the best eligible reader in each parish and age bracket.</p>
+        <p>A self-audit in December 2026 found and fixed faults in this logic: one honour had blocked a child in every later month, children with two past honours appeared twice in a ranking, ties were broken arbitrarily, and an ineligible top scorer left a group with no honouree. Golden tests now check each case on every push.</p>
+        <p>The rule exists to spread recognition across the widest possible group of consistent readers, not to reward the same few readers every month.</p>
       </div>
 
       <button class="expand-trigger" onclick="toggleExpand(this)">
-        <span class="expand-label">What happens if the approval is rejected or overridden</span>
+        <span class="expand-label">Rejections and overrides</span>
         <svg class="expand-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#8A8478" stroke-width="1.5"><path d="M4 6l4 4 4-4"/></svg>
       </button>
       <div class="expand-body">
-        <p>Leadership may reject individual honoree selections or the full list. In either case, the state machine returns to a review state and presents the rank-2 candidates for the affected parishes. Rejections require a documented reason — the reason is written to the audit log in Bronze and is permanently retained.</p>
-        <p>Overrides — where leadership selects a child who is not the algorithm's rank-1 pick — are also permitted, but require explicit documentation. The override reason, the original algorithmic recommendation, and the final selection are all written to the Bronze layer. This is visible in the public methodology documentation.</p>
-        <p>JLF's position is that algorithmic rankings should inform human judgment, not replace it — especially when working with children in communities where context matters that no data model captures.</p>
+        <p>Today an approver has two options: approve the list, or let the request expire after seven days, in which case no honourees are recorded for that month.</p>
+        <p><span class="status status-planned">Planned</span> Rejecting individual candidates with a recorded reason, and overrides where leadership selects a different child. In both cases the original ranking, the decision and the reason will be written to the audit trail in Bronze.</p>
+        <p>JLF's position is that rankings should inform human judgement, not replace it, especially when working with children in communities where context matters that no data model captures.</p>
       </div>
     </div>
   </div>
@@ -1013,45 +1031,34 @@ FROM {{ ref('int_monthly_metrics') }}
 <!-- ── IMMUTABLE STORAGE ───────────────────────────────── -->
 <section class="section section-dark" id="storage">
   <div class="container">
-    <span class="label label-terra">Bronze Layer · Immutable Event Store</span>
+    <span class="label label-terra">Bronze Layer · Retained Event Store</span><span class="status status-built">Built</span>
     <div style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start;">
       <div>
-        <h2 style="color:white;">Once written, the record cannot be changed</h2>
+        <h2 style="color:white;">Once written, an event is kept for seven years</h2>
         <hr class="terra-rule">
-        <p class="hero-prose">S3 Object Lock in WORM (Write Once, Read Many) mode is configured on the jlf-data-bronze-dev bucket. This is enforced at the AWS storage level — not application-level policy. Even an administrator with full AWS credentials cannot delete or modify a Bronze object within its retention window.</p>
+        <p class="hero-prose">S3 Object Lock protects the jlf-data-bronze-dev bucket: every object is retained for seven years by default. AWS storage enforces the lock, not application code. Ordinary users cannot delete or overwrite a locked object; only an administrator holding a specific bypass permission can.</p>
       </div>
       <div>
-        <p class="hero-prose" style="margin-top:8px;">The Bronze layer exists because operational databases are mutable. A bug in application code, a poorly written migration, or a data quality error in PostgreSQL can corrupt historical records silently. Bronze is the insurance policy: a faithful copy of every event exactly as it was received, frozen in time.</p>
-        <p class="hero-prose" style="margin-top:16px;">If JLF ever needs to re-derive any historical ranking or session count — for an audit, a dispute, or a retrospective analysis — the Bronze layer provides the raw material to reconstruct every transformation from scratch.</p>
+        <p class="hero-prose" style="margin-top:8px;">The Bronze layer exists because operational databases are mutable. A bug in application code, a poorly written migration or a data quality error in PostgreSQL can corrupt historical records silently. Bronze is the insurance policy: a faithful copy of every event exactly as it was received.</p>
+        <p class="hero-prose" style="margin-top:16px;">The lock runs in Governance mode, not Compliance mode, by deliberate choice. Compliance mode would make deletion impossible for anyone, including when a guardian asks for a child's data to be erased. Governance mode keeps that path open, under a permission only administrators hold.</p>
       </div>
     </div>
 
-    <div class="dark-code" style="margin-top:40px;">
-<span class="code-comment"># Bronze bucket: partition projection structure</span>
-<span class="code-comment"># Athena auto-discovers partitions — no MSCK REPAIR TABLE ever needed</span>
+    <div class="dark-code" style="margin-top:40px;"><span class="code-comment"># Bronze bucket layout. Athena partition projection finds new partitions</span>
+<span class="code-comment"># automatically: no crawler, no MSCK REPAIR TABLE.</span>
 
 s3://jlf-data-bronze-dev/
-  checkout_events/
-    year=2026/
-      month=02/
-        day=15/
-          event_librarian-id_timestamp.json     <span class="code-comment"># one file per event</span>
+  event_type=checkin/dt=2026-02-17/&lt;event_id&gt;.json    <span class="code-comment"># one file per event</span>
+  event_type=checkout/dt=2026-02-17/&lt;event_id&gt;.json   <span class="code-comment"># key = event ID: a retry overwrites, never duplicates</span>
+  children_dim/&lt;child_id&gt;.json                        <span class="code-comment"># written at registration</span>
+  monthly_honorees/                                   <span class="code-comment"># one record per approval, with approver and time</span>
 
-  reading_sessions/
-    year=2026/month=02/day=15/
-      session_child-id_timestamp.json
-
-  monthly_honoree_approvals/
-    year=2026/month=02/
-      approval_approver-id_timestamp.json       <span class="code-comment"># full approval audit trail</span>
-
-<span class="code-comment"># Object Lock: COMPLIANCE mode, 90-day minimum retention</span>
-<span class="code-comment"># Events are additionally signed with verified librarian_id from JWT</span>
-    </div>
+<span class="code-comment"># Object Lock: Governance mode, 7-year default retention</span>
+<span class="code-comment"># Every event carries the librarian_id verified from the Cognito token</span></div>
 
     <div class="info-bar" style="background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.1); margin-top:32px;">
-      <div class="info-bar-left" style="color:rgba(255,255,255,0.45);">ⓘ &nbsp; DUAL-WRITE MEANS POSTGRESQL AND S3 BRONZE RECEIVE EVERY EVENT — NEITHER IS THE BACKUP OF THE OTHER. BOTH ARE PRIMARY.</div>
-      <div class="info-bar-right">ARCHITECTURE RATIONALE →</div>
+      <div class="info-bar-left" style="color:rgba(255,255,255,0.45);">ⓘ &nbsp; SESSION EVENTS USE THE OUTBOX PATTERN: POSTGRESQL COMMITS THE RECORD AND ITS EVENT IN ONE TRANSACTION, SO AN EVENT IS NEVER LOST. REFERENCE DATA (CHILDREN, HONOUREES) IS WRITTEN TO BOTH STORES DIRECTLY.</div>
+      <a href="#pipeline" class="info-bar-right" style="text-decoration:none;">See the pipeline →</a>
     </div>
   </div>
 </section>
@@ -1059,13 +1066,13 @@ s3://jlf-data-bronze-dev/
 <!-- ── ACCESS CONTROL ──────────────────────────────────── -->
 <section class="section" id="access">
   <div class="container">
-    <span class="label">Role-Based Access Control</span>
+    <span class="label">Role-Based Access Control</span><span class="status status-built">Librarian role built</span><span class="status status-planned">Other roles planned</span>
     <div style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; margin-bottom:40px;">
       <div>
         <h2>Every person sees exactly what their role requires</h2>
         <hr class="terra-rule">
       </div>
-      <p class="hero-prose" style="margin-top:8px;">Child safety requires that data access is constrained by default, not permissive by default. A librarian in Kingston cannot see records from a branch in Montego Bay. A donor can see aggregate impact data but never individual child records. Identity is verified cryptographically at the API Gateway level on every request — no session cookies, no shared credentials.</p>
+      <p class="hero-prose" style="margin-top:8px;">Child safety requires access that is constrained by default. Librarians sign in with Cognito, and API Gateway verifies every token before any code runs. A token that does not map to a registered librarian receives a 403. The other roles below are designed but not yet built.</p>
     </div>
 
     <table>
@@ -1080,51 +1087,51 @@ s3://jlf-data-bronze-dev/
       </thead>
       <tbody>
         <tr>
-          <td><strong>Librarian</strong></td>
-          <td class="mono">Cognito JWT · branch-mapped</td>
-          <td>Their branch children only. Active sessions. Their reading logs.</td>
+          <td><strong>Librarian</strong><br><span class="status status-built">Built</span></td>
+          <td class="mono">Cognito JWT · librarian mapped</td>
+          <td>Children roster, active sessions, their reading logs. Branch-only roster: planned.</td>
           <td><span class="tag-req">Sessions · Logs</span></td>
-          <td><span class="tag-req">Yes — branch only</span></td>
+          <td><span class="tag-req">Yes · names</span></td>
         </tr>
         <tr>
-          <td><strong>Parish Coordinator</strong></td>
+          <td><strong>Parish Coordinator</strong><br><span class="status status-planned">Planned</span></td>
           <td class="mono">Cognito JWT · parish-scoped</td>
           <td>All branches in their parish. Parish leaderboard. Branch comparisons.</td>
           <td><span class="tag-opt">None</span></td>
           <td><span class="tag-req">Aggregated only</span></td>
         </tr>
         <tr>
-          <td><strong>JLS Leadership</strong></td>
-          <td class="mono">Cognito JWT · admin group</td>
-          <td>All parishes. Conversation queue. Intelligence dashboard. Approval workflow.</td>
-          <td><span class="tag-req">Approval tokens</span></td>
-          <td><span class="tag-req">Yes — full</span></td>
+          <td><strong>JLS Leadership</strong><br><span class="status status-planned">Planned</span></td>
+          <td class="mono">Cognito JWT · admin group<br>(today: emailed approval link)</td>
+          <td>All parishes. Conversation queue. Approval workflow.</td>
+          <td><span class="tag-req">Approvals</span></td>
+          <td><span class="tag-req">Yes · full</span></td>
         </tr>
         <tr>
-          <td><strong>Foundation Admin</strong></td>
+          <td><strong>Foundation Admin</strong><br><span class="status status-planned">Planned</span></td>
           <td class="mono">Cognito JWT · admin group</td>
           <td>Everything. Configuration. Override audit log.</td>
-          <td><span class="tag-req">Full — audited</span></td>
-          <td><span class="tag-req">Yes — full</span></td>
+          <td><span class="tag-req">Full · audited</span></td>
+          <td><span class="tag-req">Yes · full</span></td>
         </tr>
         <tr>
-          <td><strong>Guardian / Parent</strong></td>
+          <td><strong>Guardian / Parent</strong><br><span class="status status-planned">Planned</span></td>
           <td class="mono">Cognito JWT · child-linked</td>
           <td>Their child's reading history only. Read-only.</td>
           <td><span class="tag-opt">None</span></td>
           <td><span class="tag-req">Own child only</span></td>
         </tr>
         <tr>
-          <td><strong>Donor</strong></td>
-          <td class="mono">Donor Portal auth</td>
-          <td>Aggregate impact stats by parish. Donation history. Public ledger.</td>
+          <td><strong>Donor</strong><br><span class="status status-planned">Planned</span></td>
+          <td class="mono">Donor Portal sign-in</td>
+          <td>Aggregate impact by parish. Donation history. Public ledger.</td>
           <td><span class="tag-opt">None</span></td>
           <td><span class="tag-opt">Never</span></td>
         </tr>
         <tr>
-          <td><strong>Public</strong></td>
+          <td><strong>Public</strong><br><span class="status status-built">Routes built</span></td>
           <td class="mono">None required</td>
-          <td>Public ledger. Aggregate impact numbers. Honoree display (consent-gated).</td>
+          <td>Public ledger. Aggregate impact. Honourees, only with recognition consent.</td>
           <td><span class="tag-opt">None</span></td>
           <td><span class="tag-opt">Never</span></td>
         </tr>
@@ -1132,8 +1139,8 @@ s3://jlf-data-bronze-dev/
     </table>
 
     <div class="info-bar">
-      <div class="info-bar-left">ⓘ &nbsp; LIBRARIAN IDENTITY IS RESOLVED VIA COGNITO SUB → LIBRARIANS TABLE MAPPING. A JWT THAT DOESN'T MAP TO A REGISTERED LIBRARIAN RETURNS 403 BEFORE ANY DATA IS ACCESSED.</div>
-      <div class="info-bar-right">AUTH ARCHITECTURE →</div>
+      <div class="info-bar-left">ⓘ &nbsp; KNOWN GAPS, NEXT TO CLOSE: THE ROSTER ENDPOINT RETURNS EVERY ACTIVE CHILD TO EVERY SIGNED-IN LIBRARIAN, NOT ONLY THEIR OWN BRANCH. THE MONTHLY RANKING DOES NOT YET CHECK RECOGNITION CONSENT.</div>
+      <a href="#methodology" class="info-bar-right" style="text-decoration:none;">See the code →</a>
     </div>
   </div>
 </section>
@@ -1141,49 +1148,48 @@ s3://jlf-data-bronze-dev/
 <!-- ── RELIABILITY ─────────────────────────────────────── -->
 <section class="section section-alt" id="reliability">
   <div class="container">
-    <span class="label label-terra">Sync Reliability · Offline-First Architecture</span>
+    <span class="label label-terra">Sync Reliability · Offline-First Architecture</span><span class="status status-built">Built</span>
     <div style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; margin-bottom:48px;">
       <div>
         <h2>Sessions don't disappear when the internet does</h2>
         <hr class="terra-rule">
       </div>
-      <p class="hero-prose" style="margin-top:8px;">Jamaica's library branches vary significantly in connectivity quality. A system that requires a live internet connection for every event write would lose data every time a branch's connection drops during a session. The PWA is designed from the ground up to treat connectivity as optional — the librarian experience is identical whether the branch has internet or not.</p>
+      <p class="hero-prose" style="margin-top:8px;">Connectivity varies widely between Jamaica's library branches. A system that needs a live connection for every write would lose data whenever a branch's connection drops during a session. The PWA treats connectivity as optional: a librarian can keep working whether the branch is online or not.</p>
     </div>
 
-    <!-- Evidence rows -->
     <div class="evidence-row">
       <div class="ev-arrow">→</div>
       <div>
         <div class="ev-title">IndexedDB local queue</div>
-        <div class="ev-desc">Every event — check-in, checkout, book log — is written to IndexedDB in the browser first. The API call is the secondary write. If the API call fails, the event stays in the queue. It is not lost.</div>
+        <div class="ev-desc">Every check-in and checkout is written to IndexedDB in the browser first. The API call comes second. If the call fails, the event stays in the queue; it is not lost.</div>
       </div>
     </div>
     <div class="evidence-row">
       <div class="ev-arrow">→</div>
       <div>
         <div class="ev-title">Service Worker background sync</div>
-        <div class="ev-desc">The Service Worker registers a background sync tag on every queued event. When connectivity is restored — even if the browser tab has been closed and reopened — the Service Worker wakes and flushes the queue to the API automatically. No librarian action required.</div>
+        <div class="ev-desc">When connectivity returns, the Service Worker sends the queued events to the API automatically. The librarian does not need to do anything.</div>
       </div>
     </div>
     <div class="evidence-row">
       <div class="ev-arrow">→</div>
       <div>
         <div class="ev-title">Deduplication on sync</div>
-        <div class="ev-desc">If a sync attempt partially succeeds before the connection drops again, events carry stable client-generated IDs. The API applies a unique constraint at the database level — duplicate submissions are silently rejected, not double-written. The librarian never sees an error from this.</div>
+        <div class="ev-desc">Each event carries a client-generated ID. If a sync partly succeeds before the connection drops again, a unique constraint in PostgreSQL rejects the repeat, so a retried sync never writes the same event twice.</div>
       </div>
     </div>
     <div class="evidence-row">
       <div class="ev-arrow">→</div>
       <div>
-        <div class="ev-title">Auto-checkout protection</div>
-        <div class="ev-desc">A child cannot have two active sessions simultaneously. The PostgreSQL unique partial index enforces one open session per child at the database level. If a session is never manually closed, an automated job closes it at end of day to prevent orphaned records from inflating session counts.</div>
+        <div class="ev-title">One open session per child</div>
+        <div class="ev-desc">A unique partial index in PostgreSQL allows only one open session per child. A scheduled job closes sessions left open at the end of the day, so forgotten checkouts cannot inflate session counts.</div>
       </div>
     </div>
     <div class="evidence-row" style="border-bottom:none;">
       <div class="ev-arrow">→</div>
       <div>
-        <div class="ev-title">Offline UI state</div>
-        <div class="ev-desc">The PWA displays a clear indicator when operating in offline mode. Librarians can see their queued, unsynced events and their count. The queue count reaches zero only when all events are confirmed written to the API. This is visible confirmation that no data has been lost.</div>
+        <div class="ev-title">Offline indicator</div>
+        <div class="ev-desc">The PWA shows an offline banner when the connection drops, and confirms each action that is queued for later sync.</div>
       </div>
     </div>
   </div>
@@ -1192,36 +1198,36 @@ s3://jlf-data-bronze-dev/
 <!-- ── OBSERVABILITY ───────────────────────────────────── -->
 <section class="section" id="observability">
   <div class="container">
-    <span class="label">Observability · Pipeline Health Monitoring</span>
+    <span class="label">Observability · Pipeline Health Monitoring</span><span class="status status-built">Built · tested</span>
     <div style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; margin-bottom:40px;">
       <div>
-        <h2>Pipeline failures are visible before they reach reports</h2>
+        <h2>Pipeline faults are visible before they reach a ranking</h2>
         <hr class="terra-rule">
       </div>
-      <p class="hero-prose" style="margin-top:8px;">Two Metabase dashboards — Branch Performance and Pipeline Health — provide continuous visibility into both program activity and data infrastructure health. Program leadership uses Branch Performance daily. Engineering uses Pipeline Health to catch failures before they affect downstream rankings or donor-facing reports.</p>
+      <p class="hero-prose" style="margin-top:8px;">Two Metabase dashboards, Branch Performance and Pipeline Health, show programme activity and pipeline health. They run locally for now and move to the operational server at launch.</p>
     </div>
 
     <div class="step-grid">
       <div class="step-col">
-        <p class="step-intro">The monitoring philosophy: a silent failure is worse than a noisy one. Every layer of the pipeline surfaces its health state into a dashboard. Degradation is visible immediately.</p>
+        <p class="step-intro">The monitoring principle: a silent failure is worse than a noisy one. Each layer of the pipeline reports its own health.</p>
       </div>
       <div class="step-col">
         <hr class="step-rule">
         <span class="step-num">01</span>
         <div class="step-heading">rpt_bronze_health_daily</div>
-        <p class="step-body">Counts expected vs. actual Bronze events by event type and day. A gap between expected and actual signals an outbox pipeline failure — relay worker stalled, SQS backlog, or Bronze Writer Lambda error. Surfaces in Metabase as a row-count trend with conditional colouring on shortfalls.</p>
+        <p class="step-body">Counts Bronze events by type and day, and counts events with missing fields. A drop signals an outbox fault: a stalled relay worker, an SQS backlog or a Bronze Writer error.</p>
       </div>
       <div class="step-col">
         <hr class="step-rule">
         <span class="step-num">02</span>
         <div class="step-heading">rpt_silver_health_daily</div>
-        <p class="step-body">Compares Silver mart row counts against Bronze source counts. If transformation produces fewer rows than expected — due to a failed model, a broken join, or a new data type — the delta is visible before reports pull from Silver.</p>
+        <p class="step-body">Compares Bronze checkout events with Silver sessions, day by day. If transformation drops rows through a failed model or a broken join, the difference is visible before any report uses Silver.</p>
       </div>
       <div class="step-col">
         <hr class="step-rule">
         <span class="step-num">03</span>
         <div class="step-heading">dbt source freshness</div>
-        <p class="step-body">The dbt pipeline runs source freshness checks before any model executes. If the PostgreSQL source tables have not been updated within an expected window — indicating a possible API or sync failure — the job fails fast with a freshness alert rather than running models on stale data.</p>
+        <p class="step-body">Freshness checks warn when Bronze has had no new data for a day and fail after two days. A stalled API or sync shows up as a failed check, not as quietly stale numbers.</p>
       </div>
     </div>
 
@@ -1229,15 +1235,15 @@ s3://jlf-data-bronze-dev/
       <div class="evidence-row">
         <div class="ev-arrow">→</div>
         <div>
-          <div class="ev-title">EC2 cron · daily 6AM Jamaica time · 100% success rate since launch</div>
-          <div class="ev-desc">dbt seed → dbt run → dbt test, with source freshness. If any step fails, subsequent steps are skipped. The failure is logged in to server and visible in the Pipeline Health dashboard within minutes of the run window.</div>
+          <div class="ev-title">Every code change · GitHub Actions</div>
+          <div class="ev-desc">Each push generates a five-month synthetic season and runs every model and test on DuckDB, plus Python checks and a secret scan of the full history. No AWS credentials are involved.</div>
         </div>
       </div>
       <div class="evidence-row" style="border-bottom:none;">
         <div class="ev-arrow">→</div>
         <div>
-          <div class="ev-title">Planned: automated alerting via SNS + SES</div>
-          <div class="ev-desc">The current monitoring surface is Metabase dashboards — humans must look. The next phase adds automated CloudWatch alarms on Lambda error rates and webhook notifications on job failure, which will trigger SES emails to the engineering contact without requiring anyone to open a dashboard.</div>
+          <div class="ev-title"><span class="status status-planned">Planned</span> Automated alerting through SNS and SES</div>
+          <div class="ev-desc">Today, someone has to open a dashboard to see a problem. The next phase adds CloudWatch alarms on Lambda error rates and alerts on job failure, emailed to the engineering contact.</div>
         </div>
       </div>
     </div>
@@ -1247,57 +1253,26 @@ s3://jlf-data-bronze-dev/
 <!-- ── PUBLIC API ──────────────────────────────────────── -->
 <section class="section section-alt" id="api">
   <div class="container">
-    <span class="label label-terra">Public API · Aggregated Impact Data</span>
+    <span class="label label-terra">Public API · Aggregated Impact Data</span><span class="status status-paused">Routes deployed · paused</span>
     <div style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; margin-bottom:40px;">
       <div>
         <h2>What the public can query, and what they cannot</h2>
         <hr class="terra-rule">
       </div>
-      <p class="hero-prose" style="margin-top:8px;">The public API serves only aggregated, anonymized data. No child name, no guardian contact, no individual reading record is accessible via any public endpoint. Unauthenticated requests receive aggregate statistics only. This is enforced at the API Gateway level before Lambda is invoked — there is no application-level logic to misuse.</p>
+      <p class="hero-prose" style="margin-top:8px;">Public routes need no sign-in and return aggregates only: no child's full name, no guardian contact, no individual reading record. A child appears publicly only as an honouree, and only when a guardian has given public recognition consent. Consent is stored per child and kept in sync with the records that public queries read. The fields below are the designed response contract.</p>
     </div>
 
-    <!-- API Endpoints -->
     <div class="api-endpoint">
       <div class="api-header">
         <span class="api-method method-get">GET</span>
-        <span class="api-path">/public/impact</span>
-        <span class="api-desc">Program-wide aggregate statistics</span>
-      </div>
-      <div class="api-body">
-        <div class="api-param">
-          <span class="param-name">total_children</span>
-          <span class="param-type">integer</span>
-          <span class="param-desc">Total registered children across all branches</span>
-        </div>
-        <div class="api-param">
-          <span class="param-name">total_sessions</span>
-          <span class="param-type">integer</span>
-          <span class="param-desc">Cumulative library reading sessions logged</span>
-        </div>
-        <div class="api-param">
-          <span class="param-name">total_books_logged</span>
-          <span class="param-type">integer</span>
-          <span class="param-desc">Total book titles recorded across all sessions</span>
-        </div>
-        <div class="api-param">
-          <span class="param-name">parishes_active</span>
-          <span class="param-type">integer</span>
-          <span class="param-desc">Number of parishes with active participation this month</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="api-endpoint" style="margin-top:-1px;">
-      <div class="api-header">
-        <span class="api-method method-get">GET</span>
-        <span class="api-path">/public/impact/{parish}</span>
+        <span class="api-path">/public/parishes/{parish}</span>
         <span class="api-desc">Parish-level statistics</span>
       </div>
       <div class="api-body">
         <div class="api-param">
           <span class="param-name">parish</span>
           <span class="param-type">string</span>
-          <span class="param-desc">Parish slug e.g. <code style="font-family:'JetBrains Mono',monospace;font-size:11px;">saint-james</code>, <code style="font-family:'JetBrains Mono',monospace;font-size:11px;">kingston</code></span>
+          <span class="param-desc">Parish slug, for example <code style="font-family:'JetBrains Mono',monospace;font-size:11px;">saint-james</code> or <code style="font-family:'JetBrains Mono',monospace;font-size:11px;">kingston</code></span>
         </div>
         <div class="api-param">
           <span class="param-name">active_readers</span>
@@ -1320,14 +1295,14 @@ s3://jlf-data-bronze-dev/
     <div class="api-endpoint" style="margin-top:-1px;">
       <div class="api-header">
         <span class="api-method method-get">GET</span>
-        <span class="api-path">/public/honorees/{year}/{month}</span>
-        <span class="api-desc">Monthly honorees · consent-filtered</span>
+        <span class="api-path">/public/honorees</span>
+        <span class="api-desc">Monthly honourees · consent-filtered</span>
       </div>
       <div class="api-body">
         <div class="api-param">
           <span class="param-name">display</span>
           <span class="param-type">string</span>
-          <span class="param-desc">First initial + last name e.g. <code style="font-family:'JetBrains Mono',monospace;font-size:11px;">A. Thompson</code> — returned only if public recognition consent is on file</span>
+          <span class="param-desc">First initial and surname, for example <code style="font-family:'JetBrains Mono',monospace;font-size:11px;">A. Thompson</code>, returned only if public recognition consent is on file</span>
         </div>
         <div class="api-param">
           <span class="param-name">age_bracket</span>
@@ -1347,9 +1322,17 @@ s3://jlf-data-bronze-dev/
       </div>
     </div>
 
+    <div class="api-endpoint" style="margin-top:-1px;">
+      <div class="api-header">
+        <span class="api-method method-get">GET</span>
+        <span class="api-path">/public/impact</span>
+        <span class="api-desc"><span class="status status-planned">Planned</span> Programme-wide totals</span>
+      </div>
+    </div>
+
     <div class="info-bar">
-      <div class="info-bar-left">ⓘ &nbsp; IF A CHILD'S GUARDIAN HAS NOT GIVEN PUBLIC RECOGNITION CONSENT, THAT CHILD'S RECORD IS REPLACED WITH { "display": "anonymous", "parish": "..." } IN API RESPONSES</div>
-      <div class="info-bar-right">CONSENT MODEL →</div>
+      <div class="info-bar-left">ⓘ &nbsp; IF A GUARDIAN HAS NOT GIVEN PUBLIC RECOGNITION CONSENT, THE CHILD IS NOT NAMED IN ANY PUBLIC RESPONSE</div>
+      <a href="safeguards.html" class="info-bar-right" style="text-decoration:none;">Safeguards →</a>
     </div>
   </div>
 </section>
@@ -1357,13 +1340,13 @@ s3://jlf-data-bronze-dev/
 <!-- ── OPEN DATA ───────────────────────────────────────── -->
 <section class="section" id="exports">
   <div class="container">
-    <span class="label">Open Data · Aggregated Exports</span>
+    <span class="label">Open Data · Aggregated Exports</span><span class="status status-planned">Planned</span>
     <div style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; margin-bottom:40px;">
       <div>
-        <h2>Researchers and journalists can verify the numbers</h2>
+        <h2>Researchers and journalists will be able to verify the numbers</h2>
         <hr class="terra-rule">
       </div>
-      <p class="hero-prose" style="margin-top:8px;">Aggregate, anonymized data exports are published quarterly. Individual child records are never exported. The exports are designed for researchers studying reading behavior, journalists covering education in Jamaica, and institutional partners like JLS who need the data in machine-readable form for their own reporting.</p>
+      <p class="hero-prose" style="margin-top:8px;">Planned: aggregate, anonymised exports for researchers studying reading behaviour, journalists covering education in Jamaica, and partners such as JLS who need the data in machine-readable form. Individual child records will never be exported.</p>
     </div>
 
     <table>
@@ -1406,11 +1389,11 @@ s3://jlf-data-bronze-dev/
           <td><span class="tag-opt">No</span></td>
         </tr>
         <tr>
-          <td><strong>Honoree list</strong></td>
-          <td>Honoree · Month</td>
+          <td><strong>Honouree list</strong></td>
+          <td>Honouree · Month</td>
           <td>Monthly</td>
           <td class="mono">JSON</td>
-          <td><span class="tag-req">First initial + last name · Consent-gated</span></td>
+          <td><span class="tag-req">First initial + surname · Consent-gated</span></td>
         </tr>
         <tr>
           <td><strong>Financial ledger</strong></td>
@@ -1427,16 +1410,16 @@ s3://jlf-data-bronze-dev/
 <!-- ── METHODOLOGY REPO ────────────────────────────────── -->
 <section class="section section-alt" id="methodology">
   <div class="container">
-    <span class="label label-terra">Open Source · Methodology Repository</span>
+    <span class="label label-terra">Open Source · Methodology Repository</span><span class="status status-built">Built · tested</span>
     <div style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; margin-bottom:40px;">
       <div>
         <h2>The code behind the rankings is public</h2>
         <hr class="terra-rule">
-        <p class="hero-prose" style="margin-top:0;">Credibility in any recognition program depends on the selection methodology being inspectable by people who care enough to look. JLF's dbt repository is public. The SQL that produces the scores and rankings is the same SQL that runs in production — there is no gap between what is documented and what executes.</p>
+        <p class="hero-prose" style="margin-top:0;">A recognition programme is only as credible as its selection method is inspectable. The SQL that produces the scores and rankings is in a public repository, and it is the same SQL that runs in production.</p>
       </div>
       <div class="hero-prose">
-        <p>Anyone can read the fct_monthly_scores model, understand exactly how the four scoring factors are weighted and capped, and verify that the model matches the methodology described on this page. Anyone can read the fct_monthly_rankings model and verify the ROW_NUMBER() partitioning logic. Anyone can read the approval workflow documentation and understand the conditions under which a rank-1 candidate can be replaced.</p>
-        <p style="margin-top:16px;">This transparency is not aspirational. The dbt tests that run daily are the same constraints documented here. If the implementation ever diverges from the documentation, the tests will fail first.</p>
+        <p>Anyone can read fct_monthly_scores and check how the four factors are weighted and capped, read fct_monthly_rankings and check the eligibility rule and ordering, and run the whole pipeline on synthetic data with one command, without an AWS account.</p>
+        <p style="margin-top:16px;">Tests hold the code to the rules described on this page. If the ranking logic drifts from them, a golden test fails and the change is marked as failed in CI.</p>
       </div>
     </div>
 
@@ -1447,42 +1430,41 @@ s3://jlf-data-bronze-dev/
         </svg>
       </div>
       <div>
-        <div class="github-title">github.com/phoeberanger/jlf-dbt</div>
-        <div class="github-desc">The complete dbt project: all staging, mart, reporting, and Gold models. Source definitions with freshness expectations. Schema YAML files with all 29 test definitions. Complete documentation of every model's purpose, inputs, and outputs. Readable by anyone — no GitHub account required.</div>
-        <a href="https://github.com/phoeberanger/jlf-dbt" class="github-link">View repository →</a>
+        <div class="github-title">github.com/phoeberanger/jlf-platform</div>
+        <div class="github-desc">The complete platform: dbt models and tests, the Lambda functions, the Step Functions definition, the librarian PWA, this site, the synthetic data generator and the CI workflow.</div>
+        <a href="https://github.com/phoeberanger/jlf-platform" class="github-link" target="_blank" rel="noopener">View repository →</a>
       </div>
     </div>
 
-    <!-- What the repo contains -->
     <div style="margin-top:40px;">
       <span class="label">What the repository contains</span>
 
       <div class="evidence-row">
         <div class="ev-arrow">→</div>
         <div>
-          <div class="ev-title">models/ — All dbt SQL transformations</div>
-          <div class="ev-desc">Staging, mart, reporting, and Gold models. Every model has a corresponding schema.yml file with column descriptions and test definitions. The scoring algorithm and ranking logic are fully readable SQL.</div>
+          <div class="ev-title">dbt/models/ · SQL transformations</div>
+          <div class="ev-desc">Staging, mart, reporting and Gold models. The scoring algorithm and ranking logic are plain, readable SQL.</div>
         </div>
       </div>
       <div class="evidence-row">
         <div class="ev-arrow">→</div>
         <div>
-          <div class="ev-title">sources.yml — Source freshness contracts</div>
-          <div class="ev-desc">Documents the expected freshness windows for each upstream source table. If PostgreSQL hasn't been updated within the defined window, the pipeline aborts before running models on stale data.</div>
+          <div class="ev-title">dbt/tests/ · Assertions and golden tests</div>
+          <div class="ev-desc">Custom data tests for the selection rules, and golden tests that check each planted case in the synthetic data has exactly the expected outcome.</div>
         </div>
       </div>
       <div class="evidence-row">
         <div class="ev-arrow">→</div>
         <div>
-          <div class="ev-title">seeds/ — Reference data</div>
-          <div class="ev-desc">Parish names, age bracket definitions, and scoring weight parameters. Stored as CSV seeds in version control — any change to scoring weights is recorded as a git commit with a timestamp and author.</div>
+          <div class="ev-title">scripts/run_local.sh · Run it yourself</div>
+          <div class="ev-desc">Generates a five-month synthetic season in the S3 Bronze layout and runs every model and test on DuckDB. One command, no cloud account.</div>
         </div>
       </div>
       <div class="evidence-row" style="border-bottom:none;">
         <div class="ev-arrow">→</div>
         <div>
-          <div class="ev-title">METHODOLOGY.md — Plain language description</div>
-          <div class="ev-desc">A non-technical explanation of every scoring decision: why consistency is weighted at 40%, what the genre diversity cap prevents, how repeat-selection prevention works, and what conditions allow an algorithmic rank-1 to be overridden. Written for donors and program leadership, not just engineers.</div>
+          <div class="ev-title">.github/workflows/ci.yml · Continuous integration</div>
+          <div class="ev-desc">Every push runs the dbt build, Python checks and a secret scan. Results are visible on the repository's Actions tab.</div>
         </div>
       </div>
     </div>
