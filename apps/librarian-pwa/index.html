@@ -1,0 +1,1748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#2c5530">
+    <title>JLF - Librarian</title>
+    <link rel="manifest" href="manifest.json">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: #f5f5f5; padding-bottom: 60px; }
+        
+        .header { background: #2c5530; color: white; padding: 16px; text-align: center; position: sticky; top: 0; z-index: 100; }
+        .header h1 { font-size: 20px; margin-bottom: 4px; }
+        .header p { font-size: 14px; opacity: 0.9; }
+        .user-bar { margin-top: 10px; display: flex; gap: 8px; justify-content: center; align-items: center; font-size: 12px; opacity: 0.95; }
+        .user-pill { background: rgba(255,255,255,0.15); border-radius: 999px; padding: 4px 10px; }
+        .btn-signout { background: rgba(255,255,255,0.2); color: #fff; border: 1px solid rgba(255,255,255,0.35); padding: 4px 10px; border-radius: 999px; cursor: pointer; font-size: 12px; }
+        
+        .status-bar { background: #4caf50; color: white; padding: 8px 16px; text-align: center; font-size: 13px; }
+        .status-bar.offline { background: #ff9800; }
+        .status-bar.syncing { background: #2196f3; }
+        .last-sync { background: #eef5ef; color: #2c5530; padding: 6px 16px; text-align: center; font-size: 12px; border-bottom: 1px solid #d9e7da; }
+        .last-sync.stale { background: #fff3cd; color: #856404; border-bottom-color: #ffe69c; }
+
+        /* Policy acknowledgment gate — shown after login if librarian hasn't accepted policy */
+        .policy-overlay { display: none; position: fixed; inset: 0; background: #f5f5f5; z-index: 9999; overflow-y: auto; }
+        .policy-overlay.active { display: block; }
+        .policy-card { max-width: 560px; margin: 40px auto; background: white; border-radius: 12px; box-shadow: 0 2px 16px rgba(0,0,0,0.1); overflow: hidden; }
+        .policy-card-header { background: #2c5530; color: white; padding: 24px; text-align: center; }
+        .policy-card-header h2 { font-size: 20px; margin-bottom: 6px; }
+        .policy-card-header p { font-size: 13px; opacity: 0.85; }
+        .policy-card-body { padding: 24px; }
+        .policy-card-body h3 { font-size: 15px; font-weight: 600; color: #2c5530; margin: 18px 0 8px; }
+        .policy-card-body h3:first-child { margin-top: 0; }
+        .policy-card-body p { font-size: 14px; color: #444; line-height: 1.6; margin-bottom: 10px; }
+        .policy-card-body ul { font-size: 14px; color: #444; line-height: 1.7; padding-left: 20px; margin-bottom: 10px; }
+        .policy-ack-checkbox { display: flex; align-items: flex-start; gap: 12px; background: #eef5ef; border: 1px solid #c3d9c5; border-radius: 8px; padding: 14px; margin: 20px 0 16px; cursor: pointer; }
+        .policy-ack-checkbox input { margin-top: 2px; width: 18px; height: 18px; accent-color: #2c5530; flex-shrink: 0; cursor: pointer; }
+        .policy-ack-checkbox label { font-size: 14px; color: #2c5530; font-weight: 500; cursor: pointer; line-height: 1.5; }
+        .btn-policy-confirm { width: 100%; padding: 14px; background: #2c5530; color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; opacity: 0.4; pointer-events: none; transition: opacity 0.2s; }
+        .btn-policy-confirm.ready { opacity: 1; pointer-events: auto; }
+        .btn-policy-confirm.ready:hover { background: #1e3d22; }
+        
+        .tabs { display: flex; background: white; border-bottom: 1px solid #ddd; }
+        .tab { flex: 1; padding: 14px; text-align: center; cursor: pointer; border-bottom: 2px solid transparent; font-weight: 500; }
+        .tab.active { border-bottom-color: #2c5530; color: #2c5530; }
+        
+        .container { padding: 16px; max-width: 600px; margin: 0 auto; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        
+        .child-card { background: white; border-radius: 8px; padding: 16px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .child-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+        .child-info h3 { font-size: 16px; margin-bottom: 4px; }
+        .child-info p { font-size: 14px; color: #666; }
+        .session-time { font-size: 13px; color: #999; margin-top: 4px; }
+        
+        .btn { background: #2c5530; color: white; border: none; padding: 10px 20px; border-radius: 6px; font-size: 14px; cursor: pointer; transition: background 0.2s; }
+        .btn:hover { background: #1e3d22; }
+        .btn:disabled { background: #ccc; cursor: not-allowed; }
+        .btn.danger { background: #d9534f; }
+        .btn.secondary { background: #6c757d; }
+        .btn-small { padding: 6px 12px; font-size: 13px; }
+        
+        .modal { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 1000; padding: 20px; }
+        .modal.active { display: flex; align-items: center; justify-content: center; }
+        .modal-content { background: white; border-radius: 12px; max-width: 500px; width: 100%; max-height: 90vh; overflow-y: auto; }
+        .modal-header { padding: 20px; border-bottom: 1px solid #eee; }
+        .modal-header h2 { font-size: 18px; }
+        .modal-body { padding: 20px; }
+        .modal-footer { padding: 16px 20px; border-top: 1px solid #eee; display: flex; gap: 12px; justify-content: flex-end; }
+        
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; margin-bottom: 6px; font-weight: 500; font-size: 14px; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; font-size: 14px; }
+        .form-group textarea { resize: vertical; min-height: 60px; }
+        
+        .book-entry { background: #f8f9fa; padding: 16px; border-radius: 8px; margin-bottom: 12px; position: relative; }
+        .book-entry-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .remove-book { background: none; border: none; color: #d9534f; cursor: pointer; font-size: 20px; padding: 0; width: 28px; height: 28px; }
+        
+        .add-book-btn { width: 100%; margin-top: 12px; background: #6c757d; }
+        
+        .loading { text-align: center; padding: 40px; color: #666; }
+        .empty-state { text-align: center; padding: 40px; color: #999; }
+        .error { background: #f8d7da; color: #721c24; padding: 12px; border-radius: 6px; margin-bottom: 16px; }
+        .success { background: #d4edda; color: #155724; padding: 12px; border-radius: 6px; margin-bottom: 16px; }
+        
+        .queue-count { background: #ff9800; color: white; padding: 2px 8px; border-radius: 12px; font-size: 12px; margin-left: 8px; }
+        .roster-tools { margin-bottom: 12px; }
+        .search-input { width: 100%; padding: 10px 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 14px; }
+        .search-meta { margin-top: 6px; font-size: 12px; color: #666; }
+
+        /* Consent modal */
+        .consent-badge { font-size: 11px; padding: 2px 8px; border-radius: 999px; font-weight: 600; margin-top: 4px; display: inline-block; }
+        .consent-badge.ok { background: #d4edda; color: #155724; }
+        .consent-badge.missing { background: #fff3cd; color: #856404; }
+        .btn-consent { background: none; border: 1px solid #2c5530; color: #2c5530; padding: 6px 12px; border-radius: 6px; font-size: 12px; cursor: pointer; margin-top: 8px; }
+        .btn-consent:hover { background: #eef5ef; }
+        .consent-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #f0f0f0; font-size: 14px; }
+        .consent-row:last-child { border-bottom: none; }
+        .consent-row .label { color: #444; }
+        .consent-tick { font-size: 18px; }
+        .consent-tick.yes { color: #2c5530; }
+        .consent-tick.no { color: #ccc; }
+
+    </style>
+</head>
+<body>
+
+<!-- Policy acknowledgment overlay — shown after login if librarian hasn't accepted the current policy.
+     Controlled by checkPolicyAck() in the auth bootstrap below.
+     Hidden by default; JS adds class 'active' to show it. -->
+<div id="policy-overlay" class="policy-overlay">
+  <div class="policy-card">
+    <div class="policy-card-header">
+      <h2>Jamaica Literacy Foundation</h2>
+      <p>Safeguarding Policy &mdash; Please read and acknowledge before continuing</p>
+    </div>
+    <div class="policy-card-body">
+      <h3>Our Commitment to Child Safety</h3>
+      <p>The Jamaica Literacy Foundation is committed to the safety, dignity, and wellbeing of every child who participates in our program. All adults with access to this system are required to understand and uphold our safeguarding standards.</p>
+
+      <h3>Your Responsibilities</h3>
+      <ul>
+        <li>Only record accurate, factual information about children in your care</li>
+        <li>Never share children's personal data with unauthorised individuals</li>
+        <li>Report any safeguarding concerns to your parish coordinator immediately</li>
+        <li>Ensure parental consent is obtained and recorded before registering any child</li>
+        <li>Never photograph or record children without documented photo/video consent</li>
+        <li>Treat all children with dignity and respect at all times</li>
+      </ul>
+
+      <h3>Data Protection</h3>
+      <p>Children's personal information collected through this system is used solely for program administration. Data is stored securely and access is restricted to authorised staff only. Consent can be withdrawn by a guardian at any time &mdash; contact your coordinator to process this.</p>
+
+      <h3>Reporting Concerns</h3>
+      <p>If you observe or suspect any situation that puts a child at risk, report it immediately to your parish coordinator or the JLF Foundation Administrator. Do not attempt to investigate safeguarding concerns independently.</p>
+
+      <div class="policy-ack-checkbox" onclick="togglePolicyCheck()">
+        <input type="checkbox" id="policy-checkbox">
+        <label for="policy-checkbox">I have read and understood the JLF Safeguarding Policy. I agree to uphold these standards in my role as a librarian.</label>
+      </div>
+
+      <button class="btn-policy-confirm" id="policy-confirm-btn" onclick="confirmPolicyAck()">
+        Confirm &amp; Continue
+      </button>
+    </div>
+  </div>
+</div>
+
+    <div class="header">
+        <h1>Jamaica Literacy Foundation</h1>
+        <p>Librarian Portal</p>
+        <div id="user-bar" class="user-bar">
+            <span id="librarian-name" class="user-pill">Not signed in</span>
+            <button type="button" class="btn-signout" onclick="signOut()">Sign out</button>
+        </div>
+    </div>
+    
+    <div id="status-bar" class="status-bar">
+        ✓ Online
+    </div>
+    <div id="last-sync" class="last-sync">Last synced: never</div>
+
+    <div class="tabs">
+        <div class="tab active" onclick="switchTab('roster', event)">Roster</div>
+        <div class="tab" onclick="switchTab('active', event)">
+            Active Sessions
+            <span id="active-count" class="queue-count" style="display: none;">0</span>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div id="error" class="error" style="display: none;"></div>
+        <div id="success" class="success" style="display: none;"></div>
+        
+        <!-- Roster Tab -->
+        <div id="tab-roster" class="tab-content active">
+            <div class="roster-tools">
+                <button onclick="openRegisterModal()" style="width:100%;padding:12px;background:#2c5530;color:white;border:none;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;margin-bottom:12px;">+ Register New Child</button>
+                <input
+                    id="roster-search"
+                    class="search-input"
+                    type="search"
+                    placeholder="Search child by name or parish"
+                    oninput="handleRosterSearch(this.value)"
+                    onkeydown="handleRosterSearchKeydown(event)"
+                    autocomplete="off"
+                >
+                <div id="roster-search-meta" class="search-meta"></div>
+            </div>
+            <div id="children-list">
+                <div class="loading">Loading children...</div>
+            </div>
+        </div>
+        
+        <!-- Active Sessions Tab -->
+        <div id="tab-active" class="tab-content">
+            <div id="active-sessions">
+                <div class="loading">Loading active sessions...</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="checkout-title">Check Out</h2>
+            </div>
+            <div class="modal-body">
+                <div id="books-container">
+                    <!-- Book entries will be added here -->
+                </div>
+                <button class="btn add-book-btn" onclick="addBookEntry()">+ Add Another Book</button>
+            </div>
+            <div class="modal-footer">
+                <button class="btn secondary" onclick="closeCheckoutModal()">Cancel</button>
+                <button class="btn" onclick="submitCheckout()">Complete Check-out</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Check-in Confirm Modal -->
+    <div id="checkin-confirm-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Confirm Check In</h2>
+            </div>
+            <div class="modal-body">
+                <p id="checkin-confirm-text">Are you sure you want to check in this child?</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn secondary" onclick="closeCheckInConfirmModal()">Cancel</button>
+                <button id="checkin-confirm-btn" class="btn" onclick="confirmCheckIn()">Yes, Check In</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="db.js"></script>
+    <script>
+// ─── COGNITO CONFIG ───────────────────────────────────────────
+const COGNITO_CONFIG = {
+  domain: 'https://us-east-1dvougq1da.auth.us-east-1.amazoncognito.com',
+  clientId: '10emga775od5pq5chnbpljsvsc',
+  redirectUri: `${window.location.origin}/index.html`,
+  scopes: 'openid email profile'
+};
+
+// ─── PKCE HELPERS ─────────────────────────────────────────────
+
+function generateCodeVerifier() {
+  const array = new Uint8Array(32);
+  crypto.getRandomValues(array);
+  return base64URLEncode(array);
+}
+
+function generateCodeChallenge(verifier) {
+  return crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier))
+    .then(hash => base64URLEncode(new Uint8Array(hash)));
+}
+
+function base64URLEncode(array) {
+  return btoa(String.fromCharCode(...array))
+    .replace(/\+/g, '-')
+    .replace(/\//g, '_')
+    .replace(/=/g, '');
+}
+
+// ─── AUTH HELPERS ─────────────────────────────────────────────
+
+function getLoginUrl() {
+  const codeVerifier = generateCodeVerifier();
+  sessionStorage.setItem('jlf_code_verifier', codeVerifier);
+  
+  return generateCodeChallenge(codeVerifier).then(codeChallenge => {
+    const params = new URLSearchParams({
+      response_type: 'code',
+      client_id: COGNITO_CONFIG.clientId,
+      redirect_uri: COGNITO_CONFIG.redirectUri,
+      scope: COGNITO_CONFIG.scopes,
+      code_challenge: codeChallenge,
+      code_challenge_method: 'S256'
+    });
+    return `${COGNITO_CONFIG.domain}/oauth2/authorize?${params}`;
+  });
+}
+
+function getLogoutUrl() {
+  const params = new URLSearchParams({
+    client_id: COGNITO_CONFIG.clientId,
+    logout_uri: COGNITO_CONFIG.redirectUri
+  });
+  return `${COGNITO_CONFIG.domain}/logout?${params}`;
+}
+
+function saveTokens(tokens) {
+  localStorage.setItem('jlf_id_token', tokens.id_token);
+  localStorage.setItem('jlf_access_token', tokens.access_token);
+  localStorage.setItem('jlf_token_expiry', Date.now() + (tokens.expires_in * 1000));
+}
+
+function getStoredToken() {
+  const expiry = localStorage.getItem('jlf_token_expiry');
+  if (!expiry || Date.now() > parseInt(expiry)) {
+    clearTokens();
+    return null;
+  }
+  return localStorage.getItem('jlf_id_token');
+}
+
+function clearTokens() {
+  localStorage.removeItem('jlf_id_token');
+  localStorage.removeItem('jlf_access_token');
+  localStorage.removeItem('jlf_token_expiry');
+  localStorage.removeItem('jlf_librarian');
+}
+
+function parseJwt(token) {
+  const base64 = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+  return JSON.parse(atob(base64));
+}
+
+function getCurrentLibrarian() {
+  const token = getStoredToken();
+  if (!token) return null;
+  const claims = parseJwt(token);
+  return {
+    id: claims.sub,
+    email: claims.email,
+    name: claims.name || claims.email
+  };
+}
+
+// ─── AUTH FLOW ────────────────────────────────────────────────
+
+async function exchangeCodeForTokens(code) {
+  const codeVerifier = sessionStorage.getItem('jlf_code_verifier');
+  sessionStorage.removeItem('jlf_code_verifier'); // Clean up
+  
+  const response = await fetch(`${COGNITO_CONFIG.domain}/oauth2/token`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({
+      grant_type: 'authorization_code',
+      client_id: COGNITO_CONFIG.clientId,
+      redirect_uri: COGNITO_CONFIG.redirectUri,
+      code,
+      code_verifier: codeVerifier
+    })
+  });
+  if (!response.ok) throw new Error('Token exchange failed');
+  return response.json();
+}
+
+async function initAuth() {
+  // Check if Cognito just redirected back with an auth code
+  const urlParams = new URLSearchParams(window.location.search);
+  const code = urlParams.get('code');
+
+  if (code) {
+    // Exchange the code for real tokens
+    try {
+      const tokens = await exchangeCodeForTokens(code);
+      saveTokens(tokens);
+      // Clean the URL so the code doesn't stay visible
+      window.history.replaceState({}, document.title, window.location.pathname);
+    } catch (err) {
+      console.error('Auth failed:', err);
+      window.location.href = await getLoginUrl();
+      return false;
+    }
+  }
+
+  // Check if we have a valid stored token
+  const token = getStoredToken();
+  if (!token) {
+    window.location.href = await getLoginUrl();
+    return false;
+  }
+
+  // Store librarian info for use throughout the app
+  const librarian = getCurrentLibrarian();
+  localStorage.setItem('jlf_librarian', JSON.stringify(librarian));
+  return true;
+}
+
+function signOut() {
+  clearTokens();
+  window.location.href = getLogoutUrl();
+}
+
+function authHeaders() {
+  const token = getStoredToken();
+  return {
+    'Content-Type': 'application/json',
+    'Authorization': `Bearer ${token}`
+  };
+}
+
+        const API_URL = 'https://wszkv1szd4.execute-api.us-east-1.amazonaws.com';
+        let BRANCH_ID = null; // Set dynamically from /librarians/me after login
+        let LIBRARIAN_ID = null;
+        const ACTIVE_SESSIONS_CACHE_KEY = 'jlf_active_sessions_cache_v1';
+        const CHILDREN_CACHE_KEY = 'jlf_children_cache_v1';
+        const LAST_SYNC_KEY = 'jlf_last_sync_at_v1';
+        const LAST_SYNC_STALE_HOURS = 24;
+        
+        let currentSession = null;
+        let bookCount = 0;
+        let allChildren = [];
+        let rosterSearchTerm = '';
+        let pendingCheckIn = null;
+        let checkInBlockedChildIds = new Set();
+        
+        // Register Service Worker (scope-safe for root or subpath hosting)
+        if ('serviceWorker' in navigator) {
+            const swUrl = new URL('./service-worker.js', window.location.href);
+
+            navigator.serviceWorker.addEventListener('controllerchange', () => {
+                console.log('Service Worker now controlling this page');
+            });
+
+            navigator.serviceWorker.register(swUrl.href, { scope: './' })
+                .then(async () => {
+                    console.log('Service Worker registered');
+
+                    // Wait until there is an active worker for this scope.
+                    await navigator.serviceWorker.ready;
+
+                    // On first load after install/update, page may still be uncontrolled.
+                    // Retry navigation a limited number of times to acquire controller.
+                    if (!navigator.serviceWorker.controller) {
+                        const attempts = Number(sessionStorage.getItem('sw-control-retries') || '0');
+                        if (attempts < 2) {
+                            sessionStorage.setItem('sw-control-retries', String(attempts + 1));
+                            setTimeout(() => window.location.reload(), 100);
+                            return;
+                        }
+                    }
+
+                    sessionStorage.removeItem('sw-control-retries');
+                })
+                .catch(err => console.error('Service Worker registration failed:', err));
+        }
+        
+        // Online/Offline Status
+        function updateOnlineStatus() {
+            const statusBar = document.getElementById('status-bar');
+            if (navigator.onLine) {
+                statusBar.textContent = '✓ Online';
+                statusBar.className = 'status-bar';
+                if (getStoredToken()) {
+                    syncQueuedRequests();
+                }
+            } else {
+                statusBar.textContent = '⚠ Offline - Changes will sync when online';
+                statusBar.className = 'status-bar offline';
+            }
+        }
+        
+        window.addEventListener('online', updateOnlineStatus);
+        window.addEventListener('offline', updateOnlineStatus);
+        updateOnlineStatus();
+        renderLastSynced();
+        
+        // Tab Switching
+        function switchTab(tabName, event) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            
+            // Activate the tab button (find by onclick attribute if no event)
+            if (event && event.target) {
+                event.target.classList.add('active');
+            } else {
+                // Find and activate the correct tab button
+                const tabs = document.querySelectorAll('.tab');
+                tabs.forEach(tab => {
+                    if (tab.textContent.toLowerCase().includes(tabName)) {
+                        tab.classList.add('active');
+                    }
+                });
+            }
+            
+            document.getElementById('tab-' + tabName).classList.add('active');
+            
+            if (tabName === 'active') {
+                refreshActiveSessions();
+            }
+        }
+        
+        // Generate UUID
+        function generateUUID() {
+            return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+                const r = Math.random() * 16 | 0;
+                return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
+            });
+        }
+        
+        function saveActiveSessionsCache(sessions) {
+            try {
+                localStorage.setItem(ACTIVE_SESSIONS_CACHE_KEY, JSON.stringify(sessions || []));
+            } catch (e) {
+                console.warn('Failed to cache active sessions:', e);
+            }
+        }
+
+        function getActiveSessionsCache() {
+            try {
+                const raw = localStorage.getItem(ACTIVE_SESSIONS_CACHE_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (e) {
+                console.warn('Failed to read cached active sessions:', e);
+                return [];
+            }
+        }
+
+        function saveChildrenCache(children) {
+            try {
+                localStorage.setItem(CHILDREN_CACHE_KEY, JSON.stringify(children || []));
+            } catch (e) {
+                console.warn('Failed to cache children:', e);
+            }
+        }
+
+        function getChildrenCache() {
+            try {
+                const raw = localStorage.getItem(CHILDREN_CACHE_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (e) {
+                console.warn('Failed to read cached children:', e);
+                return [];
+            }
+        }
+
+        function formatLastSynced(iso) {
+            if (!iso) return 'never';
+            const d = new Date(iso);
+            if (Number.isNaN(d.getTime())) return 'never';
+            return d.toLocaleString();
+        }
+
+        function renderLastSynced() {
+            const el = document.getElementById('last-sync');
+            if (!el) return;
+
+            const iso = localStorage.getItem(LAST_SYNC_KEY);
+            const label = formatLastSynced(iso);
+            const parsed = iso ? new Date(iso) : null;
+            const isValid = !!parsed && !Number.isNaN(parsed.getTime());
+            const staleMs = LAST_SYNC_STALE_HOURS * 60 * 60 * 1000;
+            const isStale = isValid ? (Date.now() - parsed.getTime()) > staleMs : false;
+
+            el.classList.toggle('stale', isStale);
+            el.textContent = `Last synced: ${label}${isStale ? ' (stale)' : ''}`;
+        }
+
+        function markLastSyncedNow() {
+            const nowIso = new Date().toISOString();
+            localStorage.setItem(LAST_SYNC_KEY, nowIso);
+            renderLastSynced();
+        }
+
+        async function hasPendingCheckinForChild(childId) {
+            const queue = await getQueue();
+            return (queue || []).some(item =>
+                item.url &&
+                item.url.includes('/sessions/checkin') &&
+                item.body &&
+                item.body.child_id === childId
+            );
+        }
+
+        async function upsertQueuedCheckinByChild(checkin) {
+            const existing = await getQueuedCheckins();
+            const dupes = (existing || []).filter(q => q.child_id === checkin.child_id);
+            for (const d of dupes) {
+                await removeQueuedCheckin(d.client_id);
+            }
+            await addQueuedCheckin(checkin);
+        }
+
+        async function queueOfflineCheckin(childId, childName, payload, clientId, occurredAt) {
+            if (await hasPendingCheckinForChild(childId)) {
+                showSuccess(`${childName} already has a queued offline check-in`);
+                switchTab('active');
+                refreshActiveSessions();
+                return false;
+            }
+
+            await queueRequest('/sessions/checkin', payload);
+            await upsertQueuedCheckinByChild({
+                client_id: clientId,
+                child_id: childId,
+                child_name: childName,
+                branch_id: BRANCH_ID,
+                checked_in_at: occurredAt,
+                timestamp: occurredAt
+            });
+
+            showSuccess(`${childName} check-in queued (offline)`);
+            switchTab('active');
+            refreshActiveSessions();
+            return true;
+        }
+
+        // Load Children
+        async function loadChildren() {
+            if (!navigator.onLine) {
+                setRosterChildren(getChildrenCache());
+                return;
+            }
+
+            try {
+                const res = await fetch(API_URL + '/children', { headers: authHeaders() });
+                if (!res.ok) throw new Error(`Children API ${res.status}`);
+
+                const data = await res.json();
+                const children = data.children || [];
+                saveChildrenCache(children);
+                setRosterChildren(children);
+                markLastSyncedNow();
+            } catch (err) {
+                const cachedChildren = getChildrenCache();
+                setRosterChildren(cachedChildren);
+
+                if (cachedChildren.length === 0) {
+                    showError('Failed to load children: ' + err.message);
+                }
+            }
+        }
+        
+        function normalizeChildId(childId) {
+            return String(childId || '');
+        }
+
+        function isChildCheckInBlocked(childId) {
+            return checkInBlockedChildIds.has(normalizeChildId(childId));
+        }
+
+        function refreshCheckInBlockedChildren(activeLikeSessions) {
+            checkInBlockedChildIds = new Set(
+                (activeLikeSessions || []).map(s => normalizeChildId(s.child_id)).filter(Boolean)
+            );
+
+            if (allChildren.length > 0) {
+                renderRosterList();
+            }
+        }
+
+        function updateRosterSearchMeta(visibleCount, totalCount) {
+            const meta = document.getElementById('roster-search-meta');
+            if (!meta) return;
+            if (!rosterSearchTerm) {
+                meta.textContent = `${totalCount} child${totalCount === 1 ? '' : 'ren'}`;
+                return;
+            }
+            meta.textContent = `${visibleCount} of ${totalCount} child${totalCount === 1 ? '' : 'ren'} shown`;
+        }
+
+        function setRosterChildren(children) {
+            allChildren = Array.isArray(children) ? children : [];
+            renderRosterList();
+        }
+
+        function handleRosterSearch(value) {
+            rosterSearchTerm = String(value || '').trim().toLowerCase();
+            renderRosterList();
+        }
+
+        function getFirstVisibleCheckInButton() {
+            return document.querySelector('#children-list .checkin-trigger:not(:disabled)');
+        }
+
+        function focusRosterSearch() {
+            const input = document.getElementById('roster-search');
+            if (!input) return;
+            if (!document.getElementById('tab-roster').classList.contains('active')) {
+                switchTab('roster');
+            }
+            input.focus();
+            input.select();
+        }
+
+        function handleRosterSearchKeydown(event) {
+            if (event.key === 'Enter') {
+                const first = getFirstVisibleCheckInButton();
+                if (first) {
+                    event.preventDefault();
+                    first.focus();
+                    first.click();
+                }
+                return;
+            }
+
+            if (event.key === 'Escape') {
+                const input = event.target;
+                if (input && input.value) {
+                    event.preventDefault();
+                    input.value = '';
+                    handleRosterSearch('');
+                }
+            }
+        }
+
+        function renderRosterList() {
+            const total = allChildren.length;
+            const filtered = allChildren.filter((child) => {
+                if (!rosterSearchTerm) return true;
+                const name = `${child.first_name || ''} ${child.last_name || ''}`.toLowerCase();
+                const parish = String(child.parish || '').toLowerCase();
+                return name.includes(rosterSearchTerm) || parish.includes(rosterSearchTerm);
+            });
+
+            updateRosterSearchMeta(filtered.length, total);
+            renderChildren(filtered);
+        }
+
+        function requestCheckIn(childId, childName) {
+            if (isChildCheckInBlocked(childId)) {
+                showError(`${childName} already has an active session`);
+                return;
+            }
+
+            pendingCheckIn = { childId, childName };
+            const text = document.getElementById('checkin-confirm-text');
+            if (text) text.textContent = `Check in ${childName}?`;
+            document.getElementById('checkin-confirm-modal').classList.add('active');
+        }
+
+        function closeCheckInConfirmModal() {
+            document.getElementById('checkin-confirm-modal').classList.remove('active');
+            pendingCheckIn = null;
+        }
+
+        async function confirmCheckIn() {
+            if (!pendingCheckIn) return;
+
+            const btn = document.getElementById('checkin-confirm-btn');
+            const originalLabel = btn ? btn.textContent : '';
+            if (btn) {
+                btn.disabled = true;
+                btn.textContent = 'Checking in...';
+            }
+
+            const { childId, childName } = pendingCheckIn;
+            closeCheckInConfirmModal();
+
+            try {
+                await checkIn(childId, childName);
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.textContent = originalLabel || 'Yes, Check In';
+                }
+            }
+        }
+
+        function renderChildren(children) {
+            const container = document.getElementById('children-list');
+            if (!children || children.length === 0) {
+                container.innerHTML = '<div class="empty-state">No children found</div>';
+                return;
+            }
+            
+            let html = '';
+            children.forEach(child => {
+                const childName = `${child.first_name} ${child.last_name}`;
+                const blocked = isChildCheckInBlocked(child.id);
+                const disabledAttr = blocked ? 'disabled' : '';
+                const titleAttr = blocked ? 'title="Already in an active session"' : '';
+
+                html += `
+                    <div class="child-card">
+                        <div class="child-card-header">
+                            <div class="child-info">
+                                <h3>${childName}</h3>
+                                <p>${child.parish}</p>
+                            </div>
+                            <button type="button" class="btn checkin-trigger" ${disabledAttr} ${titleAttr} onclick="requestCheckIn('${child.id}', '${childName}')">
+                                ${blocked ? 'Already Checked In' : 'Check In'}
+                            </button>
+                        </div>
+                        <button type="button" class="btn-consent" onclick="openConsentModal('${child.id}', '${childName}')">View / Update Consent</button>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+        
+        // Check In
+        async function checkIn(childId, childName) {
+            if (isChildCheckInBlocked(childId)) {
+                showError(`${childName} already has an active session`);
+                return;
+            }
+
+            const clientId = generateUUID();
+            const occurredAt = new Date().toISOString();
+            const payload = {
+                child_id: childId,
+                branch_id: BRANCH_ID,
+                client_id: clientId,
+                client_occurred_at: occurredAt,
+                client_checked_in_at: occurredAt
+            };
+            
+            try {
+                const response = await fetch(API_URL + '/sessions/checkin', {
+                    method: 'POST',
+                    headers: authHeaders(),
+                    body: JSON.stringify(payload)
+                });
+
+                let data = null;
+                try {
+                    data = await response.json();
+                } catch (_) {
+                    data = null;
+                }
+
+                // Service worker may return 202 queued for offline POSTs.
+                if (response.status === 202 || data?.status === 'queued') {
+                    await queueOfflineCheckin(childId, childName, payload, clientId, occurredAt);
+                    return;
+                }
+
+                if (!response.ok) throw new Error(data?.error || 'Check-in failed');
+
+                markLastSyncedNow();
+                showSuccess(`${childName} checked in successfully`);
+
+                // Switch to active sessions tab
+                switchTab('active');
+                refreshActiveSessions();
+
+            } catch (error) {
+                if (!navigator.onLine) {
+                    await queueOfflineCheckin(childId, childName, payload, clientId, occurredAt);
+                } else {
+                    showError('Check-in failed: ' + error.message);
+                }
+            }
+        }
+        
+        // Load Active Sessions
+        function loadActiveSessions() {
+            fetch(API_URL + '/sessions/active', { headers: authHeaders() })
+                .then(res => res.json())
+                .then(data => renderActiveSessions(data.active_sessions))
+                .catch(err => {
+                    document.getElementById('active-sessions').innerHTML = 
+                        '<div class="empty-state">Failed to load active sessions</div>';
+                });
+        }
+        async function loadActiveSessionsWithQueued() {
+            let serverSessions = [];
+
+            if (!navigator.onLine) {
+                serverSessions = getActiveSessionsCache();
+            } else {
+                try {
+                    const res = await fetch(API_URL + '/sessions/active', { headers: authHeaders() });
+                    if (!res.ok) throw new Error(`Active sessions API ${res.status}`);
+
+                    const data = await res.json();
+                    serverSessions = data.active_sessions || [];
+                    saveActiveSessionsCache(serverSessions);
+                    markLastSyncedNow();
+                } catch (err) {
+                    // Offline/retry path: use the most recent successful active-session snapshot.
+                    serverSessions = getActiveSessionsCache();
+                }
+            }
+
+            const queue = await getQueue();
+            const queuedCheckoutSessionIds = new Set(
+                (queue || [])
+                    .filter(item => item.url && item.url.includes('/sessions/checkout') && item.body && item.body.session_id)
+                    .map(item => item.body.session_id)
+            );
+
+            // If checkout is queued locally, hide that session from active list until sync completes.
+            serverSessions = serverSessions.filter(s => !queuedCheckoutSessionIds.has(s.session_id));
+
+            const queued = await getQueuedCheckins();
+            const latestQueuedByChild = new Map();
+            for (const q of (queued || [])) {
+                const prev = latestQueuedByChild.get(q.child_id);
+                if (!prev) {
+                    latestQueuedByChild.set(q.child_id, q);
+                    continue;
+                }
+
+                const prevTs = Date.parse(prev.timestamp || prev.checked_in_at || 0) || 0;
+                const currTs = Date.parse(q.timestamp || q.checked_in_at || 0) || 0;
+                if (currTs >= prevTs) {
+                    latestQueuedByChild.set(q.child_id, q);
+                }
+            }
+
+            const serverChildIds = new Set(serverSessions.map(s => s.child_id));
+            const queuedOnly = [...latestQueuedByChild.values()].filter(q => !serverChildIds.has(q.child_id));
+
+            const queuedSessions = queuedOnly.map(q => ({
+                session_id: null,
+                child_id: q.child_id,
+                child_name: q.child_name,
+                checked_in_at: q.checked_in_at,
+                branch_id: q.branch_id || BRANCH_ID,
+                is_queued: true,
+                client_id: q.client_id
+            }));
+
+            const merged = [...queuedSessions, ...serverSessions];
+            refreshCheckInBlockedChildren(merged);
+            renderActiveSessions(merged);
+        }
+        function refreshActiveSessions() {
+        // use the merged version
+            return loadActiveSessionsWithQueued();
+        }
+
+        
+        function renderActiveSessions(sessions) {
+            const container = document.getElementById('active-sessions');
+            const countBadge = document.getElementById('active-count');
+            
+            if (!sessions || sessions.length === 0) {
+                container.innerHTML = '<div class="empty-state">No active sessions</div>';
+                countBadge.style.display = 'none';
+                return;
+            }
+            
+            countBadge.textContent = sessions.length;
+            countBadge.style.display = 'inline-block';
+            
+            let html = '';
+            sessions.forEach(session => {
+                const checkedInTime = parseTimestamp(session.checked_in_at);
+                const timeAgo = getTimeAgo(checkedInTime);
+                const queuedBadge = session.is_queued
+                    ? '<span style="background:#ff9800;color:white;padding:2px 8px;border-radius:10px;font-size:11px;margin-left:8px;">offline</span>'
+                    : '';
+
+                const checkoutDisabled = session.is_queued ? 'disabled' : '';
+                const checkoutTitle = session.is_queued ? 'Offline check-in not synced yet' : '';
+                const checkoutOnclick = session.is_queued
+                    ? ''
+                    : `onclick='openCheckoutModal(${JSON.stringify(session)})'`;
+
+                html += `
+                    <div class="child-card">
+                        <div class="child-card-header">
+                            <div class="child-info">
+                                <h3>${session.child_name}${queuedBadge}</h3>
+                                <p class="session-time" data-checked-in-at="${session.checked_in_at}">Checked in ${timeAgo}</p>
+                            </div>
+                            <button class="btn danger btn-small"
+                                    ${checkoutDisabled}
+                                    title="${checkoutTitle}"
+                                    ${checkoutOnclick}>
+                                Check Out
+                            </button>
+
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+            updateTimeAgoLabels(); // Update immediately after rendering
+
+        }
+
+
+        function parseTimestamp(ts) {
+            if (!ts) return null;
+            if (ts instanceof Date) return ts;
+
+            const s = String(ts).trim();
+            const hasTZ = /Z$|[+-]\d{2}:\d{2}$/.test(s);
+            return new Date(hasTZ ? s : s + 'Z');
+        }
+
+        function getTimeAgo(dateOrString) {
+            if (!dateOrString) return 'just now';
+            const d = (dateOrString instanceof Date) ? dateOrString : new Date(dateOrString);
+            const minutes = Math.floor((Date.now() - d.getTime()) / 60000);
+
+            if (!isFinite(minutes) || minutes < 0) return 'just now';
+            if (minutes < 1) return 'just now';
+            if (minutes === 1) return '1 minute ago';
+            if (minutes < 60) return `${minutes} minutes ago`;
+            const hours = Math.floor(minutes / 60);
+            if (hours === 1) return '1 hour ago';
+            return `${hours} hours ago`;
+        }
+       // Auto-refresh active sessions every 60 seconds to update "time ago"
+        setInterval(() => {
+            // Only update the "time ago" labels when the Active Sessions tab is active
+            if (document.getElementById('tab-active').classList.contains('active')) {
+                updateTimeAgoLabels();
+            }
+        }, 60000); // 60 seconds 
+
+        
+        // Checkout Modal
+        function openCheckoutModal(session) {
+            currentSession = session;
+            document.getElementById('checkout-title').textContent = 
+                `Check Out: ${session.child_name}`;
+            
+            // Clear and add first book entry
+            document.getElementById('books-container').innerHTML = '';
+            bookCount = 0;
+            addBookEntry();
+            
+            document.getElementById('checkout-modal').classList.add('active');
+        }
+        
+        function closeCheckoutModal() {
+            document.getElementById('checkout-modal').classList.remove('active');
+            currentSession = null;
+        }
+        
+        function addBookEntry() {
+            bookCount++;
+            const container = document.getElementById('books-container');
+            const bookId = 'book-' + bookCount;
+            
+            const genres = ['Fiction', 'Non-Fiction', 'Fantasy', 'Science', 'Biography', 'History', 'Poetry', 'Mystery'];
+            
+            const html = `
+                <div class="book-entry" id="${bookId}">
+                    <div class="book-entry-header">
+                        <strong>Book ${bookCount}</strong>
+                        ${bookCount > 1 ? `<button class="remove-book" onclick="removeBookEntry('${bookId}')">×</button>` : ''}
+                    </div>
+                    <div class="form-group">
+                        <label>Title *</label>
+                        <input type="text" class="book-title" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Genre *</label>
+                        <select class="book-genre" required>
+                            <option value="">Select genre...</option>
+                            ${genres.map(g => `<option value="${g}">${g}</option>`).join('')}
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Notes (optional)</label>
+                        <textarea class="book-notes" placeholder="Reading level, comprehension, engagement..."></textarea>
+                    </div>
+                </div>
+            `;
+            
+            container.insertAdjacentHTML('beforeend', html);
+        }
+        
+        function removeBookEntry(bookId) {
+            document.getElementById(bookId).remove();
+        }
+        
+        function updateTimeAgoLabels() {
+            document.querySelectorAll('#active-sessions .session-time[data-checked-in-at]')
+                .forEach(el => {
+                    const iso = el.getAttribute('data-checked-in-at');
+                    const dt = parseTimestamp(iso);
+                    const label = getTimeAgo(dt);
+                    el.textContent = `Checked in ${label}`;
+                });
+        }
+
+        // Submit Checkout
+        async function submitCheckout() {
+            if (!currentSession) return;
+            
+            // Collect book data
+            const books = [];
+            const bookEntries = document.querySelectorAll('.book-entry');
+            
+            for (let entry of bookEntries) {
+                const title = entry.querySelector('.book-title').value.trim();
+                const genre = entry.querySelector('.book-genre').value;
+                const notes = entry.querySelector('.book-notes').value.trim();
+                
+                if (!title || !genre) {
+                    showError('Please fill in all required fields (Title and Genre)');
+                    return;
+                }
+                
+                books.push({
+                    book_title: title,
+                    book_genre: genre,
+                    librarian_notes: notes || null
+                });
+            }
+            
+            const clientId = generateUUID();
+            const occurredAt = new Date().toISOString();
+            const payload = {
+                session_id: currentSession.session_id,
+                librarian_id: LIBRARIAN_ID,
+                client_id: clientId,
+                client_occurred_at: occurredAt,
+                client_checked_out_at: occurredAt,
+                books: books
+            };
+            
+            try {
+                const response = await fetch(API_URL + '/sessions/checkout', {
+                    method: 'POST',
+                    headers: authHeaders(),
+                    body: JSON.stringify(payload)
+                });
+
+                let data = null;
+                try {
+                    data = await response.json();
+                } catch (_) {
+                    data = null;
+                }
+
+                // Service worker may return 202 queued for offline POSTs.
+                if (response.status === 202 || data?.status === 'queued') {
+                    await queueRequest('/sessions/checkout', payload);
+                    showSuccess(`${currentSession.child_name} checkout queued (offline)`);
+                    closeCheckoutModal();
+                    refreshActiveSessions();
+                    return;
+                }
+
+                if (!response.ok) {
+                    throw new Error(data?.error || 'Checkout failed');
+                }
+
+                markLastSyncedNow();
+                showSuccess(`${currentSession.child_name} checked out - ${books.length} book(s) logged`);
+                closeCheckoutModal();
+                refreshActiveSessions();
+
+            } catch (error) {
+                if (!navigator.onLine) {
+                    // Queue for offline sync
+                    await queueRequest('/sessions/checkout', payload);
+                    showSuccess(`${currentSession.child_name} checkout queued (offline)`);
+                    closeCheckoutModal();
+                    refreshActiveSessions();
+                } else {
+                    showError('Checkout failed: ' + error.message);
+                }
+            }
+        }
+        
+        // Queue Management (uses db.js)
+        async function queueRequest(endpoint, payload) {
+            const queuedAt = new Date().toISOString();
+            await addToQueue({
+                url: API_URL + endpoint,
+                method: 'POST',
+                body: payload,
+                timestamp: payload.client_occurred_at || queuedAt,
+                queued_at: queuedAt
+            });
+        }
+        
+        async function syncQueuedRequests() {
+            if (!navigator.onLine) return;
+            
+            const queue = await getQueue();
+            if (queue.length === 0) return;
+
+            queue.sort((a, b) => {
+                const ta = Date.parse(a.timestamp || a.queued_at || 0) || 0;
+                const tb = Date.parse(b.timestamp || b.queued_at || 0) || 0;
+                return ta - tb;
+            });
+            
+            const statusBar = document.getElementById('status-bar');
+            statusBar.textContent = `⟳ Syncing ${queue.length} queued request(s)...`;
+            statusBar.className = 'status-bar syncing';
+            let syncedAny = false;
+
+            for (let item of queue) {
+                try {
+                    const response = await fetch(item.url, {
+                        method: item.method,
+                        headers: authHeaders(),
+                        body: JSON.stringify(item.body)
+                    });
+                    
+                    if (!response.ok) {
+                        console.error('Sync failed for item (non-2xx):', item.id, response.status);
+                        showError(`Sync paused: server returned ${response.status}`);
+                        break;
+                    }
+
+                    await removeFromQueue(item.id);
+                    syncedAny = true;
+
+                    // If this was a check-in, remove from queued check-ins display
+                    if (item.url.includes('/sessions/checkin') && item.body && item.body.client_id) {
+                        await removeQueuedCheckin(item.body.client_id);
+                    }
+
+                } catch (error) {
+                    console.error('Sync failed for item:', item.id, error);
+                    break; // Stop syncing if we hit an error
+                }
+            }
+            
+            if (syncedAny) markLastSyncedNow();
+            updateOnlineStatus();
+            refreshActiveSessions(); // Refresh to show synced data
+        }
+        
+        // Notifications
+        function showError(message) {
+            const div = document.getElementById('error');
+            div.textContent = message;
+            div.style.display = 'block';
+            setTimeout(() => div.style.display = 'none', 5000);
+        }
+        
+        function showSuccess(message) {
+            const div = document.getElementById('success');
+            div.textContent = message;
+            div.style.display = 'block';
+            setTimeout(() => div.style.display = 'none', 3000);
+        }
+        
+        // Global keyboard shortcuts (desktop-friendly, harmless on mobile)
+        document.addEventListener('keydown', (event) => {
+            const target = event.target;
+            const tag = (target && target.tagName ? target.tagName : '').toLowerCase();
+            const isTyping = tag === 'input' || tag === 'textarea' || tag === 'select' || (target && target.isContentEditable);
+
+            // Focus roster search quickly.
+            if ((event.key === '/' && !isTyping) || ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k')) {
+                event.preventDefault();
+                focusRosterSearch();
+                return;
+            }
+
+            const checkinModalActive = document.getElementById('checkin-confirm-modal').classList.contains('active');
+            const checkoutModalActive = document.getElementById('checkout-modal').classList.contains('active');
+
+            if (event.key === 'Escape') {
+                if (checkinModalActive) {
+                    event.preventDefault();
+                    closeCheckInConfirmModal();
+                    return;
+                }
+
+                if (checkoutModalActive) {
+                    event.preventDefault();
+                    closeCheckoutModal();
+                    return;
+                }
+            }
+
+            // Confirm check-in modal via Enter when no text field is being edited.
+            if (event.key === 'Enter' && checkinModalActive && !isTyping) {
+                event.preventDefault();
+                confirmCheckIn();
+            }
+        });
+
+        // ============================================================
+        // CONSENT VIEW / UPDATE
+        // ============================================================
+
+        let consentModalChildId = null;
+
+        async function openConsentModal(childId, childName) {
+            consentModalChildId = childId;
+            document.getElementById('consent-modal-title').textContent = 'Consent — ' + childName;
+            document.getElementById('consent-modal-body').innerHTML = '<div class="loading">Loading...</div>';
+            document.getElementById('consent-modal').style.display = 'block';
+
+            try {
+                const res = await fetch(`${API_URL}/children/${childId}/consent`, {
+                    headers: authHeaders()
+                });
+                const data = await res.json();
+
+                if (!res.ok) {
+                    document.getElementById('consent-modal-body').innerHTML =
+                        `<div class="error">${data.error || 'Could not load consent record.'}</div>`;
+                    return;
+                }
+
+                renderConsentModal(data);
+            } catch (err) {
+                document.getElementById('consent-modal-body').innerHTML =
+                    '<div class="error">Network error — could not load consent.</div>';
+            }
+        }
+
+        function renderConsentModal(consent) {
+            const tick = (val) => val
+                ? '<span class="consent-tick yes">✓</span>'
+                : '<span class="consent-tick no">—</span>';
+
+            const fmt = (iso) => {
+                if (!iso) return '—';
+                const d = new Date(iso);
+                return isNaN(d) ? iso : d.toLocaleDateString();
+            };
+
+            document.getElementById('consent-modal-body').innerHTML = `
+                <p style="font-size:12px;color:#888;margin-bottom:16px;">
+                    Paper form signed: <strong>${consent.paper_form_signed_date || '—'}</strong>
+                    &nbsp;·&nbsp; Recorded: <strong>${fmt(consent.recorded_at)}</strong>
+                </p>
+
+                <div class="consent-row">
+                    <span class="label">Programme Participation</span>
+                    ${tick(consent.program_participation)}
+                </div>
+                <div class="consent-row">
+                    <span class="label">JLS Conversation</span>
+                    ${tick(consent.jls_conversation)}
+                </div>
+                <div class="consent-row">
+                    <span class="label">Public Recognition</span>
+                    ${tick(consent.public_recognition)}
+                </div>
+                <div class="consent-row" style="margin-bottom:20px;">
+                    <span class="label">Photo / Video</span>
+                    ${tick(consent.photo_video)}
+                </div>
+
+                <hr style="margin:20px 0;border:none;border-top:1px solid #eee;">
+                <p style="font-size:13px;font-weight:600;margin-bottom:14px;color:#2c5530;">Update Consent</p>
+                <p style="font-size:12px;color:#666;margin-bottom:14px;">
+                    Record a consent change from a new signed paper form.
+                    A new record will be added — the history is preserved.
+                </p>
+
+                <label style="display:block;font-size:13px;font-weight:600;margin-bottom:4px;">Date New Form Was Signed *</label>
+                <input id="update-consent-date" type="date"
+                    style="width:100%;padding:10px;border:1px solid #ddd;border-radius:6px;margin-bottom:14px;font-size:14px;">
+
+                <div style="background:#f9f9f9;border:1px solid #ddd;border-radius:8px;padding:14px;margin-bottom:14px;">
+                    <label style="display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:14px;">
+                        <input type="checkbox" checked disabled style="width:16px;height:16px;">
+                        <span><strong>Programme Participation</strong> — Required</span>
+                    </label>
+                    <label style="display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:14px;cursor:pointer;">
+                        <input type="checkbox" id="update-consent-jls" ${consent.jls_conversation ? 'checked' : ''}
+                            style="width:16px;height:16px;cursor:pointer;">
+                        <span><strong>JLS Conversation</strong></span>
+                    </label>
+                    <label style="display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:14px;cursor:pointer;">
+                        <input type="checkbox" id="update-consent-public" ${consent.public_recognition ? 'checked' : ''}
+                            style="width:16px;height:16px;cursor:pointer;">
+                        <span><strong>Public Recognition</strong></span>
+                    </label>
+                    <label style="display:flex;align-items:center;gap:10px;font-size:14px;cursor:pointer;">
+                        <input type="checkbox" id="update-consent-photo" ${consent.photo_video ? 'checked' : ''}
+                            style="width:16px;height:16px;cursor:pointer;">
+                        <span><strong>Photo / Video</strong></span>
+                    </label>
+                </div>
+
+                <div id="consent-update-error" style="display:none;background:#fff0f0;border:1px solid #ffcccc;border-radius:6px;padding:10px;font-size:13px;color:#c00;margin-bottom:12px;"></div>
+
+                <div style="display:flex;gap:10px;">
+                    <button onclick="closeConsentModal()"
+                        style="flex:1;padding:12px;background:white;color:#2c5530;border:2px solid #2c5530;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;">
+                        Cancel
+                    </button>
+                    <button onclick="submitConsentUpdate()"
+                        style="flex:2;padding:12px;background:#2c5530;color:white;border:none;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;">
+                        Save Update
+                    </button>
+                </div>
+            `;
+        }
+
+        async function submitConsentUpdate() {
+            const errorEl = document.getElementById('consent-update-error');
+            errorEl.style.display = 'none';
+
+            const date = document.getElementById('update-consent-date').value;
+            if (!date) {
+                errorEl.textContent = 'Please enter the date the new paper form was signed.';
+                errorEl.style.display = 'block';
+                return;
+            }
+
+            const body = {
+                consent: {
+                    program_participation: true,
+                    jls_conversation: document.getElementById('update-consent-jls').checked,
+                    public_recognition: document.getElementById('update-consent-public').checked,
+                    photo_video: document.getElementById('update-consent-photo').checked,
+                    paper_form_signed_date: date
+                }
+            };
+
+            try {
+                const res = await fetch(`${API_URL}/children/${consentModalChildId}/consent`, {
+                    method: 'POST',
+                    headers: authHeaders(),
+                    body: JSON.stringify(body)
+                });
+                const data = await res.json();
+
+                if (res.ok) {
+                    closeConsentModal();
+                    showSuccess('Consent updated successfully.');
+                } else {
+                    errorEl.textContent = data.error || 'Update failed. Please try again.';
+                    errorEl.style.display = 'block';
+                }
+            } catch (err) {
+                errorEl.textContent = 'Network error — please check your connection.';
+                errorEl.style.display = 'block';
+            }
+        }
+
+        function closeConsentModal() {
+            document.getElementById('consent-modal').style.display = 'none';
+            consentModalChildId = null;
+        }
+
+        function openRegisterModal() {
+            // Clear all fields when opening
+            ['reg-first-name','reg-last-name','reg-dob','reg-school','reg-guardian-name','reg-guardian-contact'].forEach(id => document.getElementById(id).value = '');
+            document.getElementById('reg-parish').value = '';
+            document.getElementById('reg-gender').value = '';
+            document.getElementById('reg-consent-date').value = '';
+            ['reg-consent-jls','reg-consent-public','reg-consent-photo'].forEach(id => document.getElementById(id).checked = false);
+            document.getElementById('reg-error').style.display = 'none';
+            goToRegisterStep1();
+            document.getElementById('register-modal').style.display = 'block';
+        }
+
+        function closeRegisterModal() {
+            document.getElementById('register-modal').style.display = 'none';
+        }
+
+        function goToRegisterStep1() {
+            document.getElementById('register-step-1').style.display = 'block';
+            document.getElementById('register-step-2').style.display = 'none';
+            document.getElementById('register-modal-title').textContent = 'Register Child — Step 1 of 2';
+        }
+
+        function goToRegisterStep2() {
+            // Validate step 1 before advancing
+            const fields = [
+                ['reg-first-name', 'First name is required'],
+                ['reg-last-name', 'Last name is required'],
+                ['reg-dob', 'Date of birth is required'],
+                ['reg-school', 'School is required'],
+                ['reg-guardian-name', 'Guardian name is required'],
+                ['reg-guardian-contact', 'Guardian contact is required'],
+                ['reg-gender', 'Gender is required'],
+            ];
+            for (const [id, msg] of fields) {
+                if (!document.getElementById(id).value.trim()) {
+                    alert(msg); return;
+                }
+            }
+            if (!document.getElementById('reg-parish').value) {
+                alert('Parish is required'); return;
+            }
+            document.getElementById('register-step-1').style.display = 'none';
+            document.getElementById('register-step-2').style.display = 'block';
+            document.getElementById('register-modal-title').textContent = 'Register Child — Step 2 of 2';
+        }
+
+        async function submitRegisterChild() {
+            const btn = document.getElementById('reg-submit-btn');
+            const errorEl = document.getElementById('reg-error');
+            errorEl.style.display = 'none';
+
+            const consentDate = document.getElementById('reg-consent-date').value;
+            if (!consentDate) {
+                errorEl.textContent = 'Please enter the date the paper form was signed.';
+                errorEl.style.display = 'block';
+                return;
+            }
+
+            btn.textContent = 'Registering...';
+            btn.disabled = true;
+
+            const body = {
+                first_name: document.getElementById('reg-first-name').value.trim(),
+                last_name: document.getElementById('reg-last-name').value.trim(),
+                date_of_birth: document.getElementById('reg-dob').value,
+                school: document.getElementById('reg-school').value.trim(),
+                parish: document.getElementById('reg-parish').value,
+                gender: document.getElementById('reg-gender').value,
+                guardian_name: document.getElementById('reg-guardian-name').value.trim(),
+                guardian_contact: document.getElementById('reg-guardian-contact').value.trim(),
+                consent: {
+                    program_participation: true,
+                    jls_conversation: document.getElementById('reg-consent-jls').checked,
+                    public_recognition: document.getElementById('reg-consent-public').checked,
+                    photo_video: document.getElementById('reg-consent-photo').checked,
+                    paper_form_signed_date: consentDate
+                }
+            };
+
+            try {
+                const res = await fetch(`${API_URL}/children/register`, {
+                    method: 'POST',
+                    headers: authHeaders(),
+                    body: JSON.stringify(body)
+                });
+                const data = await res.json();
+
+                if (res.ok) {
+                    closeRegisterModal();
+                    loadChildren(); // refresh the roster to show the new child
+                    alert(`${body.first_name} ${body.last_name} registered successfully.`);
+                } else {
+                    errorEl.textContent = data.error || 'Registration failed. Please try again.';
+                    errorEl.style.display = 'block';
+                    btn.textContent = 'Register Child';
+                    btn.disabled = false;
+                }
+            } catch (err) {
+                errorEl.textContent = 'Network error — please check your connection and try again.';
+                errorEl.style.display = 'block';
+                btn.textContent = 'Register Child';
+                btn.disabled = false;
+            }
+        }
+        async function initApp() {
+            const librarian = getCurrentLibrarian();
+            if (librarian) {
+                LIBRARIAN_ID = librarian.id;
+                const nameEl = document.getElementById('librarian-name');
+                if (nameEl) {
+                    nameEl.textContent = librarian.name || librarian.email || librarian.id;
+                }
+            }
+
+            // Fetch librarian profile from API to get real branch_id.
+            // This replaces the hardcoded BRANCH_ID constant.
+            try {
+                const res = await fetch(`${API_URL}/librarians/me`, { headers: authHeaders() });
+                if (res.ok) {
+                    const me = await res.json();
+                    BRANCH_ID = me.branch_id;
+                    const nameEl = document.getElementById('librarian-name');
+                    if (nameEl) {
+                        nameEl.textContent = `${me.first_name} ${me.last_name} — ${me.branch_name}`;
+                    }
+                    console.log('Branch:', me.branch_name, me.branch_id);
+                } else {
+                    console.warn('Could not fetch librarian profile — branch_id unset');
+                }
+            } catch (err) {
+                console.warn('librarians/me failed:', err);
+            }
+
+            loadChildren();
+            refreshActiveSessions();
+        }
+
+        // ============================================================
+        // POLICY GATE FUNCTIONS
+        // Added 2026-02-21 as part of the consent & safeguarding module.
+        // After Cognito auth succeeds, we check whether the librarian has
+        // acknowledged the current safeguarding policy before showing the app.
+        // If not, we show the policy overlay and block access until they confirm.
+        // ============================================================
+
+        async function checkPolicyAck() {
+            // Always returns false so the policy screen shows on every login.
+            // This is intentional — a regular reminder of safeguarding responsibilities
+            // is good practice for any children's program.
+            // The confirmPolicyAck() call still records the acknowledgment each time
+            // for audit purposes — every login creates a timestamped record.
+            return false;
+        }
+
+        function showPolicyOverlay() {
+            // Show the policy acknowledgment screen over the top of everything.
+            // The overlay sits at z-index 9999. App content is rendered beneath it
+            // but inaccessible until the librarian confirms.
+            document.getElementById('policy-overlay').classList.add('active');
+        }
+
+        function togglePolicyCheck() {
+            // Toggle checkbox when the row div is clicked (not just the checkbox).
+            // Enables/disables the confirm button based on checkbox state.
+            const checkbox = document.getElementById('policy-checkbox');
+            const btn = document.getElementById('policy-confirm-btn');
+            if (event && event.target !== checkbox) {
+                checkbox.checked = !checkbox.checked;
+            }
+            btn.classList.toggle('ready', checkbox.checked);
+        }
+
+        async function confirmPolicyAck() {
+            // Called when the librarian clicks "Confirm & Continue".
+            // POSTs to the API to record acknowledgment, then hides overlay and starts app.
+            const btn = document.getElementById('policy-confirm-btn');
+            btn.textContent = 'Saving...';
+            btn.classList.remove('ready');
+
+            try {
+                const res = await fetch(`${API_URL}/librarians/policy-ack`, {
+                    method: 'POST',
+                    headers: authHeaders(),
+                    body: JSON.stringify({ acknowledged: true })
+                });
+
+                if (res.ok) {
+                    // Acknowledgment saved — hide overlay and load the app
+                    document.getElementById('policy-overlay').classList.remove('active');
+                    initApp();
+                } else {
+                    btn.textContent = 'Error — please try again';
+                    btn.classList.add('ready');
+                }
+            } catch (err) {
+                console.error('Policy ack save failed:', err);
+                btn.textContent = 'Error — please try again';
+                btn.classList.add('ready');
+            }
+        }
+
+        // Initialize: auth → policy check → app
+        // Step 1: Cognito auth (initAuth handles login redirect if needed)
+        // Step 2: Check if librarian has acknowledged current safeguarding policy
+        // Step 3: If yes → load app. If no → show policy screen first.
+        //         App loads via confirmPolicyAck() after they confirm.
+        initAuth().then(async (authenticated) => {
+            if (!authenticated) return; // initAuth already redirected to Cognito login
+
+            const policyAcknowledged = await checkPolicyAck();
+            if (!policyAcknowledged) {
+                showPolicyOverlay(); // blocks app until confirmed
+            } else {
+                initApp(); // already acknowledged — load normally
+            }
+        });
+        
+        // Periodic sync check
+        setInterval(() => {
+            if (navigator.onLine) {
+                syncQueuedRequests();
+            }
+        }, 30000); // Every 30 seconds
+    </script>
+<div id="register-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:1000;overflow-y:auto;">
+  <div style="background:white;max-width:520px;margin:40px auto;border-radius:12px;overflow:hidden;">
+    <div style="background:#2c5530;color:white;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;">
+      <h2 style="font-size:18px;" id="register-modal-title">Register Child — Step 1 of 2</h2>
+      <button onclick="closeRegisterModal()" style="background:none;border:none;color:white;font-size:20px;cursor:pointer;">&times;</button>
+    </div>
+
+    <!-- Step 1: Child details -->
+    <div id="register-step-1" style="padding:24px;">
+      <p style="font-size:13px;color:#666;margin-bottom:16px;">Enter the child's details as they appear on the registration form.</p>
+      <label style="display:block;font-size:13px;font-weight:600;margin-bottom:4px;">First Name *</label>
+      <input id="reg-first-name" type="text" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:6px;margin-bottom:12px;font-size:14px;">
+      <label style="display:block;font-size:13px;font-weight:600;margin-bottom:4px;">Last Name *</label>
+      <input id="reg-last-name" type="text" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:6px;margin-bottom:12px;font-size:14px;">
+      <label style="display:block;font-size:13px;font-weight:600;margin-bottom:4px;">Date of Birth *</label>
+      <input id="reg-dob" type="date" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:6px;margin-bottom:12px;font-size:14px;">
+      <label style="display:block;font-size:13px;font-weight:600;margin-bottom:4px;">School *</label>
+      <input id="reg-school" type="text" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:6px;margin-bottom:12px;font-size:14px;">
+      <label style="display:block;font-size:13px;font-weight:600;margin-bottom:4px;">Parish *</label>
+      <select id="reg-parish" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:6px;margin-bottom:12px;font-size:14px;">
+        <option value="">Select parish...</option>
+        <option>Kingston</option><option>St. Andrew</option><option>St. Thomas</option>
+        <option>Portland</option><option>St. Mary</option><option>St. Ann</option>
+        <option>Trelawny</option><option>St. James</option><option>Hanover</option>
+        <option>Westmoreland</option><option>St. Elizabeth</option><option>Manchester</option>
+        <option>Clarendon</option><option>St. Catherine</option>
+      </select>
+      <label style="font-size:13px;font-weight:600;color:#555;display:block;margin-bottom:4px;">Gender *</label>
+      <select id="reg-gender" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:6px;margin-bottom:12px;font-size:14px;">
+        <option value="">Select gender...</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+        <option value="Other">Other</option>
+      </select>
+      <label style="display:block;font-size:13px;font-weight:600;margin-bottom:4px;">Guardian Name *</label>
+      <input id="reg-guardian-name" type="text" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:6px;margin-bottom:12px;font-size:14px;">
+      <label style="display:block;font-size:13px;font-weight:600;margin-bottom:4px;">Guardian Contact *</label>
+      <input id="reg-guardian-contact" type="tel" placeholder="876-555-0000" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:6px;margin-bottom:20px;font-size:14px;">
+      <button onclick="goToRegisterStep2()" style="width:100%;padding:12px;background:#2c5530;color:white;border:none;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;">Next: Consent →</button>
+    </div>
+
+    <!-- Step 2: Consent -->
+    <div id="register-step-2" style="display:none;padding:24px;">
+      <p style="font-size:13px;color:#666;margin-bottom:16px;">Record consent from the signed paper form. The physical form must be retained at the branch.</p>
+      <label style="display:block;font-size:13px;font-weight:600;margin-bottom:4px;">Date Paper Form Was Signed *</label>
+      <input id="reg-consent-date" type="date" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:6px;margin-bottom:16px;font-size:14px;">
+      <div style="background:#f9f9f9;border:1px solid #ddd;border-radius:8px;padding:16px;margin-bottom:16px;">
+        <p style="font-size:12px;font-weight:700;color:#555;text-transform:uppercase;margin-bottom:12px;">Consent Categories</p>
+        <label style="display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:14px;">
+          <input type="checkbox" checked disabled style="width:16px;height:16px;">
+          <span><strong>Program Participation</strong> — Required to register</span>
+        </label>
+        <label style="display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:14px;cursor:pointer;">
+          <input type="checkbox" id="reg-consent-jls" style="width:16px;height:16px;cursor:pointer;">
+          <span><strong>JLS Conversation</strong> — Child may be selected as monthly honoree</span>
+        </label>
+        <label style="display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:14px;cursor:pointer;">
+          <input type="checkbox" id="reg-consent-public" style="width:16px;height:16px;cursor:pointer;">
+          <span><strong>Public Recognition</strong> — Name may appear on website and communications</span>
+        </label>
+        <label style="display:flex;align-items:center;gap:10px;font-size:14px;cursor:pointer;">
+          <input type="checkbox" id="reg-consent-photo" style="width:16px;height:16px;cursor:pointer;">
+          <span><strong>Photo / Video</strong> — Images of child may be captured and shared</span>
+        </label>
+      </div>
+      <div id="reg-error" style="display:none;background:#fff0f0;border:1px solid #ffcccc;border-radius:6px;padding:10px;font-size:13px;color:#c00;margin-bottom:12px;"></div>
+      <div style="display:flex;gap:10px;">
+        <button onclick="goToRegisterStep1()" style="flex:1;padding:12px;background:white;color:#2c5530;border:2px solid #2c5530;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;">← Back</button>
+        <button onclick="submitRegisterChild()" id="reg-submit-btn" style="flex:2;padding:12px;background:#2c5530;color:white;border:none;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;">Register Child</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Consent view/update modal -->
+<div id="consent-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:1000;overflow-y:auto;">
+  <div style="background:white;max-width:480px;margin:40px auto;border-radius:12px;overflow:hidden;">
+    <div style="background:#2c5530;color:white;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;">
+      <h2 style="font-size:18px;" id="consent-modal-title">Consent — </h2>
+      <button onclick="closeConsentModal()" style="background:none;border:none;color:white;font-size:20px;cursor:pointer;">&times;</button>
+    </div>
+    <div style="padding:24px;">
+      <div id="consent-modal-body">
+        <div class="loading">Loading consent record...</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+</body>
+</html>

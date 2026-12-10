@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A History of Libraries in Jamaica — Jamaica Literacy Foundation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;1,8..60,300;1,8..60,400;1,8..60,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+
+:root {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --rv: 0.8s;
+  --ghost: rgba(29,58,40,0.04);
+  --sp: 72px; /* spine left offset */
+}
+
+/* ── progress bar ───────────────────────────────── */
+#prog { position:fixed; top:56px; left:0; right:0; height:2px; z-index:200; pointer-events:none; }
+#prog-fill { height:100%; background:var(--terra); width:0%; transition:width 60ms linear; }
+
+/* ── chapter dot nav ────────────────────────────── */
+#cnav { position:fixed; right:28px; top:50%; transform:translateY(-50%); display:flex; flex-direction:column; gap:14px; z-index:100; }
+.cd { position:relative; width:7px; height:7px; background:rgba(29,58,40,0.18); cursor:pointer; transition:background 200ms, transform 200ms; }
+.cd.on { background:var(--terra); transform:scale(1.5); }
+.cd:hover .ct { opacity:1; transform:translateY(-50%) translateX(0); }
+.ct { position:absolute; right:18px; top:50%; transform:translateY(-50%) translateX(6px); background:var(--green); color:#fff; font-family:'DM Sans',sans-serif; font-size:10px; letter-spacing:.07em; text-transform:uppercase; padding:4px 10px; white-space:nowrap; opacity:0; pointer-events:none; transition:opacity 150ms, transform 150ms; }
+
+/* ── hero ───────────────────────────────────────── */
+.hero { background:var(--green); min-height:88vh; display:grid; grid-template-rows:1fr auto; position:relative; overflow:hidden; padding:0 var(--sp); }
+.hero::before { content:''; position:absolute; left:var(--sp); top:0; bottom:0; width:1px; background:rgba(255,255,255,.09); }
+.hero-ghost { position:absolute; right:-10px; bottom:-40px; font-family:'Cormorant Garamond',serif; font-size:320px; font-weight:300; font-style:italic; color:rgba(255,255,255,.04); line-height:1; user-select:none; pointer-events:none; letter-spacing:-.05em; }
+.hero-body { display:grid; grid-template-columns:1fr 1fr; gap:0; align-items:end; padding-top:120px; padding-bottom:80px; position:relative; z-index:2; max-width:1100px; }
+.hero-l { padding-right:80px; border-right:1px solid rgba(255,255,255,.07); }
+.hero-ey { display:flex; align-items:center; gap:14px; margin-bottom:32px; }
+.hero-ey-line { width:32px; height:1px; background:var(--terra); }
+.hero-ey-t { font-family:'DM Sans',sans-serif; font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--terra); }
+.hero-h1 { font-family:'Cormorant Garamond',serif; font-size:68px; font-weight:300; line-height:1.04; color:#fff; margin-bottom:36px; }
+.hero-h1 em { font-style:italic; color:rgba(255,255,255,.5); }
+.hero-deck { font-family:'Source Serif 4',serif; font-size:15px; font-style:italic; color:rgba(255,255,255,.4); line-height:1.75; max-width:400px; }
+.hero-r { padding-left:72px; display:flex; flex-direction:column; justify-content:flex-end; }
+.hero-stats { border:1px solid rgba(255,255,255,.1); }
+.hs-row { padding:20px 28px; border-bottom:1px solid rgba(255,255,255,.08); display:grid; grid-template-columns:auto 1fr; gap:20px; align-items:center; }
+.hs-row:last-child { border-bottom:none; }
+.hs-n { font-family:'Cormorant Garamond',serif; font-size:44px; font-weight:400; color:#fff; line-height:1; }
+.hs-n sub { font-size:18px; color:rgba(255,255,255,.35); vertical-align:baseline; }
+.hs-l { font-family:'DM Sans',sans-serif; font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:rgba(255,255,255,.35); line-height:1.5; }
+.hero-foot { border-top:1px solid rgba(255,255,255,.08); padding:20px 0; display:flex; gap:48px; position:relative; z-index:2; }
+.hf-i { font-family:'DM Sans',sans-serif; font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:rgba(255,255,255,.25); }
+.hf-i strong { color:rgba(255,255,255,.55); font-weight:400; }
+
+/* ── page spine ─────────────────────────────────── */
+.sw { position:relative; }
+.sw::before { content:''; position:absolute; left:var(--sp); top:0; bottom:0; width:1px; background:var(--border); z-index:0; }
+
+/* ── overture ───────────────────────────────────── */
+.ov { background:var(--cream); padding:80px var(--sp) 80px calc(var(--sp) + 60px); border-bottom:1px solid var(--border); }
+.ov-in { max-width:1080px; display:grid; grid-template-columns:480px 1fr; gap:88px; align-items:start; }
+.ov-qm { font-family:'Cormorant Garamond',serif; font-size:120px; font-weight:300; font-style:italic; color:var(--terra); line-height:.7; display:block; margin-bottom:-12px; opacity:.3; }
+.ov-q { font-family:'Cormorant Garamond',serif; font-size:27px; font-weight:400; font-style:italic; color:var(--ink); line-height:1.5; }
+.ov-attr { font-family:'DM Sans',sans-serif; font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--terra); margin-top:20px; display:block; }
+.ov-body { font-family:'Source Serif 4',serif; font-size:14px; color:var(--gray); line-height:1.8; border-top:2px solid var(--terra); padding-top:28px; }
+.ov-body p + p { margin-top:16px; }
+
+/* ── chapter ────────────────────────────────────── */
+.ch { background:#fff; padding:96px var(--sp) 96px calc(var(--sp) + 60px); border-bottom:1px solid var(--border); position:relative; overflow:hidden; }
+.ch:nth-child(even) { background:var(--cream); }
+.ch-ghost { position:absolute; left:36px; top:-20px; font-family:'Cormorant Garamond',serif; font-size:220px; font-weight:300; font-style:italic; color:var(--ghost); line-height:1; user-select:none; pointer-events:none; letter-spacing:-.04em; z-index:0; }
+.ch::before { content:''; position:absolute; left:calc(var(--sp) - 5px); top:108px; width:9px; height:9px; background:var(--terra); z-index:2; }
+.ch-in { max-width:1080px; display:grid; grid-template-columns:240px 1fr; gap:72px; position:relative; z-index:1; }
+.ch-meta { padding-top:4px; }
+.ch-per { font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--terra); letter-spacing:.1em; display:block; margin-bottom:8px; }
+.ch-num-l { font-family:'DM Sans',sans-serif; font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:rgba(29,58,40,.3); display:block; margin-bottom:20px; }
+.ch-title { font-family:'Cormorant Garamond',serif; font-size:30px; font-weight:500; color:var(--ink); line-height:1.2; }
+.ch-title em { font-style:italic; color:var(--terra); }
+.ch-body p { font-family:'Source Serif 4',serif; font-size:14.5px; color:var(--gray); line-height:1.82; margin-bottom:24px; }
+.ch-body p:last-of-type { margin-bottom:0; }
+
+/* ── person callout ─────────────────────────────── */
+.person { margin:36px 0; display:grid; grid-template-columns:auto 1fr; border:1px solid var(--border); }
+.p-tab { background:var(--green); writing-mode:vertical-rl; text-orientation:mixed; transform:rotate(180deg); padding:20px 13px; font-family:'DM Sans',sans-serif; font-size:9px; letter-spacing:.14em; text-transform:uppercase; color:rgba(255,255,255,.45); white-space:nowrap; }
+.p-body { padding:24px 28px; }
+.p-name { font-family:'Cormorant Garamond',serif; font-size:22px; font-weight:500; color:var(--ink); display:block; margin-bottom:6px; }
+.p-role { font-family:'DM Sans',sans-serif; font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--terra); display:block; margin-bottom:14px; }
+.p-desc { font-family:'Source Serif 4',serif; font-size:13px; color:var(--gray); line-height:1.72; }
+
+/* ── lewis quote moment ─────────────────────────── */
+.lewis { background:var(--green); padding:88px calc(var(--sp) + 60px); position:relative; overflow:hidden; }
+.lewis::before { content:''; position:absolute; left:var(--sp); top:0; bottom:0; width:1px; background:rgba(255,255,255,.12); }
+.lewis-bg { position:absolute; right:-40px; bottom:-40px; font-family:'Cormorant Garamond',serif; font-size:260px; font-weight:300; font-style:italic; color:rgba(255,255,255,.03); line-height:1; user-select:none; pointer-events:none; letter-spacing:-.04em; }
+.lewis-wrap { max-width:900px; position:relative; z-index:2; }
+.lewis-qm { font-family:'Cormorant Garamond',serif; font-size:160px; font-weight:300; font-style:italic; color:var(--terra); line-height:.6; display:block; margin-bottom:-20px; opacity:.4; }
+.lewis-q { font-family:'Cormorant Garamond',serif; font-size:54px; font-weight:300; font-style:italic; color:#fff; line-height:1.18; }
+.lewis-q em { color:var(--terra); font-style:normal; }
+.lewis-attr { margin-top:36px; display:flex; align-items:center; gap:18px; }
+.lewis-line { width:36px; height:1px; background:var(--terra); }
+.lewis-name { font-family:'DM Sans',sans-serif; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:rgba(255,255,255,.7); font-weight:500; }
+.lewis-src { font-family:'DM Sans',sans-serif; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:rgba(255,255,255,.35); }
+
+/* ── origins table ──────────────────────────────── */
+.origins { margin:36px 0; border:1px solid var(--border); overflow:hidden; }
+.origins-hd { background:var(--green); display:grid; grid-template-columns:160px 1fr 160px; padding:12px 24px; }
+.origins-hd span { font-family:'DM Sans',sans-serif; font-size:9px; letter-spacing:.14em; text-transform:uppercase; color:rgba(255,255,255,.4); }
+.or-row { display:grid; grid-template-columns:160px 1fr 160px; padding:18px 24px; border-bottom:1px solid var(--border); align-items:start; }
+.or-row:last-child { border-bottom:none; }
+.or-parish { font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--terra); padding-top:1px; }
+.or-detail { font-family:'Source Serif 4',serif; font-size:13px; color:var(--gray); line-height:1.65; }
+.or-yr { font-family:'Cormorant Garamond',serif; font-size:22px; font-weight:400; color:rgba(29,58,40,.2); text-align:right; }
+
+/* ── stat moments ───────────────────────────────── */
+.stats { margin:32px 0; display:grid; grid-template-columns:repeat(3,1fr); border:1px solid var(--border); }
+.stats.two { grid-template-columns:repeat(2,1fr); }
+.sc { padding:26px 24px; border-right:1px solid var(--border); }
+.sc:last-child { border-right:none; }
+.sn { font-family:'Cormorant Garamond',serif; font-size:48px; font-weight:500; color:var(--ink); line-height:1; display:block; margin-bottom:8px; }
+.sn.t { color:var(--terra); }
+.sn.g { color:rgba(29,58,40,.2); }
+.sl { font-family:'DM Sans',sans-serif; font-size:10px; letter-spacing:.09em; text-transform:uppercase; color:var(--gray); line-height:1.5; }
+.sc-ctx { font-family:'Source Serif 4',serif; font-size:11px; font-style:italic; color:rgba(138,132,120,.7); margin-top:6px; display:block; }
+
+/* ── JLS panel ──────────────────────────────────── */
+.jls-p { margin:36px 0; background:var(--green); display:grid; grid-template-columns:180px 1fr; }
+.jls-date { padding:36px 32px; border-right:1px solid rgba(255,255,255,.1); display:flex; flex-direction:column; justify-content:center; align-items:center; gap:4px; }
+.jls-mo { font-family:'DM Sans',sans-serif; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--terra); }
+.jls-yr { font-family:'Cormorant Garamond',serif; font-size:56px; font-weight:300; color:#fff; line-height:1; }
+.jls-body { padding:32px 36px; display:grid; grid-template-columns:1fr 1fr; gap:32px; }
+.jls-col-h { font-family:'DM Sans',sans-serif; font-size:9px; letter-spacing:.14em; text-transform:uppercase; color:rgba(255,255,255,.3); display:block; margin-bottom:14px; }
+.jls-pill { display:flex; align-items:flex-start; gap:10px; font-family:'Source Serif 4',serif; font-size:13px; color:rgba(255,255,255,.6); line-height:1.6; margin-bottom:12px; }
+.jls-pill::before { content:'→'; color:var(--terra); flex-shrink:0; margin-top:1px; font-family:'DM Sans',sans-serif; }
+
+/* ── pull quote ─────────────────────────────────── */
+.pull { margin:36px 0 36px -40px; padding:28px 32px; border-left:3px solid var(--terra); }
+.pull-t { font-family:'Cormorant Garamond',serif; font-size:24px; font-weight:400; font-style:italic; color:var(--ink); line-height:1.45; }
+.pull-s { font-family:'DM Sans',sans-serif; font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--terra); margin-top:14px; display:block; }
+
+/* ── feature row ────────────────────────────────── */
+.feat { margin:36px 0; display:grid; grid-template-columns:1fr 2fr; border:1px solid var(--border); }
+.feat-n { padding:36px 28px; border-right:1px solid var(--border); background:var(--cream); display:flex; flex-direction:column; gap:10px; justify-content:center; }
+.feat-big { font-family:'Cormorant Garamond',serif; font-size:64px; font-weight:500; color:var(--terra); line-height:1; display:block; }
+.feat-l { font-family:'DM Sans',sans-serif; font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--gray); }
+.feat-body { padding:32px 36px; }
+.feat-h { font-family:'Cormorant Garamond',serif; font-size:20px; font-weight:500; color:var(--ink); margin-bottom:12px; }
+.feat-p { font-family:'Source Serif 4',serif; font-size:13.5px; color:var(--gray); line-height:1.75; }
+
+/* ── modern services grid ───────────────────────── */
+.svc-g { margin:32px 0; display:grid; grid-template-columns:repeat(3,1fr); border:1px solid var(--border); }
+.sv { padding:20px 22px; border-right:1px solid var(--border); border-bottom:1px solid var(--border); display:flex; align-items:flex-start; gap:12px; }
+.sv:nth-child(3n) { border-right:none; }
+.sv:nth-last-child(-n+3) { border-bottom:none; }
+.sv-dot { width:5px; height:5px; background:var(--terra); flex-shrink:0; margin-top:5px; }
+.sv-name { font-family:'DM Sans',sans-serif; font-size:12px; color:var(--ink); font-weight:500; line-height:1.5; }
+.sv-sub { font-family:'Source Serif 4',serif; font-size:11px; font-style:italic; color:var(--gray); margin-top:3px; line-height:1.45; }
+
+/* ── pattern close ──────────────────────────────── */
+.pclose { background:var(--green); padding:96px calc(var(--sp) + 60px); position:relative; overflow:hidden; }
+.pclose::before { content:''; position:absolute; left:var(--sp); top:0; bottom:0; width:1px; background:rgba(255,255,255,.1); }
+.pclose-bg { position:absolute; right:-60px; bottom:-60px; font-family:'Cormorant Garamond',serif; font-size:280px; font-weight:300; font-style:italic; color:rgba(255,255,255,.025); line-height:1; user-select:none; pointer-events:none; }
+.pclose-in { max-width:1080px; display:grid; grid-template-columns:1fr 1fr; gap:88px; position:relative; z-index:2; }
+.pclose-h { font-family:'Cormorant Garamond',serif; font-size:46px; font-weight:300; font-style:italic; color:#fff; line-height:1.2; margin-bottom:24px; }
+.pclose-p { font-family:'Source Serif 4',serif; font-size:14px; color:rgba(255,255,255,.45); line-height:1.8; }
+.pl-list { display:flex; flex-direction:column; }
+.pl-row { padding:22px 0; border-bottom:1px solid rgba(255,255,255,.08); display:grid; grid-template-columns:28px 1fr; gap:16px; align-items:start; }
+.pl-row:first-child { border-top:1px solid rgba(255,255,255,.08); }
+.pl-rom { font-family:'Cormorant Garamond',serif; font-size:16px; font-style:italic; font-weight:300; color:var(--terra); line-height:1.5; }
+.pl-txt { font-family:'Source Serif 4',serif; font-size:14px; color:rgba(255,255,255,.6); line-height:1.7; }
+
+/* ── JLF bridge ─────────────────────────────────── */
+.bridge { background:var(--cream); padding:80px calc(var(--sp) + 60px); border-top:1px solid var(--border); }
+.bridge-in { max-width:1080px; display:grid; grid-template-columns:1fr 1fr; gap:72px; align-items:center; }
+.bridge-h { font-family:'Cormorant Garamond',serif; font-size:38px; font-weight:400; font-style:italic; color:var(--ink); line-height:1.3; margin-bottom:20px; }
+.bridge-p { font-family:'Source Serif 4',serif; font-size:14px; color:var(--gray); line-height:1.8; }
+.bridge-act { margin-top:32px; display:flex; gap:20px; align-items:center; }
+.btn-s { background:var(--terra); color:#fff; font-family:'DM Sans',sans-serif; font-size:11px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; padding:13px 26px; text-decoration:none; display:inline-block; transition:opacity 150ms; }
+.btn-s:hover { opacity:.88; }
+.btn-t { font-family:'DM Sans',sans-serif; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--terra); text-decoration:none; }
+.btn-t:hover { text-decoration:underline; }
+.jcard { background:var(--green); padding:36px 40px; }
+.jcard-l { font-family:'DM Sans',sans-serif; font-size:9px; letter-spacing:.16em; text-transform:uppercase; color:rgba(255,255,255,.3); display:block; margin-bottom:18px; }
+.jcard-q { font-family:'Cormorant Garamond',serif; font-size:21px; font-weight:400; font-style:italic; color:#fff; line-height:1.55; margin-bottom:20px; }
+.jcard-em { font-family:'Source Serif 4',serif; font-size:12px; font-style:italic; color:rgba(255,255,255,.4); }
+
+/* ── scroll reveal ──────────────────────────────── */
+.r { opacity:0; transform:translateY(20px); transition:opacity var(--rv) var(--ease-out), transform var(--rv) var(--ease-out); }
+.r.in { opacity:1; transform:none; }
+.d1 { transition-delay:.07s; }
+.d2 { transition-delay:.14s; }
+.d3 { transition-delay:.21s; }
+.d4 { transition-delay:.28s; }
+
+/* ── mobile ─────────────────────────────────────── */
+@media(max-width:960px){
+  :root { --sp:24px; }
+  .hero-body,.ov-in,.ch-in,.pclose-in,.bridge-in { grid-template-columns:1fr; }
+  .hero-body { padding-top:80px; }
+  .hero-l { padding-right:0; border-right:none; }
+  .hero-r { padding-left:0; margin-top:36px; }
+  .hero-h1 { font-size:42px; }
+  .lewis-q { font-size:30px; }
+  .ch-in { gap:32px; }
+  .jls-p { grid-template-columns:1fr; }
+  .jls-date { flex-direction:row; align-items:baseline; gap:12px; border-right:none; border-bottom:1px solid rgba(255,255,255,.1); }
+  .jls-body { grid-template-columns:1fr; }
+  .svc-g { grid-template-columns:1fr 1fr; }
+  .sv:nth-child(3n) { border-right:1px solid var(--border); }
+  .sv:nth-child(2n) { border-right:none; }
+  .sv:nth-last-child(-n+3) { border-bottom:1px solid var(--border); }
+  .sv:nth-last-child(-n+2) { border-bottom:none; }
+  .origins-hd,.or-row { grid-template-columns:120px 1fr; }
+  .origins-hd span:last-child,.or-yr { display:none; }
+  .stats { grid-template-columns:1fr 1fr; }
+  .feat { grid-template-columns:1fr; }
+  .feat-n { border-right:none; border-bottom:1px solid var(--border); }
+  #cnav { display:none; }
+  .pull { margin-left:0; }
+}
+</style>
+</head>
+<body>
+
+<div id="prog"><div id="prog-fill"></div></div>
+
+<nav id="cnav" aria-label="Chapter navigation">
+  <div class="cd on" data-t="ch1"><span class="ct">Early Libraries</span></div>
+  <div class="cd" data-t="ch2"><span class="ct">Public Movement</span></div>
+  <div class="cd" data-t="ch3"><span class="ct">Community Era</span></div>
+  <div class="cd" data-t="ch4"><span class="ct">JLS Founded</span></div>
+  <div class="cd" data-t="ch5"><span class="ct">Parish Networks</span></div>
+  <div class="cd" data-t="ch6"><span class="ct">Modern Era</span></div>
+</nav>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-left">
+    <a href="index.html" class="jlf-box">JLF</a>
+    <a href="index.html" class="nav-brand">Jamaica Literacy Foundation</a>
+  </div>
+  <ul class="nav-links">
+    <li><a href="ledger.html">Public Ledger</a></li>
+    <li><a href="parishes.html">Parishes</a></li>
+    <li><a href="impact.html">Impact</a></li>
+    <li><a href="transparency.html">Transparency</a></li>
+  </ul>
+  <a href="donate.html" class="nav-cta">Donate</a>
+</nav>
+
+<!-- ════════════ HERO ════════════ -->
+<div class="hero">
+  <div class="hero-ghost">1824</div>
+  <div class="hero-body">
+    <div class="hero-l">
+      <div class="hero-ey">
+        <div class="hero-ey-line"></div>
+        <span class="hero-ey-t">Library History · Jamaica · 1824 — Present</span>
+      </div>
+      <h1 class="hero-h1">Libraries here<br>were never <em>given.</em><br>They were built.</h1>
+      <p class="hero-deck">Nearly two centuries before the Jamaica Literacy Foundation existed, Jamaicans were constructing libraries from donated books, borrowed rooms, and unshakeable civic conviction. This is that history.</p>
+    </div>
+    <div class="hero-r">
+      <div class="hero-stats">
+        <div class="hs-row">
+          <div class="hs-n">200<sub>yrs</sub></div>
+          <div class="hs-l">of library history<br>on the island</div>
+        </div>
+        <div class="hs-row">
+          <div class="hs-n">120<sub>+</sub></div>
+          <div class="hs-l">branch libraries across<br>all 14 parishes</div>
+        </div>
+        <div class="hs-row">
+          <div class="hs-n">1948</div>
+          <div class="hs-l">Jamaica Library<br>Service founded</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-foot">
+    <span class="hf-i">Source: <strong>Jamaica Library Service</strong></span>
+    <span class="hf-i">Compiled for: <strong>Jamaica Literacy Foundation</strong></span>
+    <span class="hf-i">Coverage: <strong>All 14 parishes</strong></span>
+  </div>
+</div>
+
+<!-- ════════════ OVERTURE ════════════ -->
+<div class="sw">
+<div class="ov">
+  <div class="ov-in r">
+    <div>
+      <span class="ov-qm">"</span>
+      <p class="ov-q">Libraries in Jamaica were never purely institutional creations. They were built through community initiative, volunteerism, and public belief in education.</p>
+      <span class="ov-attr">A recurring truth — across 200 years</span>
+    </div>
+    <div class="ov-body">
+      <p>This account traces Jamaican library history from the subscription societies of the early 1800s to the national network that serves citizens across every parish today. It is also the institutional context for the Jamaica Literacy Foundation — a programme that continues the same tradition in a new form.</p>
+      <p>The pattern that emerges across every decade is strikingly consistent: Jamaicans do not wait for institutions to serve them. They build the institutions themselves, then ask government to support what communities have already proved works.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ CHAPTER 1 ════════════ -->
+<div class="ch" id="ch1">
+  <div class="ch-ghost">1824</div>
+  <div class="ch-in">
+    <div class="ch-meta r">
+      <span class="ch-per">1824 — 1890s</span>
+      <span class="ch-num-l">Chapter One</span>
+      <h2 class="ch-title">Subscription Libraries &amp; <em>Literary Societies</em></h2>
+    </div>
+    <div class="ch-body">
+      <p class="r">The history of libraries in Jamaica predates the modern public library system and is rooted in subscription libraries and literary societies established during the colonial period. These institutions primarily served the island's educated elite — planters, merchants, clergy, and administrators.</p>
+
+      <div class="origins r d1">
+        <div class="origins-hd">
+          <span>Parish</span><span>What happened</span><span style="text-align:right">Year</span>
+        </div>
+        <div class="or-row">
+          <span class="or-parish">Portland<sup>2</sup></span>
+          <span class="or-detail">The St. George's Library Society opens in Buff Bay — a subscription library where members paid both an admission fee and annual dues. By 1838 the society had 79 members. It sets the pattern for similar subscription libraries in St. Elizabeth, St. James, St. Ann, Trelawny, and St. Catherine.</span>
+          <span class="or-yr">1824</span>
+        </div>
+        <div class="or-row">
+          <span class="or-parish">Portland again<sup>2</sup></span>
+          <span class="or-detail">On March 14, 1943, a small free library committee led by Mr. Horace Edwards opens a public library in Port Antonio — one of the first community-run free libraries on the island. Citizens donate books; the Institute of Jamaica and British Council contribute collections. The August 1944 hurricane destroys the building, but not the effort.</span>
+          <span class="or-yr">1943</span>
+        </div>
+        <div class="or-row">
+          <span class="or-parish">The pattern<sup>2</sup></span>
+          <span class="or-detail">Portland's 1824 subscription model had inspired libraries across five other parishes. Nearly 100 years later, the same parishes are building the island's first <em>free</em> libraries — without waiting for the state to act.</span>
+          <span class="or-yr">1830s→</span>
+        </div>
+      </div>
+
+      <p class="r d2">These libraries were important cultural centres, but they were not accessible to the wider population. Literacy itself was limited during the early nineteenth century, particularly among formerly enslaved Jamaicans following emancipation in 1838. Libraries at this stage functioned primarily as exclusive intellectual spaces rather than public educational institutions.</p>
+
+      <div class="stats two r d3">
+        <div class="sc"><span class="sn g">1824</span><span class="sl">First known library in Jamaica</span><span class="sc-ctx">Buff Bay, Portland</span></div>
+        <div class="sc"><span class="sn">79</span><span class="sl">Members at St. George's by 1838</span><span class="sc-ctx">Before emancipation</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ LEWIS QUOTE MOMENT ════════════ -->
+<div class="lewis">
+  <div class="lewis-bg">1937</div>
+  <div class="lewis-wrap r">
+    <span class="lewis-qm">"</span>
+    <p class="lewis-q">One of the greatest needs<br>of Jamaica is <em>Free</em> libraries.</p>
+    <div class="lewis-attr">
+      <div class="lewis-line"></div>
+      <span class="lewis-name">Rev. Walter L. Lewis</span>
+      <span class="lewis-src">·</span>
+      <span class="lewis-src"><em>A Plea for a Manchester "Free" Library,</em> 1937</span>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ CHAPTER 2 ════════════ -->
+<div class="ch" id="ch2">
+  <div class="ch-ghost">1937</div>
+  <div class="ch-in">
+    <div class="ch-meta r">
+      <span class="ch-per">1900 — 1945</span>
+      <span class="ch-num-l">Chapter Two</span>
+      <h2 class="ch-title">The Movement Toward <em>Free</em> Libraries</h2>
+    </div>
+    <div class="ch-body">
+      <p class="r">By the early twentieth century, Jamaican intellectuals and social reformers began advocating for free public access to books and knowledge. This movement emerged alongside broader educational reforms and a growing recognition that literacy and access to information were critical for national development.</p>
+
+      <div class="person r d1">
+        <div class="p-tab">Individual</div>
+        <div class="p-body">
+          <span class="p-name">Rev. Walter L. Lewis<sup>3</sup></span>
+          <span class="p-role">Presbyterian Minister · Pioneer of Public Libraries in Jamaica</span>
+          <p class="p-desc">The most influential figure in Jamaica's public library movement. In 1937, Lewis circulated a pamphlet titled <em>A Plea for a Manchester "Free" Library</em> in which he stated: "One of the greatest needs of Jamaica is 'Free' libraries." The pamphlet led directly to a public meeting at Mandeville's Roof Garden Theatre on July 6, 1937, where citizens formed a committee to establish the parish's first public library. On August 1, 1938, the Manchester Free Library was officially opened. Lewis went on to found the St. Elizabeth Public Library in 1944.</p>
+        </div>
+      </div>
+
+      <div class="person r d2">
+        <div class="p-tab">Architect of the System</div>
+        <div class="p-body">
+          <span class="p-name">Nora Bateson<sup>13,14</sup></span>
+          <span class="p-role">Canadian Librarian, Nova Scotia · Author of <em>Library Plan for Jamaica</em>, 1945</span>
+          <p class="p-desc">In 1944, Canadian librarian Nora Bateson was asked by the Government of Jamaica to conduct a library survey of the island. She arrived to find communities already independently building libraries from donations and volunteer effort. Her report — <em>Library Plan for Jamaica</em>, published by the Government Printer in Kingston in 1945 — became the founding document of the Jamaica Library Service. Returning to Nova Scotia in March 1945, Bateson reflected that Jamaica's "progressive politicians were eager to implement libraries." Government approved the plan in 1946. The JLS opened on May 5, 1948.</p>
+        </div>
+      </div>
+
+      <div class="stats two r d3">
+        <div class="sc"><span class="sn">1937</span><span class="sl">Lewis's pamphlet circulated in Manchester</span><span class="sc-ctx">Roof Garden Theatre meeting · July 6, 1937</span></div>
+        <div class="sc"><span class="sn">1945</span><span class="sl">Bateson's <em>Library Plan for Jamaica</em> published</span><span class="sc-ctx">Government Printer, Kingston · Foundation of JLS</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ CHAPTER 3 ════════════ -->
+<div class="ch" id="ch3">
+  <div class="ch-ghost">1944</div>
+  <div class="ch-in">
+    <div class="ch-meta r">
+      <span class="ch-per">1940 — 1947</span>
+      <span class="ch-num-l">Chapter Three</span>
+      <h2 class="ch-title">Community-Built Libraries <em>Before the State</em></h2>
+    </div>
+    <div class="ch-body">
+      <p class="r">During the 1940s, several Jamaican communities independently organised libraries before the existence of a national library service. These initiatives were driven by local citizens, churches, women's groups, and civic organisations — without waiting for government to act.</p>
+
+      <div class="pull r d1">
+        <p class="pull-t">Each founding story contains the same ingredients: donated books, a borrowed room, volunteer labour — and one person who decided to call the first meeting.</p>
+        <span class="pull-s">The recurring formula · Jamaica, 1940s</span>
+      </div>
+
+      <div class="person r d1">
+        <div class="p-tab">St. Elizabeth · 1944</div>
+        <div class="p-body">
+          <span class="p-name">St. Elizabeth Public Library<sup>4</sup></span>
+          <span class="p-role">Founded by Rev. Walter Lewis · Citizens' committee chaired by Mrs. Julia Johnston</span>
+          <p class="p-desc">Rev. Walter Lewis saw the need for a library in the thriving logwood town of Black River. A committee of interested persons formed under the chairmanship of Mrs. Julia Johnston and three months later, on <strong>February 5, 1944</strong>, the Library became a reality — beginning operations in a room above a store in downtown Black River, officially opened as the St. Elizabeth Public Library.</p>
+        </div>
+      </div>
+
+      <div class="person r d2">
+        <div class="p-tab">St. James · 1944</div>
+        <div class="p-body">
+          <span class="p-name">Montego Bay Library<sup>5</sup></span>
+          <span class="p-role">Led by Dr. Sylvia Lowe &amp; Mrs. R. Leyson Ewen (then Mrs. Joan Crum-Ewing) · YWCA</span>
+          <p class="p-desc">The YWCA donated 150 books to start. Within a short period, members had collected and repaired a stock of 500 volumes. The Child Welfare Association made a room available rent-free at <strong>43 Church Street</strong>. The library opened June 1, 1944 with YWCA members serving as voluntary librarians — founders, fundraisers, and daily operators all at once. The library remained at that address for nine years.</p>
+        </div>
+      </div>
+
+      <div class="person r d2">
+        <div class="p-tab">St. Thomas · 1947</div>
+        <div class="p-body">
+          <span class="p-name">Morant Bay Library<sup>6</sup></span>
+          <span class="p-role">Founded by Miss Inez C. Bowen · Led its development for 21 years</span>
+          <p class="p-desc">The St. Thomas Parish Library owes the first 21 years of its development to the initiative of Miss Inez C. Bowen, who in 1947 garnered support from leading citizens of Morant Bay. A resolution was passed in 1948 and Mr. Douglas Moyston, a committee member and solicitor of the firm Moyston and Silvera, offered the firm's offices as temporary accommodation. A library happened because one person decided it should.</p>
+        </div>
+      </div>
+
+      <div class="person r d3">
+        <div class="p-tab">Westmoreland · 1946</div>
+        <div class="p-body">
+          <span class="p-name">Savanna-la-Mar Library<sup>7</sup></span>
+          <span class="p-role">Founded by Rev. Canon Henry Williams Cope, Rector of St. George's Anglican Church · First librarian: Miss Hazel Drummond, 1946–1948</span>
+          <p class="p-desc">The library was built mainly from donations and housed in the Anglican Church Hall. A managing committee worked under the chairmanship of Rev. Canon Cope. Miss Hazel Drummond served as the first voluntary librarian. By May 1948 — when the Jamaica Library Service was formally established — Westmoreland already had <strong>700 books and 70 adult members</strong>. The government did not create this library. It inherited one.</p>
+        </div>
+      </div>
+
+      <div class="person r d4">
+        <div class="p-tab">St. Ann · 1947</div>
+        <div class="p-body">
+          <span class="p-name">St. Ann's Bay Public Library<sup>8</sup></span>
+          <span class="p-role">Launched by Mr. &amp; Mrs. G. Louis Byles · Committee of 16, March 13, 1947</span>
+          <p class="p-desc">Nora Bateson's 1945 <em>Library Plan for Jamaica</em> noted that a group in St. Ann's Bay was already discussing a free library and corresponding with the Institute of Jamaica. Mr. and Mrs. G. Louis Byles formally launched the idea at a public meeting on March 13, 1947. Gifts arrived from the Croydon and Aylesbury Libraries in England, the British Council, and residents of New York and Jamaica. A committee of 16 persons was formed with Mr. Byles as chairman. Proof, again, that the state was following — not leading.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ CHAPTER 4 ════════════ -->
+<div class="ch" id="ch4">
+  <div class="ch-ghost">1948</div>
+  <div class="ch-in">
+    <div class="ch-meta r">
+      <span class="ch-per">May 1948</span>
+      <span class="ch-num-l">Chapter Four</span>
+      <h2 class="ch-title">The Jamaica Library Service is <em>Founded</em></h2>
+    </div>
+    <div class="ch-body">
+      <p class="r">On May 5, 1948, the Jamaica Library Service was formally established — a major turning point that transformed independently-run community libraries into the foundation of a coordinated national system.<sup>1</sup></p>
+
+      <div class="jls-p r d1">
+        <div class="jls-date">
+          <span class="jls-mo">May 5</span>
+          <span class="jls-yr">1948</span>
+        </div>
+        <div class="jls-body">
+          <div>
+            <span class="jls-col-h">The five foundation parishes<sup>1</sup></span>
+            <div class="jls-pill">Manchester (1938) — Jamaica's first public library</div>
+            <div class="jls-pill">St. Elizabeth (1944) — founded by Rev. Walter Lewis</div>
+            <div class="jls-pill">St. James (1944) — founded by YWCA volunteers</div>
+            <div class="jls-pill">Westmoreland (1946) — 700 books, 70 members at handover</div>
+            <div class="jls-pill">St. Ann (1947) — launched by Mr. &amp; Mrs. G. Louis Byles, March 13</div>
+          </div>
+          <div>
+            <span class="jls-col-h">Who made it happen<sup>1,13</sup></span>
+            <div class="jls-pill">First Director: Mr. A.S.A. Bryant</div>
+            <div class="jls-pill">Founding document: Bateson's <em>Library Plan for Jamaica</em>, 1945</div>
+            <div class="jls-pill">Funding: Government of Jamaica + British Council</div>
+            <div class="jls-pill">Institutional support: The Institute of Jamaica</div>
+          </div>
+        </div>
+      </div>
+
+      <p class="r d2">The five previously independent parish libraries became the foundation of the new organisation. The JLS did not create Jamaica's library system from scratch — it inherited one that communities had already built, and gave it the institutional structure to grow. Within four years, school library services began (1952). Today, the JLS operates <strong>111 public libraries</strong>, <strong>285 mobile library stops</strong>, and serves <strong>898 school libraries</strong> across 13 parish networks island-wide.<sup>12</sup></p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ CHAPTER 5 ════════════ -->
+<div class="ch" id="ch5">
+  <div class="ch-ghost">1955</div>
+  <div class="ch-in">
+    <div class="ch-meta r">
+      <span class="ch-per">1950s — 1960s</span>
+      <span class="ch-num-l">Chapter Five</span>
+      <h2 class="ch-title">Parish Networks Expand Across <em>the Island</em></h2>
+    </div>
+    <div class="ch-body">
+      <p class="r">During the 1950s and 1960s, the JLS expanded significantly. Parish networks were developed across Jamaica, each anchored by a central parish library and several branch libraries. Communities that had built libraries on goodwill alone now had government support — and the demand was immediate and measurable.</p>
+
+      <div class="pull r d1">
+        <p class="pull-t">A library built behind a cricket pavilion for $600 — community donations only — with 1,330 books and 620 readers on the first day.<sup>10</sup></p>
+        <span class="pull-s">Clarendon Parish Library, May Pen · 1951</span>
+      </div>
+
+      <div class="feat r d2">
+        <div class="feat-n">
+          <span class="feat-big">89k</span>
+          <span class="feat-l">Books loaned in the<br>first eight months<sup>9</sup></span>
+        </div>
+        <div class="feat-body">
+          <p class="feat-h">Kingston, 1955 — demand exceeded every expectation.</p>
+          <p class="feat-p">When a rented house on Brentford Road was remodelled into a library with 15,000 books, the service was so well received that membership had to be closed within the first month of opening. What followed — 89,000 loans in eight months — was not merely popularity. It was centuries of pent-up demand for access to knowledge that the island had never adequately served.</p>
+        </div>
+      </div>
+
+      <div class="person r d3">
+        <div class="p-tab">Architecture · 1963–65</div>
+        <div class="p-body">
+          <span class="p-name">Harold Ashwell &amp; Associates<sup>11</sup></span>
+          <span class="p-role">Pioneers of Public Library Architecture in Jamaica · Hanover Parish Library, Lucea</span>
+          <p class="p-desc">The Lucea library was built in two stages — the first wing in 1963, the second in 1965 — at a total cost of $35,000, designed by Harold Ashwell and Associates, who pioneered the design of public library buildings in Jamaica. Their signature feature: window placement that provided maximum natural ventilation while protecting books from direct sunlight. An architectural standard that influenced library design across the island for decades.</p>
+        </div>
+      </div>
+
+      <div class="stats r d3">
+        <div class="sc"><span class="sn t">$600</span><span class="sl">Cost of Clarendon's first library, 1951</span><span class="sc-ctx">Built from community donations</span></div>
+        <div class="sc"><span class="sn">15,000</span><span class="sl">Books at Kingston launch, 1955</span><span class="sc-ctx">Membership closed within the first month</span></div>
+        <div class="sc"><span class="sn">89,000</span><span class="sl">Books loaned in 8 months</span><span class="sc-ctx">Kingston & St. Andrew, 1955</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ CHAPTER 6 ════════════ -->
+<div class="ch" id="ch6">
+  <div class="ch-ghost">Now</div>
+  <div class="ch-in">
+    <div class="ch-meta r">
+      <span class="ch-per">1970s — Present</span>
+      <span class="ch-num-l">Chapter Six</span>
+      <h2 class="ch-title">Libraries as Community <em>Knowledge Hubs</em></h2>
+    </div>
+    <div class="ch-body">
+      <p class="r">From the late twentieth century onward, Jamaican libraries expanded their roles far beyond book lending. The Jamaica Library Service today operates a national network across 13 parishes, with 111 public libraries, 285 mobile library stops, and 898 school libraries — serving towns, communities, and rural districts throughout the island.<sup>12</sup></p>
+
+      <div class="svc-g r d1">
+        <div class="sv"><div class="sv-dot"></div><div><span class="sv-name">ICT Access</span><span class="sv-sub">Public computers, every parish</span></div></div>
+        <div class="sv"><div class="sv-dot"></div><div><span class="sv-name">Free Wi-Fi</span><span class="sv-sub">Open connectivity for all visitors</span></div></div>
+        <div class="sv"><div class="sv-dot"></div><div><span class="sv-name">Printing, Scanning &amp; Photocopying</span><span class="sv-sub">Document services, accessible to all</span></div></div>
+        <div class="sv"><div class="sv-dot"></div><div><span class="sv-name">Reference &amp; Research</span><span class="sv-sub">Assisted by trained librarians</span></div></div>
+        <div class="sv"><div class="sv-dot"></div><div><span class="sv-name">Mobile Library Service</span><span class="sv-sub">Rural districts without branches</span></div></div>
+        <div class="sv"><div class="sv-dot"></div><div><span class="sv-name">Community Programming</span><span class="sv-sub">Learning and civic engagement</span></div></div>
+      </div>
+
+      <p class="r d2">The cultural meaning of this network runs deeper than infrastructure. Jamaican libraries have democratised knowledge after centuries of colonial inequality, supported literacy and education across rural communities, preserved national intellectual heritage, and served as safe public spaces for learning and civic life.</p>
+
+      <div class="stats r d3">
+        <div class="sc"><span class="sn">111</span><span class="sl">Public libraries<sup>12</sup></span><span class="sc-ctx">Across 13 parishes</span></div>
+        <div class="sc"><span class="sn">285</span><span class="sl">Mobile library stops<sup>12</sup></span><span class="sc-ctx">Rural &amp; underserved communities</span></div>
+        <div class="sc"><span class="sn">898</span><span class="sl">School libraries served<sup>12</sup></span><span class="sc-ctx">Infant to secondary level</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div><!-- /sw -->
+
+<!-- ════════════ PATTERN CLOSE ════════════ -->
+<div class="pclose">
+  <div class="pclose-bg">200</div>
+  <div class="pclose-in">
+    <div>
+      <h2 class="pclose-h r">One pattern appears,<br>again and again.</h2>
+      <p class="pclose-p r d1">From the St. George's Library Society of 1824 to the YWCA volunteers of Montego Bay, from Hazel Drummond in Savanna-la-Mar to Miss Inez Bowen calling Morant Bay to its first meeting — the same force is at work across two centuries. It is not policy. It is people who decided that access to knowledge should belong to everyone.</p>
+    </div>
+    <div class="pl-list">
+      <div class="pl-row r d1"><span class="pl-rom">I</span><span class="pl-txt">Libraries were not given to Jamaican communities. They were built by Jamaican communities, often before government arrived to support them.</span></div>
+      <div class="pl-row r d2"><span class="pl-rom">II</span><span class="pl-txt">The recurring ingredients across every founding story: donated books, a borrowed space, volunteer labour, and one determined person willing to call the first meeting.</span></div>
+      <div class="pl-row r d3"><span class="pl-rom">III</span><span class="pl-txt">The modern Jamaica Library Service is therefore not just a government agency. It is the continuation of nearly two centuries of civic commitment to learning.</span></div>
+      <div class="pl-row r d4"><span class="pl-rom">IV</span><span class="pl-txt">Jamaica Literacy Foundation begins in that same tradition — measuring, recognising, and funding what communities have always known is worth doing.</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ JLF BRIDGE ════════════ -->
+<div class="bridge">
+  <div class="bridge-in">
+    <div class="r">
+      <h2 class="bridge-h">JLF is the next chapter of this same story.</h2>
+      <p class="bridge-p">The Jamaica Literacy Foundation partners with the Jamaica Library Service to do what communities have always done: recognise the children who show up, measure what matters, and make the case — with evidence — that reading is worth investing in across every one of Jamaica's 14 parishes.</p>
+      <div class="bridge-act">
+        <a href="parishes.html" class="btn-s">Explore the Parishes</a>
+        <a href="transparency.html" class="btn-t">Our Methodology →</a>
+      </div>
+    </div>
+    <div class="jcard r d2">
+      <span class="jcard-l">Jamaica Literacy Foundation · Est. 2026</span>
+      <p class="jcard-q">"Instead of saying 'we believe children are reading more', we can say '12,483 children read 184,221 minutes this quarter across 9 parishes.'"</p>
+      <span class="jcard-em">That sentence alone is worth the platform.</span>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ CITATIONS ════════════ -->
+<div style="background:white; border-top:2px solid var(--border); padding:64px 72px 64px calc(72px + 60px);">
+  <div style="max-width:1080px;">
+    <div style="display:flex; align-items:center; gap:14px; margin-bottom:32px;">
+      <div style="width:32px; height:1px; background:var(--terra);"></div>
+      <span style="font-family:'DM Sans',sans-serif; font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--terra);">Sources &amp; Citations</span>
+    </div>
+    <p style="font-family:'Source Serif 4',serif; font-size:13px; color:var(--gray); line-height:1.75; margin-bottom:28px;">All historical claims on this page are sourced from primary institutional records. Where a detail could not be independently verified from a primary source, it has been removed or marked as requiring further research.</p>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:0; border:1px solid var(--border);">
+      <div style="padding:16px 20px; border-bottom:1px solid var(--border); border-right:1px solid var(--border);">
+        <span style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--terra); display:block; margin-bottom:5px;">1</span>
+        <span style="font-family:'DM Sans',sans-serif; font-size:12px; font-weight:500; color:var(--ink); display:block; margin-bottom:3px;">Jamaica Library Service — 70th Anniversary</span>
+        <span style="font-family:'Source Serif 4',serif; font-size:12px; color:var(--gray); font-style:italic;">Founding date, first director, five foundation parishes, funding sources. jls.gov.jm/about-us/70th-anniversary/</span>
+      </div>
+      <div style="padding:16px 20px; border-bottom:1px solid var(--border);">
+        <span style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--terra); display:block; margin-bottom:5px;">2</span>
+        <span style="font-family:'DM Sans',sans-serif; font-size:12px; font-weight:500; color:var(--ink); display:block; margin-bottom:3px;">JLS — Portland Parish Library &amp; Overview PDF</span>
+        <span style="font-family:'Source Serif 4',serif; font-size:12px; color:var(--gray); font-style:italic;">St. George's Library Society 1824, 79 members 1838, Horace Edwards free library 1943. jls.gov.jm/portland-parish-library/</span>
+      </div>
+      <div style="padding:16px 20px; border-bottom:1px solid var(--border); border-right:1px solid var(--border);">
+        <span style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--terra); display:block; margin-bottom:5px;">3</span>
+        <span style="font-family:'DM Sans',sans-serif; font-size:12px; font-weight:500; color:var(--ink); display:block; margin-bottom:3px;">JLS — Manchester Parish Library</span>
+        <span style="font-family:'Source Serif 4',serif; font-size:12px; color:var(--gray); font-style:italic;">Rev. Walter Lewis, 1937 pamphlet, Roof Garden Theatre meeting July 6 1937, Manchester Free Library. jls.gov.jm/manchester-parish-library/</span>
+      </div>
+      <div style="padding:16px 20px; border-bottom:1px solid var(--border);">
+        <span style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--terra); display:block; margin-bottom:5px;">4</span>
+        <span style="font-family:'DM Sans',sans-serif; font-size:12px; font-weight:500; color:var(--ink); display:block; margin-bottom:3px;">JLS — St. Elizabeth Parish Library</span>
+        <span style="font-family:'Source Serif 4',serif; font-size:12px; color:var(--gray); font-style:italic;">Rev. Lewis, Mrs. Julia Johnston, February 5 1944 opening, room above store in Black River. jls.gov.jm/st-elizabeth-parish-library/</span>
+      </div>
+      <div style="padding:16px 20px; border-bottom:1px solid var(--border); border-right:1px solid var(--border);">
+        <span style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--terra); display:block; margin-bottom:5px;">5</span>
+        <span style="font-family:'DM Sans',sans-serif; font-size:12px; font-weight:500; color:var(--ink); display:block; margin-bottom:3px;">JLS — St. James Parish Library</span>
+        <span style="font-family:'Source Serif 4',serif; font-size:12px; color:var(--gray); font-style:italic;">Mrs. R. Leyson Ewen / Mrs. Joan Crum-Ewing, Dr. Sylvia Lowe, YWCA, 150 donated books, 43 Church Street, June 1 1944. jls.gov.jm/st-james-parish-library/</span>
+      </div>
+      <div style="padding:16px 20px; border-bottom:1px solid var(--border);">
+        <span style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--terra); display:block; margin-bottom:5px;">6</span>
+        <span style="font-family:'DM Sans',sans-serif; font-size:12px; font-weight:500; color:var(--ink); display:block; margin-bottom:3px;">JLS — St. Thomas Parish Library</span>
+        <span style="font-family:'Source Serif 4',serif; font-size:12px; color:var(--gray); font-style:italic;">Miss Inez C. Bowen, 1947 initiative, solicitor Douglas Moyston / Moyston and Silvera. jls.gov.jm/st-thomas-parish-library/</span>
+      </div>
+      <div style="padding:16px 20px; border-bottom:1px solid var(--border); border-right:1px solid var(--border);">
+        <span style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--terra); display:block; margin-bottom:5px;">7</span>
+        <span style="font-family:'DM Sans',sans-serif; font-size:12px; font-weight:500; color:var(--ink); display:block; margin-bottom:3px;">JLS — Westmoreland Parish Library</span>
+        <span style="font-family:'Source Serif 4',serif; font-size:12px; color:var(--gray); font-style:italic;">Rev. Canon Henry Williams Cope, St. George's Anglican Church, Hazel Drummond 1946–1948, 700 books 70 members. jls.gov.jm/westmoreland-parish-library/</span>
+      </div>
+      <div style="padding:16px 20px; border-bottom:1px solid var(--border);">
+        <span style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--terra); display:block; margin-bottom:5px;">8</span>
+        <span style="font-family:'DM Sans',sans-serif; font-size:12px; font-weight:500; color:var(--ink); display:block; margin-bottom:3px;">JLS — St. Ann Parish Library</span>
+        <span style="font-family:'Source Serif 4',serif; font-size:12px; color:var(--gray); font-style:italic;">Mr. and Mrs. G. Louis Byles, March 13 1947, Croydon and Aylesbury Libraries gifts, committee of 16. jls.gov.jm/st-ann-parish-library/</span>
+      </div>
+      <div style="padding:16px 20px; border-bottom:1px solid var(--border); border-right:1px solid var(--border);">
+        <span style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--terra); display:block; margin-bottom:5px;">9</span>
+        <span style="font-family:'DM Sans',sans-serif; font-size:12px; font-weight:500; color:var(--ink); display:block; margin-bottom:3px;">JLS — Kingston &amp; St. Andrew Parish Library</span>
+        <span style="font-family:'Source Serif 4',serif; font-size:12px; color:var(--gray); font-style:italic;">1955 Brentford Road library, 15,000 books, membership closed first month, 89,000 loans in eight months. jls.gov.jm/kingston-st-andrew-parish-library/</span>
+      </div>
+      <div style="padding:16px 20px; border-bottom:1px solid var(--border);">
+        <span style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--terra); display:block; margin-bottom:5px;">10</span>
+        <span style="font-family:'DM Sans',sans-serif; font-size:12px; font-weight:500; color:var(--ink); display:block; margin-bottom:3px;">JLS — Clarendon Parish Library</span>
+        <span style="font-family:'Source Serif 4',serif; font-size:12px; color:var(--gray); font-style:italic;">1951, Muir Park Pavilion May Pen, $600 cost, 1,330 books, 620 readers. jls.gov.jm/clarendon-parish-library/</span>
+      </div>
+      <div style="padding:16px 20px; border-bottom:1px solid var(--border); border-right:1px solid var(--border);">
+        <span style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--terra); display:block; margin-bottom:5px;">11</span>
+        <span style="font-family:'DM Sans',sans-serif; font-size:12px; font-weight:500; color:var(--ink); display:block; margin-bottom:3px;">JLS — Hanover Parish Library</span>
+        <span style="font-family:'Source Serif 4',serif; font-size:12px; color:var(--gray); font-style:italic;">Harold Ashwell and Associates, first wing 1963, second 1965, total cost $35,000, ventilation design. jls.gov.jm/hanover-parish-library/</span>
+      </div>
+      <div style="padding:16px 20px; border-bottom:1px solid var(--border);">
+        <span style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--terra); display:block; margin-bottom:5px;">12</span>
+        <span style="font-family:'DM Sans',sans-serif; font-size:12px; font-weight:500; color:var(--ink); display:block; margin-bottom:3px;">JLS — About the Jamaica Library Service</span>
+        <span style="font-family:'Source Serif 4',serif; font-size:12px; color:var(--gray); font-style:italic;">Current network: 111 public libraries, 285 mobile stops, 898 school libraries, 13 parishes. jls.gov.jm/about-us/</span>
+      </div>
+      <div style="padding:16px 20px; border-right:1px solid var(--border);">
+        <span style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--terra); display:block; margin-bottom:5px;">13</span>
+        <span style="font-family:'DM Sans',sans-serif; font-size:12px; font-weight:500; color:var(--ink); display:block; margin-bottom:3px;">Bateson, Nora. <em>Library Plan for Jamaica.</em> Kingston: Government Printer, 1945.</span>
+        <span style="font-family:'Source Serif 4',serif; font-size:12px; color:var(--gray); font-style:italic;">Founding document of the JLS. Held at the National Library of Jamaica. Also cited on JLS St. Ann parish page.</span>
+      </div>
+      <div style="padding:16px 20px;">
+        <span style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--terra); display:block; margin-bottom:5px;">14</span>
+        <span style="font-family:'DM Sans',sans-serif; font-size:12px; font-weight:500; color:var(--ink); display:block; margin-bottom:3px;">Adams, Katherine. "Our Activist Past: Nora Bateson, Champion of Regional Libraries." <em>Partnership: The Canadian Journal of Library and Information Practice and Research</em>, 2006.</span>
+        <span style="font-family:'Source Serif 4',serif; font-size:12px; color:var(--gray); font-style:italic;">Bateson's 1944 Jamaica survey, return March 1945, "progressive politicians" quote. journal.lib.uoguelph.ca</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">Jamaica Literacy Foundation</div>
+      <p class="footer-tagline">An independent nonprofit partnering with Jamaica Library Service to transform consistent reading into a pathway for recognition and opportunity across all 14 parishes.</p>
+      <div class="footer-meta">Jamaica · Est. 2026</div>
+    </div>
+    <div class="footer-col">
+      <span class="footer-col-head">Navigation</span>
+      <a href="ledger.html">Public Ledger</a>
+      <a href="parishes.html">Parishes</a>
+      <a href="impact.html">Impact</a>
+      <a href="transparency.html">Transparency</a>
+      <a href="safeguards.html">Safeguards</a>
+      <a href="eng-showcase.html">Technical Architecture</a>
+      <a href="history.html">History</a>
+      <a href="media.html">Media</a>
+
+    </div>
+    
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Jamaica Literacy Foundation. All rights reserved.</span>
+    <span>Every dollar in. Every dollar out. Publicly recorded.</span>
+  </div>
+</footer>
+
+<script>
+/* progress bar */
+const pf = document.getElementById('prog-fill');
+window.addEventListener('scroll', () => {
+  const d = document.documentElement;
+  pf.style.width = Math.min(window.scrollY / (d.scrollHeight - d.clientHeight) * 100, 100) + '%';
+}, { passive: true });
+
+/* scroll reveal */
+const io = new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold: 0.07, rootMargin: '0px 0px -48px 0px' });
+document.querySelectorAll('.r').forEach(el => io.observe(el));
+
+/* chapter nav */
+const CHS = ['ch1','ch2','ch3','ch4','ch5','ch6'];
+const dots = [...document.querySelectorAll('.cd')];
+const cio = new IntersectionObserver(es => {
+  es.forEach(e => {
+    if (e.isIntersecting) {
+      const i = CHS.indexOf(e.target.id);
+      if (i < 0) return;
+      dots.forEach((d, j) => d.classList.toggle('on', i === j));
+    }
+  });
+}, { threshold: 0.35 });
+CHS.forEach(id => { const el = document.getElementById(id); if (el) cio.observe(el); });
+dots.forEach((d, i) => d.addEventListener('click', () => {
+  const el = document.getElementById(CHS[i]);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}));
+</script>
+</body>
+</html>

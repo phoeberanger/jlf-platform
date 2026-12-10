@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Media — Jamaica Literacy Foundation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&family=JetBrains+Mono:wght@400;500&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+
+/* ─── HEADER ──────────────────────────────────────────────── */
+.media-header {
+  padding: 72px 64px 56px; border-bottom: 1px solid var(--border);
+  background: var(--cream);
+}
+.media-header-inner {
+  max-width: 1080px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: end;
+}
+.media-header h1 { font-size: 44px; line-height: 1.1; margin-top: 8px; }
+.media-header h1 em { font-style: italic; color: var(--terra); }
+
+/* ─── SECTIONS ────────────────────────────────────────────── */
+.media-section {
+  padding: 56px 64px; border-bottom: 1px solid var(--border);
+}
+.media-section:nth-child(odd)  { background: var(--white); }
+.media-section:nth-child(even) { background: var(--cream); }
+.media-section-inner {
+  max-width: 1080px; margin: 0 auto;
+  display: grid; grid-template-columns: 260px 1fr; gap: 64px; align-items: start;
+}
+.media-aside-num {
+  font-family: 'JetBrains Mono', monospace; font-size: 11px;
+  color: var(--gray); letter-spacing: 0.08em; margin-bottom: 8px;
+}
+.media-aside-title {
+  font-family: 'Cormorant Garamond', serif; font-size: 24px;
+  font-weight: 500; color: var(--ink); line-height: 1.2;
+}
+.media-aside-sub {
+  font-family: 'Source Serif 4', serif; font-size: 12.5px;
+  color: var(--gray); line-height: 1.65; margin-top: 10px;
+}
+
+/* ─── PRESS KIT ASSETS ────────────────────────────────────── */
+.asset-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+  background: var(--border); border: 1px solid var(--border);
+}
+.asset-card {
+  background: var(--white); padding: 20px 22px;
+  display: flex; align-items: flex-start; gap: 16px;
+}
+.asset-icon {
+  width: 36px; height: 36px; flex-shrink: 0;
+  border: 1px solid var(--border); background: var(--cream);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--gray);
+}
+.asset-info { flex: 1; min-width: 0; }
+.asset-name {
+  font-family: 'DM Sans', sans-serif; font-size: 13px;
+  font-weight: 600; color: var(--ink); margin-bottom: 3px;
+}
+.asset-desc {
+  font-family: 'Source Serif 4', serif; font-size: 12px;
+  color: var(--gray); line-height: 1.5; margin-bottom: 8px;
+}
+.asset-formats {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px;
+  color: var(--gray); margin-bottom: 8px; letter-spacing: 0.04em;
+}
+.asset-dl {
+  display: inline-block;
+  font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--gray); border-bottom: 1px solid var(--border);
+  text-decoration: none; padding-bottom: 1px;
+  cursor: not-allowed; opacity: 0.5;
+}
+.asset-dl-ready {
+  color: var(--green); border-color: var(--green); opacity: 1; cursor: pointer;
+}
+
+/* ─── BOILERPLATE ─────────────────────────────────────────── */
+.boilerplate-box {
+  border: 1px solid var(--border); background: var(--white);
+}
+.boilerplate-header {
+  padding: 14px 20px; border-bottom: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.boilerplate-header-label {
+  font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray);
+}
+.copy-btn {
+  font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--green);
+  background: none; border: none; cursor: pointer; padding: 0;
+}
+.copy-btn:hover { text-decoration: underline; }
+.boilerplate-body {
+  padding: 20px; font-family: 'Source Serif 4', serif;
+  font-size: 13px; color: var(--ink); line-height: 1.75;
+}
+.boilerplate-body p { margin: 0 0 12px; }
+.boilerplate-body p:last-child { margin: 0; }
+
+/* ─── ANNOUNCEMENTS ───────────────────────────────────────── */
+.announcements-empty {
+  padding: 56px 32px; text-align: center;
+  border: 1px solid var(--border); background: var(--white);
+}
+.announcements-empty-title {
+  font-family: 'Cormorant Garamond', serif; font-size: 22px;
+  font-weight: 500; color: var(--ink); margin-bottom: 8px;
+}
+.announcements-empty-sub {
+  font-family: 'Source Serif 4', serif; font-size: 13px;
+  color: var(--gray); line-height: 1.7; max-width: 400px; margin: 0 auto;
+}
+.announcement-list { display: flex; flex-direction: column; gap: 0; }
+.announcement-item {
+  padding: 20px 0; border-bottom: 1px solid var(--border);
+  display: grid; grid-template-columns: 100px 1fr; gap: 24px; align-items: start;
+}
+.announcement-item:first-child { padding-top: 0; }
+.announcement-item:last-child { border-bottom: none; padding-bottom: 0; }
+.announcement-date {
+  font-family: 'JetBrains Mono', monospace; font-size: 11px;
+  color: var(--gray); padding-top: 3px;
+}
+.announcement-title {
+  font-family: 'DM Sans', sans-serif; font-size: 14px;
+  font-weight: 600; color: var(--ink); margin-bottom: 5px; line-height: 1.3;
+}
+.announcement-body {
+  font-family: 'Source Serif 4', serif; font-size: 13px;
+  color: var(--gray); line-height: 1.65;
+}
+.announcement-tag {
+  display: inline-block; margin-top: 8px;
+  font-family: 'DM Sans', sans-serif; font-size: 9px; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 3px 8px; border: 1px solid var(--border); color: var(--gray);
+}
+
+/* ─── CONTACT ─────────────────────────────────────────────── */
+.contact-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+  background: var(--border); border: 1px solid var(--border);
+}
+.contact-card { background: var(--white); padding: 24px 26px; }
+.contact-card-role {
+  font-family: 'DM Sans', sans-serif; font-size: 9.5px; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray);
+  margin-bottom: 10px;
+}
+.contact-card-name {
+  font-family: 'Cormorant Garamond', serif; font-size: 22px;
+  font-weight: 500; color: var(--ink); margin-bottom: 6px;
+}
+.contact-card-detail {
+  font-family: 'Source Serif 4', serif; font-size: 13px;
+  color: var(--gray); line-height: 1.65; margin-bottom: 14px;
+}
+.contact-card-link {
+  font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500;
+  color: var(--green); text-decoration: none; border-bottom: 1px solid rgba(29,58,40,0.2);
+  padding-bottom: 1px; display: inline-block;
+}
+.contact-card-link:hover { border-color: var(--green); }
+.contact-note {
+  margin-top: 20px; padding: 14px 16px;
+  border-left: 3px solid var(--border); background: rgba(138,132,120,0.04);
+  font-family: 'Source Serif 4', serif; font-size: 12px;
+  color: var(--gray); line-height: 1.65; font-style: italic;
+}
+
+/* ─── KEY FACTS ───────────────────────────────────────────── */
+.facts-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+  background: var(--border); border: 1px solid var(--border);
+  margin-bottom: 24px;
+}
+.fact-card { background: var(--white); padding: 20px 22px; }
+.fact-num {
+  font-family: 'Cormorant Garamond', serif; font-size: 32px;
+  font-weight: 500; color: var(--green); line-height: 1; margin-bottom: 6px;
+}
+.fact-label {
+  font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 600;
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink);
+  margin-bottom: 4px;
+}
+.fact-note {
+  font-family: 'Source Serif 4', serif; font-size: 11.5px;
+  color: var(--gray); line-height: 1.5;
+}
+
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-left">
+    <a href="index.html" class="jlf-box">JLF</a>
+    <a href="index.html" class="nav-brand">Jamaica Literacy Foundation</a>
+  </div>
+  <ul class="nav-links">
+    <li><a href="ledger.html">Public Ledger</a></li>
+    <li><a href="parishes.html">Parishes</a></li>
+    <li><a href="impact.html">Impact</a></li>
+    <li><a href="transparency.html">Transparency</a></li>
+  </ul>
+  <a href="donate.html" class="nav-cta">Donate</a>
+</nav>
+
+<!-- ── HEADER ─────────────────────────────────────────────────── -->
+<div class="media-header">
+  <div class="media-header-inner">
+    <div>
+      <span class="label">Media</span>
+      <h1>For journalists<br>and partners.<br><em>Everything you need.</em></h1>
+    </div>
+    <p class="prose">Assets, facts, boilerplate, and contact information for press coverage of the Jamaica Literacy Foundation.</p>
+  </div>
+</div>
+
+<!-- ── SECTION 1: KEY FACTS ───────────────────────────────────── -->
+<div class="media-section">
+  <div class="media-section-inner">
+    <div>
+      <div class="media-aside-num">Section 01</div>
+      <div class="media-aside-title">Key facts at a glance.</div>
+      <div class="media-aside-sub">For use in articles, programme summaries, and partnership proposals.</div>
+    </div>
+    <div>
+      <div class="facts-grid">
+        <div class="fact-card">
+          <div class="fact-num">14</div>
+          <div class="fact-label">Parishes</div>
+          <div class="fact-note">All 14 parishes of Jamaica participate through the Jamaica Library Service network.</div>
+        </div>
+        <div class="fact-card">
+          <div class="fact-num">2</div>
+          <div class="fact-label">Age brackets</div>
+          <div class="fact-note">Primary (under 12) and Secondary (12 and over). One honouree selected per bracket, per parish, each month.</div>
+        </div>
+        <div class="fact-card">
+          <div class="fact-num">28</div>
+          <div class="fact-label">Monthly honourees</div>
+          <div class="fact-note">Up to 28 children recognised each month — 14 parishes × 2 age brackets. Selection is algorithmic, then human-approved.</div>
+        </div>
+        <div class="fact-card">
+          <div class="fact-num">40%</div>
+          <div class="fact-label">Consistency weighting</div>
+          <div class="fact-note">The scoring algorithm weights regular visits most heavily. Sustained engagement outranks volume.</div>
+        </div>
+        <div class="fact-card">
+          <div class="fact-num">JMD 150k</div>
+          <div class="fact-label">Scholarship Sponsor</div>
+          <div class="fact-note">JMD 100,000 goes directly to the scholarship recipient's family. JMD 50,000 is pooled into library enhancement fund and a minimal amount supports foundation operations.</div>
+        </div>
+        <div class="fact-card">
+          <div class="fact-num">100%</div>
+          <div class="fact-label">Publicly tracked</div>
+          <div class="fact-note">Every donation and disbursement is recorded in the public ledger. No money moves without a traceable record.</div>
+        </div>
+      </div>
+      <div style="padding:14px 16px; border-left:3px solid var(--border); background:rgba(138,132,120,0.04);">
+        <p style="font-family:'Source Serif 4',serif; font-size:12px; color:var(--gray); line-height:1.65; margin:0; font-style:italic;">Programme statistics will be updated as the 2025–2026 cycle progresses. Live data is available on the <a href="impact.html" style="color:var(--green); text-decoration:none;">Impact</a> and <a href="ledger.html" style="color:var(--green); text-decoration:none;">Public Ledger</a> pages.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── SECTION 2: PRESS KIT ───────────────────────────────────── -->
+<div class="media-section">
+  <div class="media-section-inner">
+    <div>
+      <div class="media-aside-num">Section 02</div>
+      <div class="media-aside-title">Press kit.</div>
+      <div class="media-aside-sub">Logos, colour palette, and supporting assets for editorial use.</div>
+    </div>
+    <div>
+      <div class="asset-grid" style="margin-bottom:24px;">
+        <div class="asset-card">
+          <div class="asset-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18"/><path d="M3 9h18M9 21V9"/></svg>
+          </div>
+          <div class="asset-info">
+            <div class="asset-name">JLF Logo Suite</div>
+            <div class="asset-desc">Primary logo, horizontal lockup, and icon mark on dark and light backgrounds.</div>
+            <div class="asset-formats">SVG · PNG · PDF</div>
+            <span class="asset-dl">Available at launch</span>
+          </div>
+        </div>
+        <div class="asset-card">
+          <div class="asset-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M3 12h3m12 0h3M12 3v3m0 12v3"/></svg>
+          </div>
+          <div class="asset-info">
+            <div class="asset-name">Brand Colour Palette</div>
+            <div class="asset-desc">Forest green, terracotta, and cream. Hex, RGB, and CMYK values.</div>
+            <div class="asset-formats">PDF · ASE</div>
+            <span class="asset-dl">Available at launch</span>
+          </div>
+        </div>
+        <div class="asset-card">
+          <div class="asset-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          </div>
+          <div class="asset-info">
+            <div class="asset-name">Programme Fact Sheet</div>
+            <div class="asset-desc">One-page overview of JLF — mission, structure, scoring methodology, and annual cycle.</div>
+            <div class="asset-formats">PDF</div>
+            <span class="asset-dl">Available at launch</span>
+          </div>
+        </div>
+        <div class="asset-card">
+          <div class="asset-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+          </div>
+          <div class="asset-info">
+            <div class="asset-name">JLS Partnership Statement</div>
+            <div class="asset-desc">Official statement from Jamaica Library Service confirming the JLF partnership and programme scope.</div>
+            <div class="asset-formats">PDF</div>
+            <span class="asset-dl">Available at launch</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="boilerplate-box">
+        <div class="boilerplate-header">
+          <span class="boilerplate-header-label">Organisation Boilerplate</span>
+          <button class="copy-btn" onclick="copyBoilerplate()">Copy text</button>
+        </div>
+        <div class="boilerplate-body" id="boilerplate-text">
+          <p>The Jamaica Literacy Foundation (JLF) is an independent nonprofit organisation working in partnership with the Jamaica Library Service to recognise young readers and strengthen libraries across all fourteen parishes of Jamaica. Through a national library-based programme, children who read consistently earn monthly recognition and compete for year-end scholarships funded by donors with ties to their communities.</p>
+          <p>Reading activity is recorded by participating libraries and evaluated using a weighted model designed to reward consistency, volume, and diversity of reading. Scholarships are awarded to top participants at the end of the programme cycle and distributed directly to families.</p>
+          <p>Every contribution to the foundation is recorded in a publicly accessible ledger, ensuring that programme funding remains transparent and traceable.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── SECTION 3: ANNOUNCEMENTS ───────────────────────────────── -->
+<div class="media-section">
+  <div class="media-section-inner">
+    <div>
+      <div class="media-aside-num">Section 03</div>
+      <div class="media-aside-title">Announcements.</div>
+      <div class="media-aside-sub">Press releases and programme updates, published as they occur.</div>
+    </div>
+    <div id="announcements-container">
+      <!-- Populated below. Replace with API fetch when available. -->
+      <div class="announcements-empty">
+        <div class="announcements-empty-title">No announcements yet.</div>
+        <div class="announcements-empty-sub">Press releases and programme updates will appear here as the 2025–2026 cycle progresses.</div>
+      </div>
+
+      <!-- Example of how a populated announcement looks — hidden until content exists
+      <div class="announcement-list">
+        <div class="announcement-item">
+          <div class="announcement-date">Mar 2026</div>
+          <div>
+            <div class="announcement-title">Jamaica Literacy Foundation launches 2025–2026 programme cycle in partnership with Jamaica Library Service</div>
+            <div class="announcement-body">The Jamaica Literacy Foundation today announced the launch of its inaugural reading recognition programme across all 14 parishes of Jamaica...</div>
+            <span class="announcement-tag">Press Release</span>
+          </div>
+        </div>
+      </div>
+      -->
+    </div>
+  </div>
+</div>
+
+<!-- ── SECTION 4: MEDIA CONTACT ───────────────────────────────── -->
+<div class="media-section">
+  <div class="media-section-inner">
+    <div>
+      <div class="media-aside-num">Section 04</div>
+      <div class="media-aside-title">Media contact.</div>
+      <div class="media-aside-sub">We respond to all press enquiries within one business day.</div>
+    </div>
+    <div>
+      <div class="contact-grid" style="margin-bottom:20px;">
+        <div class="contact-card">
+          <div class="contact-card-role">Media Enquiries</div>
+          <div class="contact-card-name">Jamaica Literacy Foundation</div>
+          <div class="contact-card-detail">Available for interviews, briefings, and background conversations on the programme, its technology, and the partnership with Jamaica Library Service.</div>
+          <a href="mailto:media@jamaicaliteracyfoundation.org" class="contact-card-link">media@jamaicaliteracyfoundation.org</a>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-role">Programme Partner</div>
+          <div class="contact-card-name">Jamaica Library Service</div>
+          <div class="contact-card-detail">For enquiries regarding the JLS partnership, library operations, or official programme statements, please contact Jamaica Library Service directly.</div>
+          <a href="https://www.jls.gov.jm" class="contact-card-link" target="_blank" rel="noopener">jls.gov.jm ↗</a>
+        </div>
+      </div>
+      <div class="contact-note">
+        For urgent press deadlines, please include "PRESS — DEADLINE" in your subject line. Interview requests should be submitted at least 48 hours in advance where possible.
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">Jamaica Literacy Foundation</div>
+      <p class="footer-tagline">An independent nonprofit partnering with Jamaica Library Service to transform reading into a pathway for recognition and opportunity.</p>
+      <div class="footer-meta">Jamaica · Est. 2026</div>
+    </div>
+    <div class="footer-col">
+      <span class="footer-col-head">Navigation</span>
+      <a href="ledger.html">Public Ledger</a>
+      <a href="parishes.html">Parishes</a>
+      <a href="impact.html">Impact</a>
+      <a href="transparency.html">Transparency</a>
+      <a href="safeguards.html">Safeguards</a>
+      <a href="eng-showcase.html">Technical Architecture</a>
+      <a href="history.html">History</a>
+      <a href="media.html">Media</a>
+
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Jamaica Literacy Foundation. All rights reserved.</span>
+    <span>Every dollar in. Every dollar out. Publicly recorded.</span>
+  </div>
+</footer>
+
+<script>
+function copyBoilerplate() {
+  const text = document.getElementById('boilerplate-text').innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.querySelector('.copy-btn');
+    btn.textContent = 'Copied';
+    setTimeout(() => { btn.textContent = 'Copy text'; }, 2000);
+  });
+}
+</script>
+
+</body>
+</html>

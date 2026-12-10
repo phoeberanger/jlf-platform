@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Donate — Jamaica Literacy Foundation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&family=JetBrains+Mono:wght@400;500&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+
+/* ─── PAGE LAYOUT ─────────────────────────────────────────── */
+.donate-outer { background: var(--cream); }
+.donate-wrap {
+  max-width: 1080px; margin: 0 auto;
+  padding: 64px 64px 80px;
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 64px;
+  align-items: start;
+}
+
+/* ─── LEFT ────────────────────────────────────────────────── */
+.donate-heading { font-size: 40px; line-height: 1.1; margin: 8px 0 20px; }
+.donate-heading em { font-style: italic; color: var(--terra); }
+.donate-intro {
+  font-family: 'Source Serif 4', serif;
+  font-size: 14px; color: var(--gray); line-height: 1.75; margin-bottom: 40px;
+}
+
+/* ─── FIELDS ──────────────────────────────────────────────── */
+.field-group { margin-bottom: 20px; }
+.field-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink); display: block; margin-bottom: 7px;
+}
+.field-sub {
+  font-family: 'Source Serif 4', serif;
+  font-size: 11.5px; color: var(--gray); font-style: italic;
+  margin-bottom: 7px; display: block;
+}
+.field-hint {
+  margin-top: 6px; font-family: 'DM Sans', sans-serif;
+  font-size: 11px; font-style: italic; color: var(--gray);
+}
+.field-input {
+  width: 100%; box-sizing: border-box;
+  border: 1px solid var(--border); padding: 11px 14px;
+  font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--ink);
+  background: var(--white); outline: none; transition: border-color 150ms;
+}
+.field-input:focus { border-color: var(--green); }
+.field-input::placeholder { color: #C8C2B8; }
+
+/* ─── FREQUENCY ───────────────────────────────────────────── */
+.freq-toggle { display: flex; border: 1px solid var(--border); margin-bottom: 20px; }
+.freq-btn {
+  flex: 1; padding: 11px 14px; cursor: pointer;
+  font-family: 'DM Sans', sans-serif; font-size: 13px;
+  border: none; background: var(--white); color: var(--gray);
+  transition: background 100ms, color 100ms;
+}
+.freq-btn:first-child { border-right: 1px solid var(--border); }
+.freq-btn.active { background: var(--green); color: white; font-weight: 500; }
+
+/* ─── AMOUNT GRID ─────────────────────────────────────────── */
+.amount-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 0; background: var(--border); border: 1px solid var(--border);
+  margin-bottom: 8px;
+}
+.amount-btn {
+  background: var(--white); border: none; cursor: pointer;
+  padding: 16px 12px; margin: 1px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px; font-weight: 500; color: var(--ink);
+  transition: background 100ms, color 100ms;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+}
+.amount-btn:hover { background: var(--cream); }
+.amount-btn.selected { background: var(--green); color: white; }
+.amount-btn.selected .amount-tier { color: rgba(255,255,255,0.65); }
+.amount-tier {
+  font-family: 'DM Sans', sans-serif; font-size: 9px;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--gray);
+}
+
+.custom-amount-row {
+  display: flex; align-items: stretch;
+  border: 1px solid var(--border); margin-bottom: 20px;
+}
+.custom-prefix {
+  padding: 0 14px; background: var(--cream);
+  border-right: 1px solid var(--border);
+  font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--gray);
+  display: flex; align-items: center;
+}
+.custom-input {
+  flex: 1; border: none; outline: none; padding: 13px 14px;
+  font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--ink);
+  background: var(--white);
+}
+.custom-input::placeholder { color: var(--border); }
+
+/* ─── DISPLAY PREFERENCE ──────────────────────────────────── */
+.display-option {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 14px; cursor: pointer;
+  border: 1px solid var(--border); background: var(--white);
+  margin-top: -1px; position: relative; z-index: 0;
+  transition: border-color 100ms, background 100ms;
+}
+.display-option:first-of-type { margin-top: 0; }
+.display-option.selected { border-color: var(--terra); background: rgba(181,88,60,0.04); z-index: 1; }
+.radio-dot {
+  width: 16px; height: 16px; border-radius: 50%; flex-shrink: 0;
+  border: 1.5px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+}
+.display-option.selected .radio-dot { border-color: var(--terra); }
+.radio-fill { width: 8px; height: 8px; border-radius: 50%; background: var(--terra); display: none; }
+.display-option.selected .radio-fill { display: block; }
+.display-option-top { font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; color: var(--ink); }
+.display-option-sub { font-family: 'DM Sans', sans-serif; font-size: 12px; color: var(--gray); margin-top: 1px; }
+
+/* ─── SAME-NAME CHECKBOX ──────────────────────────────────── */
+.same-name-row { display: flex; align-items: center; gap: 10px; margin: -4px 0 16px; cursor: pointer; }
+.checkbox-box {
+  width: 15px; height: 15px; flex-shrink: 0;
+  border: 1.5px solid var(--border); background: var(--white);
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.checkbox-box.checked { border-color: var(--terra); background: rgba(181,88,60,0.08); }
+.same-name-label { font-family: 'DM Sans', sans-serif; font-size: 11.5px; color: var(--gray); cursor: pointer; }
+
+/* Ledger preview */
+.ledger-preview {
+  margin-top: 8px; padding: 9px 14px;
+  border: 1px solid var(--border); background: var(--white);
+  display: flex; align-items: baseline; justify-content: space-between;
+}
+.ledger-preview-label { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.04em; color: var(--gray); }
+.ledger-preview-val { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--ink); }
+
+/* ─── PARISH SELECT ───────────────────────────────────────── */
+.field-select {
+  width: 100%; box-sizing: border-box;
+  border: 1px solid var(--border); padding: 11px 14px;
+  font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--ink);
+  background: var(--white); appearance: none; cursor: pointer; outline: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%238A8478' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 14px center;
+}
+
+/* ─── SUMMARY + SUBMIT ────────────────────────────────────── */
+.summary-divider { height: 1px; background: var(--border); margin: 8px 0; }
+.summary-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.summary-row-label { font-family: 'DM Sans', sans-serif; font-size: 12px; color: var(--gray); }
+.summary-row-val { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--ink); }
+
+.donate-submit {
+  width: 100%; background: var(--terra); color: white;
+  border: none; cursor: pointer; padding: 16px; margin-top: 8px;
+  font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase; transition: opacity 150ms;
+}
+.donate-submit:disabled { background: var(--gray); cursor: not-allowed; }
+.donate-submit:not(:disabled):hover { opacity: 0.88; }
+.donate-disclaimer {
+  font-family: 'Source Serif 4', serif; font-size: 11.5px; color: var(--gray);
+  line-height: 1.6; margin-top: 16px; font-style: italic; text-align: center;
+}
+
+/* ─── RIGHT COLUMN — RECEIPT ──────────────────────────────── */
+.receipt-wrap { position: sticky; top: 80px; }
+.receipt-label {
+  font-family: 'DM Sans', sans-serif; font-size: 10px;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray);
+  margin-bottom: 12px; display: block;
+}
+.receipt { border: 1px solid var(--border); background: var(--white); position: relative; overflow: hidden; }
+.receipt-watermark {
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='100'%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='DM Sans%2C sans-serif' font-size='16' font-weight='600' fill='rgba(181%2C88%2C60%2C0.4)' letter-spacing='0.2em' transform='rotate(-32 90 50)'%3ESAMPLE%3C/text%3E%3C/svg%3E");
+  background-repeat: repeat; background-size: 120px 70px;
+  pointer-events: none; z-index: 10; mix-blend-mode: multiply;
+}
+.receipt-header {
+  background: var(--green); padding: 16px 22px;
+  display: flex; justify-content: space-between; align-items: center;
+  position: relative; z-index: 1;
+}
+.receipt-header-title { font-family: 'Cormorant Garamond', serif; font-size: 16px; font-weight: 500; color: white; }
+.receipt-header-sub { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: rgba(255,255,255,0.55); margin-top: 3px; }
+.receipt-header-logo { font-family: 'Libre Baskerville', serif; font-size: 13px; font-weight: 700; color: white; background: rgba(255,255,255,0.15); padding: 6px 10px; }
+.receipt-row {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 12px 20px; border-bottom: 1px solid var(--border);
+  background: var(--white); position: relative; z-index: 2;
+}
+.receipt-row:last-child { border-bottom: none; }
+.receipt-row-label { font-family: 'DM Sans', sans-serif; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gray); }
+.receipt-row-val { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink); }
+.receipt-row-val.empty { color: var(--border); }
+.receipt-notice {
+  background: var(--cream); border-top: 1px solid var(--border);
+  padding: 10px 20px; display: flex; justify-content: space-between; align-items: center;
+  position: relative; z-index: 2;
+}
+.receipt-notice-text { font-family: 'DM Sans', sans-serif; font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gray); }
+.receipt-notice-link { font-family: 'DM Sans', sans-serif; font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--terra); text-decoration: none; white-space: nowrap; }
+.receipt-footer {
+  padding: 14px 20px; border-top: 1px solid var(--border); background: var(--cream);
+  font-family: 'Source Serif 4', serif; font-size: 11px; color: var(--gray);
+  font-style: italic; line-height: 1.6; position: relative; z-index: 2;
+}
+.name-note {
+  margin-top: 20px; padding: 14px 16px;
+  border-left: 3px solid var(--border); background: rgba(138,132,120,0.05);
+}
+.name-note p { font-family: 'Source Serif 4', serif; font-size: 12px; color: var(--gray); line-height: 1.65; margin: 0; font-style: italic; }
+.impact-note { margin-top: 20px; padding: 20px; border: 1px solid var(--border); background: var(--white); }
+.impact-note-title { font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); margin-bottom: 10px; }
+.impact-note-item { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; font-family: 'Source Serif 4', serif; font-size: 12.5px; color: var(--gray); line-height: 1.55; }
+.impact-note-item:last-child { margin-bottom: 0; }
+.impact-note-item svg { flex-shrink: 0; margin-top: 2px; color: var(--green); }
+
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-left">
+    <a href="index.html" class="jlf-box">JLF</a>
+    <a href="index.html" class="nav-brand">Jamaica Literacy Foundation</a>
+  </div>
+  <ul class="nav-links">
+    <li><a href="ledger.html">Public Ledger</a></li>
+    <li><a href="parishes.html">Parishes</a></li>
+    <li><a href="impact.html">Impact</a></li>
+    <li><a href="transparency.html">Transparency</a></li>
+  </ul>
+  <a href="donate.html" class="nav-cta">Donate</a>
+</nav>
+
+<div class="donate-outer">
+<div class="donate-wrap">
+
+  <!-- ── LEFT: FORM ──────────────────────────────────────────── -->
+  <form onsubmit="handleSubmit(); return false;">
+    <span class="label">Make a Donation</span>
+    <h1 class="donate-heading">Recognise readers. <br>Strengthen libraries.<br><em>Every dollar tracked.</em></h1>
+    <p class="donate-intro">Your contribution helps fund scholarships for committed young readers and supports the libraries where their journeys grow. Every donation is recorded in the public ledger and linked to your receipt.</p>
+
+    <!-- Frequency -->
+    <div class="field-group">
+      <span class="field-label">Frequency</span>
+      <div class="freq-toggle">
+        <button class="freq-btn active" id="freq-once" onclick="setFreq('once')">One-time</button>
+        <button class="freq-btn" id="freq-monthly" onclick="setFreq('monthly')">Monthly — pause anytime</button>
+      </div>
+    </div>
+
+    <!-- Amount -->
+    <div class="field-group">
+      <span class="field-label">Donation Amount (JMD)</span>
+      <div class="amount-grid">
+        <button class="amount-btn" onclick="selectAmount(5000,this)">JMD 5,000</button>
+        <button class="amount-btn" onclick="selectAmount(15000,this)">JMD 15,000</button>
+        <button class="amount-btn" onclick="selectAmount(50000,this)">JMD 50,000</button>
+        <button class="amount-btn selected" onclick="selectAmount(150000,this)">
+          JMD 150,000<span class="amount-tier">Scholarship Sponsor</span>
+        </button>
+        <button class="amount-btn" onclick="selectAmount(500000,this)">
+          JMD 500,000<span class="amount-tier">Parish Partner</span>
+        </button>
+        <button class="amount-btn" onclick="selectAmount(0,this)">Other</button>
+      </div>
+      <div class="custom-amount-row" id="custom-row" style="display:none;">
+        <span class="custom-prefix">JMD</span>
+        <input class="custom-input" type="number" id="custom-amount" placeholder="Enter amount" oninput="updateAll()" min="1000" required>
+      </div>
+    </div>
+
+    <!-- Parish -->
+    <div class="field-group">
+      <span class="field-label">Parish Connection <span style="font-weight:400;color:var(--gray);">(optional)</span></span>
+      <span class="field-sub">Donations with a parish connection are prioritised for scholarships in that parish.</span>
+      <select class="field-select" id="parish-select" onchange="onParishChange()">
+        <option value="">No specific parish — general fund</option>
+        <option>Kingston</option><option>St. Andrew</option><option>St. Thomas</option>
+        <option>Portland</option><option>St. Mary</option><option>St. Ann</option>
+        <option>Trelawny</option><option>St. James</option><option>Hanover</option>
+        <option>Westmoreland</option><option>St. Elizabeth</option><option>Manchester</option>
+        <option>Clarendon</option><option>St. Catherine</option>
+      </select>
+    </div>
+
+    <!-- Display preference -->
+    <div class="field-group">
+      <span class="field-label">How You Appear on the Ledger</span>
+      <div class="display-option selected" id="disp-full" onclick="setDisplay('full')">
+        <div class="radio-dot"><div class="radio-fill"></div></div>
+        <div>
+          <div class="display-option-top">Full name</div>
+          <div class="display-option-sub" id="disp-full-sub">e.g. Andrea Thompson, St. Elizabeth</div>
+        </div>
+      </div>
+      <div class="display-option" id="disp-parish" onclick="setDisplay('parish')">
+        <div class="radio-dot"><div class="radio-fill"></div></div>
+        <div>
+          <div class="display-option-top">Parish only</div>
+          <div class="display-option-sub" id="disp-parish-sub">e.g. Donor · St. Elizabeth</div>
+        </div>
+      </div>
+      <div class="display-option" id="disp-anon" onclick="setDisplay('anon')">
+        <div class="radio-dot"><div class="radio-fill"></div></div>
+        <div>
+          <div class="display-option-top">Anonymous</div>
+          <div class="display-option-sub">No name on the public ledger</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Legal name -->
+    <div class="field-group">
+      <span class="field-label">Legal Name</span>
+      <span class="field-sub" id="legal-sub">Used for payment processing and your receipt only. Never published.</span>
+      <input class="field-input" type="text" id="legal-name" placeholder="Full legal name" oninput="updateAll()" required>
+    </div>
+
+    <!-- Ledger name -->
+    <div class="field-group" id="ledger-name-group">
+      <span class="field-label">Name for the Public Ledger</span>
+      <label class="same-name-row">
+        <div class="checkbox-box checked" id="same-checkbox" onclick="toggleSameAs()">
+          <svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="#B5583C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <span class="same-name-label" onclick="toggleSameAs()">Same as my legal name</span>
+      </label>
+      <div id="ledger-custom-block" style="display:none;">
+        <input class="field-input" type="text" id="ledger-name" placeholder="Name to appear on the public ledger" oninput="updateAll()">
+        <div class="field-hint">This is what donors and the public will see. Leave blank to use your legal name.</div>
+      </div>
+      <div class="ledger-preview" id="ledger-preview" style="display:none;">
+        <span class="ledger-preview-label">LEDGER PREVIEW</span>
+        <span class="ledger-preview-val" id="ledger-preview-val">—</span>
+      </div>
+    </div>
+
+    <!-- Email -->
+    <div class="field-group">
+      <span class="field-label">Email Address</span>
+      <input class="field-input" type="email" id="email" placeholder="your@email.com" required>
+    </div>
+
+    <!-- Summary -->
+    <div id="summary-block" style="display:none; margin-bottom:16px;">
+      <div class="summary-divider"></div>
+      <span class="field-label">Contribution Summary</span>
+      <div class="summary-row"><span class="summary-row-label">Amount</span><span class="summary-row-val" id="sum-amount">—</span></div>
+      <div class="summary-row"><span class="summary-row-label">Frequency</span><span class="summary-row-val" id="sum-freq">—</span></div>
+      <div class="summary-row"><span class="summary-row-label">Appears as</span><span class="summary-row-val" id="sum-appears">—</span></div>
+      <div class="summary-row" style="border-bottom:none;"><span class="summary-row-label">Donor type</span><span class="summary-row-val" id="sum-tier">—</span></div>
+      <div class="summary-divider"></div>
+    </div>
+
+    <!-- Submit -->
+    <button class="donate-submit" id="submit-btn" type="submit" disabled>
+      Fill out to Continue
+    </button>
+    <p class="donate-disclaimer">
+      Payment processed securely via Powertranz. Your receipt will be emailed immediately and posted to the public ledger within 24 hours of confirmation.<span id="monthly-note" style="display:none;"><br>Monthly giving can be paused at any time.</span>
+    </p>
+ </form>
+
+  <!-- ── RIGHT: RECEIPT PREVIEW ──────────────────────────────── -->
+  <div class="receipt-wrap">
+    <span class="receipt-label">Receipt Preview</span>
+    <div class="receipt">
+      <div class="receipt-watermark"></div>
+      <div class="receipt-header">
+        <div>
+          <div class="receipt-header-title">Donation Receipt</div>
+          <div class="receipt-header-sub" id="r-ref">REF: —</div>
+        </div>
+        <div class="receipt-header-logo">JLF</div>
+      </div>
+      <div class="receipt-row"><span class="receipt-row-label">Amount</span><span class="receipt-row-val" id="r-amount">JMD 150,000</span></div>
+      <div class="receipt-row"><span class="receipt-row-label">Frequency</span><span class="receipt-row-val" id="r-freq">One-time</span></div>
+      <div class="receipt-row"><span class="receipt-row-label">Parish affiliation</span><span class="receipt-row-val empty" id="r-parish">—</span></div>
+      <div class="receipt-row"><span class="receipt-row-label">Donor type</span><span class="receipt-row-val" id="r-tier">Scholarship Sponsor</span></div>
+      <div class="receipt-row"><span class="receipt-row-label">Appears as</span><span class="receipt-row-val empty" id="r-appears">—</span></div>
+      <div class="receipt-row"><span class="receipt-row-label">Programme cycle</span><span class="receipt-row-val">2025–2026</span></div>
+      <div class="receipt-row"><span class="receipt-row-label">Posted to ledger</span><span class="receipt-row-val empty">—</span></div>
+      <div class="receipt-notice">
+        <span class="receipt-notice-text">ⓘ &nbsp; Scholarships are selected annually, after audit</span>
+        <a href="transparency.html#scholarship-window" class="receipt-notice-link">Why this exists →</a>
+      </div>
+      <div class="receipt-footer">
+        This receipt will be emailed to you on payment confirmation. The ledger display name will appear publicly. Legal name is confidential.
+      </div>
+    </div>
+
+    <div class="name-note">
+      <p>Your <strong style="font-family:'DM Sans',sans-serif;font-size:11.5px;font-style:normal;">legal name</strong> is used for payment processing and your private receipt only. Your <strong style="font-family:'DM Sans',sans-serif;font-size:11.5px;font-style:normal;">ledger name</strong> is what appears publicly. These can be different.</p>
+    </div>
+
+    <div class="impact-note">
+      <div class="impact-note-title">Where this goes</div>
+      <div class="impact-note-item">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        Directly to scholarship recipients in your chosen parish, disbursed after the annual audit in August.
+      </div>
+      <div class="impact-note-item">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        Recorded in the public ledger with your display name within 24 hours of confirmation.
+      </div>
+      <div class="impact-note-item">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        Fund allocation breakdown published closer to the annual cycle close.
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">Jamaica Literacy Foundation</div>
+      <p class="footer-tagline">An independent nonprofit partnering with Jamaica Library Service to transform reading into a pathway for recognition and opportunity.</p>
+      <div class="footer-meta">Jamaica · Est. 2026</div>
+    </div>
+    <div class="footer-col">
+      <span class="footer-col-head">Navigation</span>
+      <a href="ledger.html">Public Ledger</a>
+      <a href="parishes.html">Parishes</a>
+      <a href="impact.html">Impact</a>
+      <a href="transparency.html">Transparency</a>
+      <a href="safeguards.html">Safeguards</a>
+      <a href="eng-showcase.html">Technical Architecture</a>
+      <a href="history.html">History</a>
+      <a href="media.html">Media</a>
+
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Jamaica Literacy Foundation. All rights reserved.</span>
+    <span>Every dollar in. Every dollar out. Publicly recorded.</span>
+  </div>
+</footer>
+
+<script>
+let selectedAmount = 150000;
+let freq = 'once';
+let display = 'full';
+let sameAsLegal = true;
+const refId = 'DN-' + Math.random().toString(36).toUpperCase().slice(2,8) + '-2026';
+document.getElementById('r-ref').textContent = 'REF: ' + refId;
+
+function fmtJMD(n) { return 'JMD ' + Number(n).toLocaleString(); }
+function getTier(n) {
+  if (n >= 500000) return 'Parish Partner';
+  if (n >= 150000) return 'Scholarship Sponsor';
+  if (n > 0)       return 'Community Contributor';
+  return null;
+}
+function getActiveAmount() {
+  if (selectedAmount !== 0) return selectedAmount;
+  const v = parseInt((document.getElementById('custom-amount').value||'').replace(/,/g,''));
+  return isNaN(v) ? 0 : v;
+}
+function getDisplayLabel() {
+  const parish = document.getElementById('parish-select').value;
+  if (display === 'anon')   return 'Anonymous';
+  if (display === 'parish') return parish ? `Donor · ${parish}` : 'Donor · —';
+  const legal  = (document.getElementById('legal-name').value||'').trim();
+  const ledger = (document.getElementById('ledger-name').value||'').trim();
+  const name   = sameAsLegal ? legal : (ledger || legal);
+  if (!name && !parish) return null;
+  return parish ? (name ? `${name}, ${parish}` : `Donor · ${parish}`) : name;
+}
+
+function setFreq(f) {
+  freq = f;
+  document.getElementById('freq-once').classList.toggle('active', f === 'once');
+  document.getElementById('freq-monthly').classList.toggle('active', f === 'monthly');
+  document.getElementById('monthly-note').style.display = f === 'monthly' ? '' : 'none';
+  updateAll();
+}
+
+function selectAmount(amt, btn) {
+  selectedAmount = amt;
+  document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  document.getElementById('custom-row').style.display = amt === 0 ? 'flex' : 'none';
+  updateAll();
+}
+
+function setDisplay(d) {
+  display = d;
+  ['full','parish','anon'].forEach(o => document.getElementById(`disp-${o}`).classList.toggle('selected', o === d));
+  document.getElementById('legal-sub').textContent = d === 'anon'
+    ? 'Required for payment processing. Never shown publicly — your contribution will appear as Anonymous.'
+    : 'Used for payment processing and your receipt only. Never published.';
+  document.getElementById('ledger-name-group').style.display = d === 'anon' ? 'none' : '';
+  updateAll();
+}
+
+function toggleSameAs() {
+  sameAsLegal = !sameAsLegal;
+  const box = document.getElementById('same-checkbox');
+  box.classList.toggle('checked', sameAsLegal);
+  box.innerHTML = sameAsLegal
+    ? `<svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="#B5583C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+    : '';
+  document.getElementById('ledger-custom-block').style.display = sameAsLegal ? 'none' : '';
+  updateAll();
+}
+
+function onParishChange() {
+  const parish = document.getElementById('parish-select').value;
+  const p = parish || 'St. Elizabeth';
+  document.getElementById('disp-full-sub').textContent   = `e.g. Andrea Thompson, ${p}`;
+  document.getElementById('disp-parish-sub').textContent = `e.g. Donor · ${p}`;
+  updateAll();
+}
+
+function updateAll() {
+  const amt   = getActiveAmount();
+  const parish = document.getElementById('parish-select').value;
+  const label  = getDisplayLabel();
+  const tier   = getTier(amt);
+  const legal  = (document.getElementById('legal-name').value||'').trim();
+
+  // Receipt
+  const rAmt = document.getElementById('r-amount');
+  rAmt.textContent = amt ? fmtJMD(amt) : '—';
+  rAmt.classList.toggle('empty', !amt);
+
+  document.getElementById('r-freq').textContent = freq === 'monthly' ? 'Monthly' : 'One-time';
+
+  const rP = document.getElementById('r-parish');
+  rP.textContent = parish || '—'; rP.classList.toggle('empty', !parish);
+
+  const rT = document.getElementById('r-tier');
+  rT.textContent = tier || '—'; rT.classList.toggle('empty', !tier);
+
+  const rA = document.getElementById('r-appears');
+  rA.textContent = label || '—'; rA.classList.toggle('empty', !label);
+
+  // Ledger preview
+  const prev = document.getElementById('ledger-preview');
+  if (label && display !== 'anon') {
+    prev.style.display = 'flex';
+    document.getElementById('ledger-preview-val').textContent = label;
+  } else { prev.style.display = 'none'; }
+
+  // Summary
+  const sb = document.getElementById('summary-block');
+  if (amt > 0) {
+    sb.style.display = '';
+    document.getElementById('sum-amount').textContent  = fmtJMD(amt);
+    document.getElementById('sum-freq').textContent    = freq === 'monthly' ? 'Monthly' : 'One-time';
+    document.getElementById('sum-appears').textContent = label || '—';
+    document.getElementById('sum-tier').textContent    = tier  || '—';
+  } else { sb.style.display = 'none'; }
+
+  // Submit
+  const btn = document.getElementById('submit-btn');
+  const ok = amt > 0 && legal.length > 0;
+  btn.disabled = !ok;
+  btn.textContent = ok ? `Confirm Contribution — ${fmtJMD(amt)}` : 'Fill out to Continue';
+}
+
+function handleSubmit() {
+  const email = (document.getElementById('email').value||'').trim();
+  if (!email) { alert('Please enter your email address.'); return; }
+  alert('Payment gateway integration (Powertranz) coming soon.\n\nRef: ' + refId);
+}
+
+updateAll();
+</script>
+</body>
+</html>

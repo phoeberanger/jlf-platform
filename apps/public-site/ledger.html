@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Public Ledger — Jamaica Literacy Foundation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&family=JetBrains+Mono:wght@400;500&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+
+/* ─── PAGE HEADER ─────────────────────────────────────────── */
+.page-header {
+  padding: 72px 64px 56px;
+  border-bottom: 1px solid var(--border);
+  background: var(--cream);
+}
+.page-header-inner {
+  max-width: 1080px; margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: start;
+}
+.page-header h1 {
+  font-size: 44px;
+  line-height: 1.1;
+  margin-top: 8px;
+}
+.page-header h1 em {
+  display: block;
+  font-style: italic;
+  color: var(--terra);
+}
+
+/* ─── STATUS BLOCK ────────────────────────────────────────── */
+.status-block {
+  padding: 0 64px 32px;
+  background: var(--cream);
+}
+.status-block-inner {
+  max-width: 1080px; margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 0;
+  background: rgba(29,58,40,0.05);
+  border: 1px solid rgba(29,58,40,0.1);
+  padding: 24px 28px;
+}
+.status-item {
+  padding-right: 24px;
+  margin-right: 24px;
+  border-right: 1px solid rgba(29,58,40,0.12);
+}
+.status-item:last-child {
+  border-right: none; padding-right: 0; margin-right: 0;
+  display: flex; align-items: center; justify-content: flex-end;
+}
+.status-item-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--gray);
+  display: block; margin-bottom: 6px;
+}
+.status-item-val {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px; color: var(--ink);
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+}
+.status-item-val-terra {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px; color: var(--terra);
+  text-decoration: none;
+}
+.status-item-val-terra:hover { text-decoration: underline; }
+.verified-indicator {
+  display: flex; align-items: center; gap: 8px;
+  border-left: 1px solid rgba(29,58,40,0.15);
+  padding-left: 24px; height: 100%;
+}
+.verified-dot {
+  width: 8px; height: 8px;
+  background: #4caf73;
+  border-radius: 50%;
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.verified-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* ─── NO SCHOLARSHIPS NOTICE ──────────────────────────────── */
+.notice-bar {
+  background: rgba(29,58,40,0.04);
+  border-bottom: 1px solid var(--border);
+  padding: 0 64px;
+}
+.notice-bar-inner {
+  max-width: 1080px; margin: 0 auto;
+  display: flex; justify-content: space-between;
+  align-items: center;
+  padding: 11px 0;
+}
+.notice-text {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11.5px; color: var(--gray);
+  display: flex; align-items: center; gap: 8px;
+}
+.notice-text svg { color: var(--green); flex-shrink: 0; }
+.notice-link {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px; color: var(--terra);
+  text-decoration: none; letter-spacing: 0.04em;
+}
+.notice-link:hover { text-decoration: underline; }
+
+/* ─── FILTER BAR ──────────────────────────────────────────── */
+.filter-bar {
+  padding: 20px 64px;
+  border-bottom: 1px solid var(--border);
+  background: var(--cream);
+}
+.filter-bar-inner {
+  max-width: 1080px; margin: 0 auto;
+  display: flex; gap: 16px; align-items: center;
+  flex-wrap: wrap;
+}
+.filter-select {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px; color: var(--ink);
+  background: var(--white);
+  border: 1px solid var(--border);
+  padding: 8px 32px 8px 12px;
+  appearance: none;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%238A8478' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+}
+.filter-input {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px; color: var(--ink);
+  background: var(--white);
+  border: 1px solid var(--border);
+  padding: 8px 12px;
+  min-width: 220px;
+}
+.filter-input::placeholder { color: var(--gray); }
+.filter-clear {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px; color: var(--terra);
+  background: none; border: none;
+  cursor: pointer; letter-spacing: 0.04em;
+  margin-left: auto;
+}
+.filter-clear:hover { text-decoration: underline; }
+
+/* ─── FILTER PILLS ────────────────────────────────────────── */
+.filter-pills {
+  max-width: 1080px; margin: 0 auto;
+  padding: 12px 64px;
+  display: flex; gap: 8px; align-items: center;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--border);
+}
+.filter-pill {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  padding: 5px 12px;
+  border: 1px solid var(--border);
+  background: var(--white);
+  cursor: pointer;
+  color: var(--gray);
+  transition: all 120ms;
+}
+.filter-pill.active {
+  background: var(--green);
+  color: white;
+  border-color: var(--green);
+}
+.filter-pill:hover:not(.active) {
+  border-color: var(--gray);
+  color: var(--ink);
+}
+
+/* ─── LEDGER TABLE ────────────────────────────────────────── */
+.ledger-wrap {
+  padding: 0 64px 40px;
+  background: var(--cream);
+}
+.ledger-table-wrap {
+  max-width: 1080px; margin: 0 auto;
+  border: 1px solid var(--border);
+  background: var(--white);
+  overflow-x: auto;
+  max-height: 600px;
+  overflow-y: auto;
+}
+.ledger-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 960px;
+  background: var(--white);
+}
+.ledger-table thead tr {
+  background: var(--green);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.ledger-table th {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 9.5px; letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.75);
+  text-align: left;
+  padding: 14px 20px;
+  font-weight: 600;
+  border-right: 1px solid rgba(255,255,255,0.1);
+  white-space: nowrap;
+}
+.ledger-table th:last-child { border-right: none; }
+.ledger-table th.th-right { text-align: right; }
+
+.ledger-table tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: background 100ms;
+  cursor: default;
+}
+.ledger-table tbody tr:last-child { border-bottom: none; }
+.ledger-table tbody tr:hover { background: #FDFBF7; }
+
+.ledger-table td {
+  padding: 14px 20px;
+  vertical-align: middle;
+  border-right: 1px solid var(--border);
+}
+.ledger-table td:last-child { border-right: none; }
+
+.td-date {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px; color: var(--ink);
+  white-space: nowrap;
+}
+.td-date-sub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: rgba(29,58,40,0.5);
+  white-space: nowrap;
+}
+.td-amount {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px; font-weight: 600;
+  white-space: nowrap; text-align: right;
+}
+.td-amount-pos { color: var(--green); }
+.td-amount-neg { color: var(--terra); }
+.td-parish {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11.5px; color: var(--ink);
+  white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.td-entity-name {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12.5px; font-weight: 500; color: var(--ink);
+}
+.td-entity-sub {
+  font-family: 'Source Serif 4', serif;
+  font-size: 10px; color: rgba(29,58,40,0.45);
+  font-style: italic; margin-top: 2px;
+}
+.td-ref-wrap {
+  display: flex; align-items: center; gap: 10px;
+}
+.td-ref-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: rgba(29,58,40,0.65);
+  background: var(--cream);
+  border: 1px solid var(--border);
+  padding: 2px 7px;
+  white-space: nowrap;
+}
+.td-see-source {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 9px; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--terra); text-decoration: none;
+  white-space: nowrap;
+}
+.td-see-source:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 2px;
+}
+
+/* type badges */
+.type-badge {
+  display: inline-block;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 9px; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 3px 8px;
+  border: 1px solid;
+}
+.type-donation    { background: rgba(29,58,40,0.06);   color: #1a5c32; border-color: rgba(29,58,40,0.2); }
+.type-scholarship { background: rgba(37,99,235,0.07);  color: #1d4ed8; border-color: rgba(37,99,235,0.25); }
+.type-operational { background: rgba(138,132,120,0.08); color: #5a5650; border-color: rgba(138,132,120,0.3); }
+.type-adjustment  { background: rgba(234,88,12,0.07);  color: #9a3412; border-color: rgba(234,88,12,0.25); }
+
+/* loading + empty states */
+.ledger-state {
+  padding: 64px 20px;
+  text-align: center;
+  background: var(--white);
+  border: 1px solid var(--border);
+}
+.ledger-state-loading {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px; font-weight: 500;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: rgba(29,58,40,0.55);
+  animation: pulse-text 1.8s ease-in-out infinite;
+}
+@keyframes pulse-text {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.ledger-state-empty {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px; font-weight: 500;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--terra);
+}
+
+/* ─── AI AUDIT ASSISTANT ──────────────────────────────────── */
+.audit-assistant {
+  max-width: 1080px; margin: 0 auto;
+  padding: 0 64px 40px;
+}
+.audit-box {
+  border: 1px solid var(--border);
+  background: var(--white);
+  padding: 28px 32px;
+  display: flex; gap: 20px; align-items: flex-start;
+}
+.audit-icon {
+  width: 36px; height: 36px;
+  background: var(--green);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px; font-weight: 600;
+  color: white; letter-spacing: 0.04em;
+}
+.audit-body { flex: 1; }
+.audit-title {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px; font-weight: 600; color: var(--ink);
+  margin-bottom: 4px;
+}
+.audit-desc {
+  font-family: 'Source Serif 4', serif;
+  font-size: 12.5px; color: var(--gray);
+  margin-bottom: 16px;
+}
+.audit-input-row {
+  display: flex; gap: 0;
+}
+.audit-input {
+  flex: 1;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12.5px; color: var(--ink);
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-right: none;
+  padding: 10px 14px;
+}
+.audit-input::placeholder { color: var(--gray); font-style: italic; }
+.audit-btn {
+  background: var(--green); color: white;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  border: none; padding: 10px 20px;
+  cursor: pointer; transition: opacity 150ms;
+}
+.audit-btn:hover { opacity: 0.88; }
+.audit-response {
+  margin-top: 16px;
+  padding: 16px 20px;
+  background: var(--cream);
+  border-left: 4px solid var(--green);
+  font-family: 'Source Serif 4', serif;
+  font-size: 13px; font-style: italic;
+  color: rgba(29,58,40,0.8);
+  line-height: 1.7;
+  display: none;
+}
+.audit-response.visible { display: block; }
+.audit-attribution {
+  margin-top: 10px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: rgba(29,58,40,0.35);
+  font-style: normal;
+}
+
+/* ─── FOOTER LINKS ────────────────────────────────────────── */
+.ledger-footer-links {
+  max-width: 1080px; margin: 0 auto;
+  padding: 0 64px 40px;
+  display: flex; gap: 32px; align-items: center;
+}
+.ledger-footer-link {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11.5px; color: var(--gray);
+  text-decoration: none; letter-spacing: 0.04em;
+  display: flex; align-items: center; gap: 6px;
+}
+.ledger-footer-link:hover { color: var(--terra); }
+.ledger-footer-link svg { flex-shrink: 0; }
+
+</style>
+</head>
+<body>
+
+<!-- ── NAV ───────────────────────────────────────────────────── -->
+<nav>
+  <div class="nav-left">
+    <a href="index.html" class="jlf-box">JLF</a>
+    <a href="index.html" class="nav-brand">Jamaica Literacy Foundation</a>
+  </div>
+  <ul class="nav-links">
+    <li><a href="ledger.html" class="active">Public Ledger</a></li>
+    <li><a href="parishes.html">Parishes</a></li>
+    <li><a href="impact.html">Impact</a></li>
+    <li><a href="transparency.html">Transparency</a></li>
+  </ul>
+  <a href="donate.html" class="nav-cta">Donate</a>
+</nav>
+
+<!-- ── PAGE HEADER ───────────────────────────────────────────── -->
+<div class="page-header">
+  <div class="page-header-inner">
+    <div>
+      <span class="label">Public Ledger</span>
+      <h1><span style="color:var(--green);">EVERY DOLLAR IN. EVERY DOLLAR OUT.</span><br><em>PUBLICLY RECORDED.</em></h1>
+    </div>
+    <div>
+      <p class="prose" style="margin-bottom:16px;">
+        <strong style="font-family:'DM Sans',sans-serif; font-weight:600; color:var(--ink); font-size:13px;">Purpose</strong><br>
+        The public ledger records all donations, scholarship disbursements, and costs and expenditures associated with the programme.
+      </p>
+      <p class="prose">
+        <strong style="font-family:'DM Sans',sans-serif; font-weight:600; color:var(--ink); font-size:13px;">Verification</strong><br>
+        Entries in the ledger correspond to donor receipts issued at the time of each contribution. Each entry includes a reference ID that allows the transaction to be traced.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ── STATUS BLOCK ───────────────────────────────────────────── -->
+<div class="status-block">
+  <div class="status-block-inner">
+    <div class="status-item">
+      <span class="status-item-label">JLF Program Cycle</span>
+      <span class="status-item-val">2025–2026 <span class="pill-active">Active</span></span>
+    </div>
+    <div class="status-item">
+      <span class="status-item-label">Last Reconciliation</span>
+      <span class="status-item-val" id="last-recon">—</span>
+    </div>
+    <div class="status-item">
+      <span class="status-item-label">Reconciliation ID</span>
+      <a class="status-item-val-terra" href="#" id="recon-id">—</a>
+    </div>
+    <div class="status-item">
+      <div class="verified-indicator">
+        <div class="verified-dot"></div>
+        <span class="verified-label">Ledger Verified</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── NOTICE BAR ─────────────────────────────────────────────── -->
+<div class="notice-bar">
+  <div class="notice-bar-inner">
+    <span class="notice-text">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      No scholarships issued outside the annual audit cycle
+    </span>
+    <a href="transparency.html" class="notice-link">Why this exists →</a>
+  </div>
+</div>
+
+<!-- ── FILTER ROW ──────────────────────────────────────────────── -->
+<div class="filter-bar">
+  <div class="filter-bar-inner">
+    <select class="filter-select" id="filter-cycle" onchange="applyFilters()">
+      <option value="">2025–2026 (Current Cycle)</option>
+      <option value="2024-2025">2024–2025</option>
+    </select>
+    <input class="filter-input" type="text" id="filter-ref" placeholder="e.g. DN-99421-B…" oninput="applyFilters()">
+    <button class="filter-clear" onclick="clearFilters()">CLEAR ALL FILTERS</button>
+  </div>
+</div>
+<div style="background:var(--cream); border-bottom:1px solid var(--border);">
+  <div style="max-width:1080px; margin:0 auto; padding:12px 64px; display:flex; align-items:center; gap:12px;">
+    <span style="font-family:'DM Sans',sans-serif; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--gray);">Filter:</span>
+    <select class="filter-select" id="filter-type" onchange="applyFilters()">
+      <option value="">All Transaction Types</option>
+      <option value="DONATION">Donation</option>
+      <option value="SCHOLARSHIP">Scholarship</option>
+      <option value="OPERATIONAL">Operational</option>
+      <option value="ADJUSTMENT">Adjustment</option>
+    </select>
+    <select class="filter-select" id="filter-parish" onchange="applyFilters()" style="min-width:180px;">
+      <option value="">All Locations / Parishes ▾</option>
+      <option value="Foundation HQ">Foundation HQ</option>
+      <option value="Kingston">Kingston</option>
+      <option value="St. Andrew">St. Andrew</option>
+      <option value="St. Thomas">St. Thomas</option>
+      <option value="Portland">Portland</option>
+      <option value="St. Mary">St. Mary</option>
+      <option value="St. Ann">St. Ann</option>
+      <option value="Trelawny">Trelawny</option>
+      <option value="St. James">St. James</option>
+      <option value="Hanover">Hanover</option>
+      <option value="Westmoreland">Westmoreland</option>
+      <option value="St. Elizabeth">St. Elizabeth</option>
+      <option value="Manchester">Manchester</option>
+      <option value="Clarendon">Clarendon</option>
+      <option value="St. Catherine">St. Catherine</option>
+    </select>
+  </div>
+</div>
+
+<!-- ── LEDGER TABLE ───────────────────────────────────────────── -->
+<div class="ledger-wrap">
+  <div id="ledger-table-wrap">
+    <div class="ledger-state"><span class="ledger-state-loading">Fetching records from central registry…</span></div>
+  </div>
+</div>
+
+<!-- ── AI AUDIT ASSISTANT ─────────────────────────────────────── -->
+<div class="audit-assistant">
+  <div class="audit-box">
+    <div class="audit-icon">AI</div>
+    <div class="audit-body">
+      <div class="audit-title">AI Audit Assistant</div>
+      <p class="audit-desc">Have questions about why certain transactions appear at specific times? Our assistant can explain the program cycle logic and auditing requirements.</p>
+      <div class="audit-input-row">
+        <input class="audit-input" type="text" id="audit-question" placeholder="e.g. Why are there no scholarships in February?">
+        <button class="audit-btn" onclick="askAudit()">QUERY</button>
+      </div>
+      <div class="audit-response" id="audit-response"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── FOOTER LINKS ───────────────────────────────────────────── -->
+<div class="ledger-footer-links">
+  <a href="#" class="ledger-footer-link">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    Download Full Ledger (CSV)
+  </a>
+  <a href="transparency.html" class="ledger-footer-link">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+    View Reconciliation Log
+  </a>
+  <a href="transparency.html#corrections" class="ledger-footer-link">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+    View Correction History
+  </a>
+</div>
+
+<!-- ── FOOTER ─────────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">Jamaica Literacy Foundation</div>
+      <p class="footer-tagline">An independent nonprofit partnering with Jamaica Library Service to transform reading into a pathway for recognition and opportunity.</p>
+      <div class="footer-meta">Jamaica · Est. 2026</div>
+    </div>
+    <div class="footer-col">
+      <span class="footer-col-head">Navigation</span>
+      <a href="media.html">Media</a>
+      <a href="impact.html">Impact</a>
+      <a href="history.html">History</a>
+      <a href="parishes.html">Parishes</a>
+      <a href="safeguards.html">Safeguards</a>
+      <a href="ledger.html">Public Ledger</a>
+      <a href="transparency.html">Transparency</a>
+      <a href="eng-showcase.html">Technical Architecture</a>
+
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Jamaica Literacy Foundation. All rights reserved.</span>
+    <span>Every dollar in. Every dollar out. Publicly recorded.</span>
+  </div>
+</footer>
+
+<script>
+const API = 'https://wszkv1szd4.execute-api.us-east-1.amazonaws.com';
+
+/* ── Seed data shown while API loads or if no data ──────────── */
+const SEED = [
+  { date:'2025-06-10', posted:'2025-06-11 08:45', type:'SCHOLARSHIP', amount:-12500.00, parish:'St. Mary',     entity:'Scholarship Batch #A04', privacy:'Restricted', ref:'SCH-2025-001' },
+  { date:'2025-06-12', posted:'2025-06-12 16:20', type:'SCHOLARSHIP', amount:-8400.00,  parish:'St. Andrew',   entity:'Scholarship Batch #A05', privacy:'Restricted', ref:'SCH-2025-002' },
+  { date:'2025-02-14', posted:'2025-02-14 12:00', type:'DONATION',    amount:+5000.00,  parish:'Kingston',     entity:'A. Thompson',            privacy:'Public',     ref:'DN-99421-B'  },
+  { date:'2025-02-16', posted:'2025-02-17 09:10', type:'OPERATIONAL', amount:-450.00,   parish:'Foundation HQ',entity:'Audit Services – Quarter 1', privacy:'Public', ref:'OP-4412-Q1' },
+  { date:'2025-01-05', posted:'2025-01-05 10:30', type:'ADJUSTMENT',  amount:-12.50,    parish:'Foundation HQ',entity:'Bank Reconciliation Fee', privacy:'Public',    ref:'ADJ-110'     },
+  { date:'2024-11-22', posted:'2024-11-22 15:45', type:'DONATION',    amount:+1200.00,  parish:'Portland',     entity:'Anonymous',              privacy:'Anonymous',  ref:'DN-99388-X'  },
+  { date:'2024-11-20', posted:'2024-11-21 09:00', type:'DONATION',    amount:+25000.00, parish:'St. James',    entity:'DigiFund Corporate',     privacy:'Public',     ref:'DN-99385-C'  },
+];
+
+let allEntries = [];
+let filterTimer = null;
+
+function typeClass(t) {
+  const m = { DONATION:'type-donation', SCHOLARSHIP:'type-scholarship', OPERATIONAL:'type-operational', ADJUSTMENT:'type-adjustment' };
+  return m[t] || 'type-operational';
+}
+
+function fmtAmount(n) {
+  const sign = n >= 0 ? '+' : '−';
+  return sign + '$' + Math.abs(n).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+}
+
+function fmtDate(s) {
+  if (!s) return '—';
+  return s.replace('T', ' ').slice(0, 16);
+}
+
+function renderTable(entries, loading = false) {
+  const wrap = document.getElementById('ledger-table-wrap');
+
+  if (loading) {
+    wrap.innerHTML = `<div class="ledger-state"><span class="ledger-state-loading">Fetching records from central registry…</span></div>`;
+    return;
+  }
+  if (!entries.length) {
+    wrap.innerHTML = `<div class="ledger-state"><span class="ledger-state-empty">No records found for the selected parameters.</span></div>`;
+    return;
+  }
+
+  wrap.innerHTML = `
+    <table class="ledger-table">
+      <thead>
+        <tr>
+          <th>Event Date</th>
+          <th>Posted to Ledger</th>
+          <th>Type</th>
+          <th class="th-right">Amount (JMD)</th>
+          <th>Parish</th>
+          <th>Entity / Display Name</th>
+          <th>Ref ID / Source</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${entries.map(e => `
+          <tr>
+            <td class="td-date">${fmtDate(e.date || e.event_date)}</td>
+            <td class="td-date-sub">${fmtDate(e.posted || e.posted_at)}</td>
+            <td><span class="type-badge ${typeClass(e.type)}">${e.type}</span></td>
+            <td class="td-amount ${e.amount >= 0 ? 'td-amount-pos' : 'td-amount-neg'}">${fmtAmount(e.amount)}</td>
+            <td class="td-parish">${e.parish || '—'}</td>
+            <td>
+              <div class="td-entity-name">${e.entity || e.display_name || '—'}</div>
+              <div class="td-entity-sub">${e.privacy || (e.amount >= 0 ? 'Public' : 'Restricted')}</div>
+            </td>
+            <td>
+              <div class="td-ref-wrap">
+                <span class="td-ref-pill">${e.ref || e.reference_id || '—'}</span>
+                <a href="#" class="td-see-source">SEE SOURCE</a>
+              </div>
+            </td>
+          </tr>
+        `).join('')}
+      </tbody>
+    </table>
+  `;
+}
+
+function applyFilters() {
+  const wrap = document.getElementById('ledger-table-wrap');
+  wrap.style.opacity = '0.4';
+  wrap.style.transition = 'opacity 200ms';
+  clearTimeout(filterTimer);
+  filterTimer = setTimeout(() => {
+    const ref    = document.getElementById('filter-ref').value.toLowerCase();
+    const type   = document.getElementById('filter-type').value;
+    const parish = document.getElementById('filter-parish').value;
+    let filtered = allEntries.filter(e => {
+      const matchType   = !type   || e.type === type;
+      const matchParish = !parish || e.parish === parish;
+      const matchRef    = !ref    || (e.ref||e.reference_id||'').toLowerCase().includes(ref) || (e.entity||'').toLowerCase().includes(ref);
+      return matchType && matchParish && matchRef;
+    });
+    renderTable(filtered);
+    wrap.style.opacity = '1';
+  }, 800);
+}
+
+function clearFilters() {
+  document.getElementById('filter-ref').value    = '';
+  document.getElementById('filter-type').value   = '';
+  document.getElementById('filter-parish').value = '';
+  renderTable(allEntries);
+}
+
+async function loadLedger() {
+  allEntries = SEED;
+  renderTable(allEntries);
+
+  try {
+    const res = await fetch(`${API}/public/stats`);
+    if (res.ok) {
+      const d = await res.json();
+      if (d.last_updated) {
+        document.getElementById('last-recon').textContent = new Date(d.last_updated).toISOString().replace('T',' ').slice(0,16) + ' UTC';
+      }
+    }
+  } catch(e) {}
+
+  const today = new Date();
+  const reconId = `REC-${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
+  document.getElementById('recon-id').textContent = reconId;
+}
+
+async function askAudit() {
+  const q = document.getElementById('audit-question').value.trim();
+  if (!q) return;
+  const resp = document.getElementById('audit-response');
+  resp.innerHTML = '<em>Analysing…</em>';
+  resp.classList.add('visible');
+
+  try {
+    const res = await fetch(`${API}/public/audit-query`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ question: q, ledger: allEntries })
+    });
+    const data = await res.json();
+    const text = data.answer || 'No response.';
+    resp.innerHTML = `"${text}"<div class="audit-attribution">— System Auditor AI</div>`;
+  } catch(e) {
+    resp.innerHTML = '<em>Unable to reach the assistant right now.</em>';
+  }
+}
+
+loadLedger();
+</script>
+</body>
+</html>

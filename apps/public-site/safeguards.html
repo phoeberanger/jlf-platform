@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Safeguards — Jamaica Literacy Foundation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&family=JetBrains+Mono:wght@400;500&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+
+.page-header {
+  padding: 72px 64px 56px;
+  border-bottom: 1px solid var(--border);
+}
+.page-header-inner {
+  max-width: 1080px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 64px; align-items: end;
+}
+.page-header h1 { font-size: 44px; line-height: 1.1; margin-top: 8px; }
+.page-header h1 em { font-style: italic; color: var(--terra); }
+
+/* ─── BLOCKER NOTICE ──────────────────────────────────────── */
+.blocker-notice {
+  background: var(--terra);
+  padding: 0 64px;
+}
+.blocker-notice-inner {
+  max-width: 1080px; margin: 0 auto;
+  padding: 20px 0;
+  display: flex; align-items: center; gap: 16px;
+}
+.blocker-notice-text {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px; font-weight: 600;
+  letter-spacing: 0.06em; color: white;
+}
+.blocker-notice-sub {
+  font-family: 'Source Serif 4', serif;
+  font-size: 12px; color: rgba(255,255,255,0.75);
+  font-style: italic; margin-left: 4px;
+}
+
+/* ─── SAFEGUARD SECTIONS ──────────────────────────────────── */
+.safeguard-section {
+  padding: 56px 64px;
+  border-bottom: 1px solid var(--border);
+}
+.safeguard-section:nth-child(odd)  { background: var(--cream); }
+.safeguard-section:nth-child(even) { background: var(--white); }
+
+.safeguard-inner {
+  max-width: 1080px; margin: 0 auto;
+  display: grid; grid-template-columns: 280px 1fr;
+  gap: 64px; align-items: start;
+}
+
+.safeguard-aside {}
+.safeguard-number {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--gray); letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+.safeguard-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px; font-weight: 500; color: var(--ink);
+  line-height: 1.2; margin-bottom: 12px;
+}
+.safeguard-status {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 5px 10px; border: 1px solid;
+  margin-top: 8px;
+}
+.status-blocker { color: var(--terra); border-color: rgba(181,88,60,0.3); background: rgba(181,88,60,0.06); }
+.status-live    { color: #1a5c32; border-color: rgba(29,58,40,0.25); background: rgba(29,58,40,0.06); }
+.status-planned { color: #5a5650; border-color: rgba(138,132,120,0.3); background: rgba(138,132,120,0.07); }
+.status-dot { width: 6px; height: 6px; border-radius: 50%; }
+.status-blocker .status-dot { background: var(--terra); }
+.status-live    .status-dot { background: #2a9c4e; }
+.status-planned .status-dot { background: #aaa59f; }
+
+/* ─── RULE LIST ───────────────────────────────────────────── */
+.rule-list { display: flex; flex-direction: column; gap: 0; margin-bottom: 24px; }
+.rule-item {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border);
+  display: grid; grid-template-columns: 20px 1fr;
+  gap: 16px; align-items: start;
+}
+.rule-item:first-child { padding-top: 0; }
+.rule-item:last-child  { border-bottom: none; padding-bottom: 0; }
+.rule-icon { width: 20px; height: 20px; margin-top: 2px; flex-shrink: 0; }
+.rule-icon-live    { color: var(--green); }
+.rule-icon-pending { color: var(--terra); }
+.rule-title {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 4px;
+}
+.rule-desc {
+  font-family: 'Source Serif 4', serif;
+  font-size: 13px; color: var(--gray); line-height: 1.7;
+}
+.rule-tag {
+  display: inline-block; margin-top: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 9px; letter-spacing: 0.08em;
+  text-transform: uppercase; padding: 3px 8px; border: 1px solid;
+}
+.tag-live    { color: #1a5c32; border-color: rgba(29,58,40,0.2); background: rgba(29,58,40,0.05); }
+.tag-blocker { color: #9a3412; border-color: rgba(181,88,60,0.25); background: rgba(181,88,60,0.06); }
+.tag-planned { color: #5a5650; border-color: rgba(138,132,120,0.25); background: rgba(138,132,120,0.06); }
+
+/* ─── ACCESS TABLE ────────────────────────────────────────── */
+.access-table {
+  width: 100%; border-collapse: collapse;
+  border: 1px solid var(--border);
+}
+.access-table thead tr { background: var(--green); }
+.access-table th {
+  padding: 11px 16px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 9.5px; letter-spacing: 0.1em;
+  text-transform: uppercase; font-weight: 600;
+  color: rgba(255,255,255,0.75); text-align: left;
+  border-right: 1px solid rgba(255,255,255,0.1);
+}
+.access-table th:last-child { border-right: none; }
+.access-table td {
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  font-family: 'Source Serif 4', serif;
+  font-size: 12.5px; color: var(--ink); line-height: 1.55;
+  vertical-align: top;
+}
+.access-table td:first-child {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px; font-weight: 600; color: var(--ink);
+}
+.access-table td:last-child { border-right: none; }
+.access-table tr:last-child td { border-bottom: none; }
+.access-table tr:hover td { background: rgba(29,58,40,0.02); }
+
+.td-yes { color: #1a5c32; font-family: 'DM Sans',sans-serif; font-size:11px; font-weight:600; }
+.td-no  { color: var(--terra); font-family: 'DM Sans',sans-serif; font-size:11px; font-weight:600; }
+.td-restricted {
+  color: #7a4a00;
+  font-family: 'DM Sans',sans-serif; font-size:11px; font-weight:600;
+}
+
+/* ─── CONSENT FLOW ────────────────────────────────────────── */
+.consent-flow {
+  display: flex; flex-direction: column; gap: 0;
+  border: 1px solid var(--border);
+}
+.consent-step {
+  display: grid; grid-template-columns: 48px 1fr;
+  align-items: stretch;
+  border-bottom: 1px solid var(--border);
+}
+.consent-step:last-child { border-bottom: none; }
+.consent-step-num {
+  background: var(--green);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px; font-weight: 500; color: white;
+}
+.consent-step-body { padding: 18px 20px; background: var(--white); }
+.consent-step-title {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px; font-weight: 600; color: var(--ink); margin-bottom: 4px;
+}
+.consent-step-desc {
+  font-family: 'Source Serif 4', serif;
+  font-size: 12.5px; color: var(--gray); line-height: 1.65;
+}
+.consent-step-tag {
+  display: inline-block; margin-top: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 9px; letter-spacing: 0.08em;
+  text-transform: uppercase; padding: 3px 8px; border: 1px solid;
+}
+
+/* ─── HONESTY NOTE ────────────────────────────────────────── */
+.honesty-note {
+  padding: 16px 20px;
+  border-left: 3px solid var(--terra);
+  background: rgba(181,88,60,0.04);
+  margin-top: 24px;
+}
+.honesty-note p {
+  font-family: 'Source Serif 4', serif;
+  font-size: 12.5px; color: var(--ink);
+  line-height: 1.7; margin: 0; font-style: italic;
+}
+
+/* ─── QUOTE BAND ──────────────────────────────────────────── */
+.quote-band {
+  padding: 56px 64px; background: var(--green); text-align: center;
+}
+.quote-band blockquote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px; font-style: italic;
+  color: white; line-height: 1.55;
+  margin: 0 auto; max-width: 600px;
+}
+.quote-band cite {
+  display: block; margin-top: 16px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px; letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4); font-style: normal;
+}
+
+</style>
+</head>
+<body>
+
+<!-- ── NAV ───────────────────────────────────────────────────── -->
+<nav>
+  <div class="nav-left">
+    <a href="index.html" class="jlf-box">JLF</a>
+    <a href="index.html" class="nav-brand">Jamaica Literacy Foundation</a>
+  </div>
+  <ul class="nav-links">
+    <li><a href="ledger.html">Public Ledger</a></li>
+    <li><a href="parishes.html">Parishes</a></li>
+    <li><a href="impact.html">Impact</a></li>
+    <li><a href="transparency.html">Transparency</a></li>
+  </ul>
+  <a href="donate.html" class="nav-cta">Donate</a>
+</nav>
+
+<!-- ── PAGE HEADER ───────────────────────────────────────────── -->
+<div class="page-header">
+  <div class="page-header-inner">
+    <div>
+      <span class="label">Child Safeguards</span>
+      <h1>How We Protect<br><em>Every Child.</em></h1>
+    </div>
+    <p class="prose">The consent and safeguarding module is the most important part of the platform — workflow pending. No real children's data enters the system until it is complete. This page documents what the module will do and why each element is required.</p>
+  </div>
+</div>
+
+<!-- ── BLOCKER NOTICE ─────────────────────────────────────────── -->
+<div class="blocker-notice">
+  <div class="blocker-notice-inner">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    <span class="blocker-notice-text">Programme Blocker</span>
+    <span class="blocker-notice-sub">— No real children's data will enter the system until the consent module is complete and reviewed.</span>
+  </div>
+</div>
+
+<!-- ── SAFEGUARD 1: CONSENT ───────────────────────────────────── -->
+<div class="safeguard-section">
+  <div class="safeguard-inner">
+    <div class="safeguard-aside">
+      <div class="safeguard-number">Safeguard 01</div>
+      <div class="safeguard-title">Digital parental consent before any data is collected.</div>
+      <span class="safeguard-status status-blocker"><span class="status-dot"></span>Schema live · workflow pending.</span>
+    </div>
+    <div class="safeguard-body">
+      <p class="prose" style="margin-bottom:28px;">A child cannot be enrolled, and no session data can be recorded under their name, until a guardian has given verified digital consent. Consent is not a checkbox — it is a structured workflow with a paper trail.</p>
+      <div class="consent-flow">
+        <div class="consent-step">
+          <div class="consent-step-num">01</div>
+          <div class="consent-step-body">
+            <div class="consent-step-title">Librarian initiates enrolment</div>
+            <div class="consent-step-desc">The librarian enters the child's name, parish, branch, and guardian contact details into the PWA. No session data is recorded yet — the child exists only as a pending enrolment.</div>
+            <span class="consent-step-tag tag-blocker">Consent module required</span>
+          </div>
+        </div>
+        <div class="consent-step">
+          <div class="consent-step-num">02</div>
+          <div class="consent-step-body">
+            <div class="consent-step-title">Consent request sent to guardian</div>
+            <div class="consent-step-desc">A consent form is sent to the guardian via SMS or email. The form explains what data is collected, how it is used, who can see it, and how to withdraw consent. Plain language — no legal obscuration.</div>
+            <span class="consent-step-tag tag-blocker">Requires SES notification module</span>
+          </div>
+        </div>
+        <div class="consent-step">
+          <div class="consent-step-num">03</div>
+          <div class="consent-step-body">
+            <div class="consent-step-title">Guardian reviews and consents</div>
+            <div class="consent-step-desc">The guardian follows a link to a consent page. They confirm their identity, read the data use policy, and provide a timestamped digital signature. The consent record is written to S3 with Object Lock — it cannot be deleted.</div>
+            <span class="consent-step-tag tag-blocker">Consent module required</span>
+          </div>
+        </div>
+        <div class="consent-step">
+          <div class="consent-step-num">04</div>
+          <div class="consent-step-body">
+            <div class="consent-step-title">Child becomes active — sessions may begin</div>
+            <div class="consent-step-desc">Only after consent is confirmed does the child become active in the system. The librarian sees the enrolment status change in the PWA. Session data can now be recorded.</div>
+            <span class="consent-step-tag tag-blocker">Consent module required</span>
+          </div>
+        </div>
+        <div class="consent-step">
+          <div class="consent-step-num">05</div>
+          <div class="consent-step-body">
+            <div class="consent-step-title">Consent may be withdrawn at any time</div>
+            <div class="consent-step-desc">A guardian can withdraw consent via the same link. The child's record is immediately anonymised — name replaced with a token, all identifiable fields cleared. The anonymised record is retained for programme integrity. The consent withdrawal is also written to S3 with Object Lock.</div>
+            <span class="consent-step-tag tag-blocker">Consent module required</span>
+          </div>
+        </div>
+      </div>
+      <div class="honesty-note">
+        <p>This module is the number one build priority before the programme goes live with real children. The architecture is designed, the schema has the necessary fields, but the workflow is not yet implemented.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── SAFEGUARD 2: DATA ACCESS ───────────────────────────────── -->
+<div class="safeguard-section">
+  <div class="safeguard-inner">
+    <div class="safeguard-aside">
+      <div class="safeguard-number">Safeguard 02</div>
+      <div class="safeguard-title">Access to child data is constrained by role, not by policy.</div>
+      <span class="safeguard-status status-live"><span class="status-dot"></span>Live · Enforced</span>
+    </div>
+    <div class="safeguard-body">
+      <p class="prose" style="margin-bottom:28px;">Every request to the API is authenticated via Cognito JWT. Role-based access is enforced at the API Gateway level — before the Lambda runs. A librarian in Kingston cannot retrieve records from a branch in Montego Bay. The constraint is architectural, not advisory.</p>
+      <table class="access-table">
+        <thead>
+          <tr>
+            <th>Role</th>
+            <th>Individual child records</th>
+            <th>Branch session data</th>
+            <th>Parish aggregates</th>
+            <th>Public ledger</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Librarian (own branch)</td>
+            <td><span class="td-yes">✓ Own branch only</span></td>
+            <td><span class="td-yes">✓ Own branch only</span></td>
+            <td><span class="td-restricted">Aggregate only</span></td>
+            <td><span class="td-yes">✓ Public</span></td>
+          </tr>
+          <tr>
+            <td>Programme Leadership</td>
+            <td><span class="td-restricted">Anonymised only</span></td>
+            <td><span class="td-yes">✓ All branches</span></td>
+            <td><span class="td-yes">✓ All parishes</span></td>
+            <td><span class="td-yes">✓ Public</span></td>
+          </tr>
+          <tr>
+            <td>Guardian (own child)</td>
+            <td><span class="td-yes">✓ Own child only</span></td>
+            <td><span class="td-no">✗</span></td>
+            <td><span class="td-no">✗</span></td>
+            <td><span class="td-yes">✓ Public</span></td>
+          </tr>
+          <tr>
+            <td>Donor / Public</td>
+            <td><span class="td-no">✗ Never</span></td>
+            <td><span class="td-no">✗</span></td>
+            <td><span class="td-restricted">Aggregate only</span></td>
+            <td><span class="td-yes">✓ Public</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ── QUOTE BAND ─────────────────────────────────────────────── -->
+<div class="quote-band">
+  <blockquote>
+    "Child safety requires that data access is constrained by default, not permissive by default."
+    <cite>— Architecture principle, Jamaica Literacy Foundation</cite>
+  </blockquote>
+</div>
+
+<!-- ── SAFEGUARD 3: ANONYMISATION ────────────────────────────── -->
+<div class="safeguard-section">
+  <div class="safeguard-inner">
+    <div class="safeguard-aside">
+      <div class="safeguard-number">Safeguard 03</div>
+      <div class="safeguard-title">Public recognition never exposes a child's identity.</div>
+      <span class="safeguard-status status-planned"><span class="status-dot"></span>Designed · Schema live · workflow pending.</span>
+    </div>
+    <div class="safeguard-body">
+      <p class="prose" style="margin-bottom:28px;">Monthly honorees are publicly recognised. The public site displays their first initial, last name and parish only — never full name, never school, never photo without explicit additional consent. Public recognition is an opt-in, not a default.</p>
+      <div class="rule-list">
+        <div class="rule-item">
+          <svg class="rule-icon rule-icon-live" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <div>
+            <div class="rule-title">First initial, last name and parish only on public honoree display</div>
+            <div class="rule-desc">Surname is never shown publicly. The honoree display will read "Marcia — St. Ann" not "Marcia Thompson, Ocho Rios."</div>
+            <span class="rule-tag tag-planned">Honoree display · Schema live · workflow pending.</span>
+          </div>
+        </div>
+        <div class="rule-item">
+          <svg class="rule-icon rule-icon-live" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <div>
+            <div class="rule-title">Photo consent is separate from programme consent</div>
+            <div class="rule-desc">General programme consent covers session data collection. A separate explicit consent is required before any photo of a child is used in programme communications or on the public site.</div>
+            <span class="rule-tag tag-blocker">Consent module required</span>
+          </div>
+        </div>
+        <div class="rule-item">
+          <svg class="rule-icon rule-icon-live" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <div>
+            <div class="rule-title">Scholarship recipients are never named publicly</div>
+            <div class="rule-desc">The public ledger shows scholarship disbursements by batch and parish — "Scholarship Batch #A04 · St. Mary" — not by recipient name. The family receives a private receipt. The public record confirms the disbursement occurred without identifying the child.</div>
+            <span class="rule-tag tag-live">Enforced now in ledger design</span>
+          </div>
+        </div>
+        <div class="rule-item">
+          <svg class="rule-icon rule-icon-live" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <div>
+            <div class="rule-title">Aggregate exports contain no child-level identifiers</div>
+            <div class="rule-desc">Quarterly data exports available to researchers contain session counts, genre distributions, and visit patterns — all aggregated to parish level. No name, no branch below parish, no age below bracket.</div>
+            <span class="rule-tag tag-planned">Data export · Schema live · workflow pending.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── SAFEGUARD 4: IMMUTABILITY ──────────────────────────────── -->
+<div class="safeguard-section">
+  <div class="safeguard-inner">
+    <div class="safeguard-aside">
+      <div class="safeguard-number">Safeguard 04</div>
+      <div class="safeguard-title">Consent records and event logs cannot be altered or deleted.</div>
+      <span class="safeguard-status status-live"><span class="status-dot"></span>Live · Enforced</span>
+    </div>
+    <div class="safeguard-body">
+      <p class="prose" style="margin-bottom:28px;">The Bronze layer in S3 has Object Lock enabled. Every event — every session, every consent record, every withdrawal — is written once and locked. Not even the system administrator can delete a Bronze record. This is the audit trail that makes the programme's claims verifiable.</p>
+      <div class="rule-list">
+        <div class="rule-item">
+          <svg class="rule-icon rule-icon-live" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <div>
+            <div class="rule-title">S3 Object Lock on the Bronze layer</div>
+            <div class="rule-desc">Every raw event written to S3 is locked in COMPLIANCE mode. Compliance mode means the lock cannot be overridden by any IAM user, including the account root. The record exists for the retention period regardless of what happens to the operational database.</div>
+            <span class="rule-tag tag-live">Live · jlf-data-bronze-dev</span>
+          </div>
+        </div>
+        <div class="rule-item">
+          <svg class="rule-icon rule-icon-live" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <div>
+            <div class="rule-title">Dual-write on every event</div>
+            <div class="rule-desc">Every session check-in, checkout, and reading log is written to both PostgreSQL and S3 simultaneously by the Lambda function. If the database is ever lost or corrupted, the complete event history can be reconstructed from S3.</div>
+            <span class="rule-tag tag-live">Live · Lambda dual-write</span>
+          </div>
+        </div>
+        <div class="rule-item">
+          <svg class="rule-icon rule-icon-live" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <div>
+            <div class="rule-title">Consent withdrawals are appended, not deleted</div>
+            <div class="rule-desc">When a guardian withdraws consent, the withdrawal event is written as a new record. The original consent record is not removed — both exist, with timestamps. The child's profile is anonymised at the operational layer, but the event history is intact in the audit trail.</div>
+            <span class="rule-tag tag-blocker">Consent module required</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── FOOTER ─────────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">Jamaica Literacy Foundation</div>
+      <p class="footer-tagline">An independent nonprofit partnering with Jamaica Library Service to transform reading into a pathway for recognition and opportunity.</p>
+      <div class="footer-meta">Jamaica · Est. 2026</div>
+    </div>
+    <div class="footer-col">
+      <span class="footer-col-head">Navigation</span>
+      <a href="ledger.html">Public Ledger</a>
+      <a href="parishes.html">Parishes</a>
+      <a href="impact.html">Impact</a>
+      <a href="transparency.html">Transparency</a>
+      <a href="safeguards.html">Safeguards</a>
+      <a href="eng-showcase.html">Technical Architecture</a>
+      <a href="history.html">History</a>
+      <a href="media.html">Media</a>
+
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Jamaica Literacy Foundation. All rights reserved.</span>
+    <span>Every dollar in. Every dollar out. Publicly recorded.</span>
+  </div>
+</footer>
+
+</body>
+</html>

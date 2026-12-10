@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reading History — Jamaica Literacy Foundation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;1,8..60,300;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+
+/* ── page shell ─────────────────────────────────── */
+.gv-page { min-height: 100vh; background: var(--cream); }
+
+/* ── entry screen ───────────────────────────────── */
+.entry-wrap {
+  min-height: calc(100vh - 56px);
+  display: grid;
+  place-items: center;
+  padding: 80px 24px;
+}
+.entry-card {
+  width: 100%;
+  max-width: 520px;
+  background: white;
+  border: 1px solid var(--border);
+}
+.entry-head {
+  background: var(--green);
+  padding: 36px 40px 32px;
+  position: relative;
+  overflow: hidden;
+}
+.entry-head::after {
+  content: 'JLF';
+  position: absolute;
+  right: -12px;
+  bottom: -28px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 120px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.05);
+  line-height: 1;
+  pointer-events: none;
+}
+.entry-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.entry-eyebrow-line { width: 24px; height: 1px; background: var(--terra); }
+.entry-eyebrow-text {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--terra);
+}
+.entry-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 34px;
+  font-weight: 400;
+  color: white;
+  line-height: 1.1;
+  margin-bottom: 12px;
+}
+.entry-title em { font-style: italic; color: rgba(255,255,255,0.5); }
+.entry-sub {
+  font-family: 'Source Serif 4', serif;
+  font-size: 13px;
+  font-style: italic;
+  color: rgba(255,255,255,0.45);
+  line-height: 1.65;
+}
+.entry-body { padding: 36px 40px; }
+.entry-label {
+  display: block;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-bottom: 10px;
+}
+.entry-input-wrap { position: relative; margin-bottom: 20px; }
+.entry-input {
+  width: 100%;
+  background: var(--cream);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 14px 16px;
+  outline: none;
+  transition: border-color 180ms;
+  box-sizing: border-box;
+}
+.entry-input::placeholder {
+  color: rgba(138,132,120,0.4);
+  font-size: 14px;
+  letter-spacing: 0.08em;
+}
+.entry-input:focus { border-color: var(--green); }
+.entry-input.error { border-color: var(--terra); }
+.entry-btn {
+  width: 100%;
+  background: var(--green);
+  color: white;
+  border: none;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 14px 20px;
+  cursor: pointer;
+  transition: background 180ms;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.entry-btn:hover { background: #162c1f; }
+.entry-btn:disabled { background: var(--border); cursor: not-allowed; }
+.entry-btn .spinner {
+  width: 14px; height: 14px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: none;
+}
+.entry-btn.loading .spinner { display: block; }
+.entry-btn.loading .btn-text { opacity: 0.6; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.entry-error {
+  display: none;
+  margin-top: 16px;
+  background: rgba(181,88,60,0.06);
+  border: 1px solid rgba(181,88,60,0.2);
+  padding: 12px 16px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  color: var(--terra);
+  line-height: 1.5;
+}
+.entry-error.visible { display: block; }
+.entry-note {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  color: var(--gray);
+  line-height: 1.6;
+}
+.entry-note strong { color: var(--ink); font-weight: 500; }
+
+/* ── results screen ─────────────────────────────── */
+.results-wrap { display: none; max-width: 860px; margin: 0 auto; padding: 48px 24px 80px; }
+.results-wrap.visible { display: block; }
+
+/* child identity banner */
+.child-banner {
+  background: var(--green);
+  padding: 36px 48px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 32px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 0;
+}
+.child-banner::before {
+  content: '';
+  position: absolute;
+  right: 0; top: 0; bottom: 0;
+  width: 200px;
+  background: linear-gradient(to right, transparent, rgba(255,255,255,0.03));
+  pointer-events: none;
+}
+.cb-eyebrow {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--terra);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.cb-eyebrow::before { content: ''; display: block; width: 20px; height: 1px; background: var(--terra); }
+.cb-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 48px;
+  font-weight: 400;
+  color: white;
+  line-height: 1;
+  margin-bottom: 12px;
+}
+.cb-meta {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.cb-meta-item {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: rgba(255,255,255,0.45);
+  text-transform: uppercase;
+}
+.cb-meta-item strong { color: rgba(255,255,255,0.75); font-weight: 400; }
+.cb-score-box {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  padding: 20px 28px;
+  text-align: center;
+  flex-shrink: 0;
+}
+.cb-score-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+  margin-bottom: 8px;
+  display: block;
+}
+.cb-score-val {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 52px;
+  font-weight: 400;
+  color: white;
+  line-height: 1;
+  display: block;
+}
+.cb-score-month {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  color: rgba(255,255,255,0.3);
+  margin-top: 6px;
+  display: block;
+}
+
+/* summary strip */
+.summary-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: white;
+  border: 1px solid var(--border);
+  border-top: none;
+  margin-bottom: 40px;
+}
+.ss-cell {
+  padding: 22px 24px;
+  border-right: 1px solid var(--border);
+}
+.ss-cell:last-child { border-right: none; }
+.ss-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gray);
+  display: block;
+  margin-bottom: 8px;
+}
+.ss-val {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 38px;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1;
+  display: block;
+}
+.ss-sub {
+  font-family: 'Source Serif 4', serif;
+  font-size: 11px;
+  font-style: italic;
+  color: var(--gray);
+  margin-top: 5px;
+  display: block;
+}
+
+/* section headings */
+.section-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gray);
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.section-label span {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--gray);
+}
+
+/* session log */
+.session-log { background: white; border: 1px solid var(--border); margin-top: 40px; }
+.sl-head {
+  padding: 16px 24px;
+  background: var(--cream);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.sl-head-title {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gray);
+}
+.sl-head-count {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--gray);
+}
+.sl-row {
+  display: grid;
+  grid-template-columns: 120px 1fr auto;
+  gap: 24px;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--border);
+  align-items: start;
+}
+.sl-row:last-child { border-bottom: none; }
+.sl-date {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--gray);
+  line-height: 1.5;
+}
+.sl-date-day {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  color: rgba(138,132,120,0.6);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-top: 2px;
+}
+.sl-books { display: flex; flex-direction: column; gap: 6px; }
+.sl-book {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sl-book-dot { width: 4px; height: 4px; background: var(--terra); flex-shrink: 0; }
+.sl-book-title {
+  font-family: 'Source Serif 4', serif;
+  font-size: 13px;
+  color: var(--ink);
+}
+.sl-book-genre {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.sl-empty-books {
+  font-family: 'Source Serif 4', serif;
+  font-size: 12px;
+  font-style: italic;
+  color: rgba(138,132,120,0.5);
+}
+.sl-duration {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--gray);
+  white-space: nowrap;
+}
+.sl-active-badge {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(44,95,46,0.1);
+  color: #2C5F2E;
+  padding: 3px 8px;
+  display: block;
+  text-align: right;
+  margin-top: 4px;
+}
+
+/* scoring breakdown */
+.score-breakdown {
+  background: white;
+  border: 1px solid var(--border);
+  margin-top: 40px;
+}
+.sb-head {
+  padding: 16px 24px;
+  background: var(--cream);
+  border-bottom: 1px solid var(--border);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gray);
+}
+.sb-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-bottom: none;
+}
+.sb-cell {
+  padding: 24px;
+  border-right: 1px solid var(--border);
+}
+.sb-cell:last-child { border-right: none; }
+.sb-factor {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gray);
+  display: block;
+  margin-bottom: 10px;
+}
+.sb-bar-wrap {
+  height: 3px;
+  background: var(--border);
+  margin-bottom: 10px;
+}
+.sb-bar-fill {
+  height: 3px;
+  background: var(--terra);
+  transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.sb-pts {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  font-weight: 500;
+  color: var(--ink);
+  display: block;
+  line-height: 1;
+}
+.sb-max {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  color: var(--gray);
+  margin-top: 4px;
+  display: block;
+}
+
+/* safeguarding notice */
+.sg-notice {
+  margin-top: 48px;
+  background: white;
+  border: 1px solid var(--border);
+  padding: 20px 24px;
+  display: flex;
+  gap: 16px;
+  align-items: start;
+}
+.sg-icon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  background: rgba(29,58,40,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+}
+.sg-text {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  color: var(--gray);
+  line-height: 1.65;
+}
+.sg-text strong { color: var(--ink); font-weight: 500; }
+
+/* no data state */
+.no-data-state {
+  display: none;
+  text-align: center;
+  padding: 80px 24px;
+  max-width: 480px;
+  margin: 0 auto;
+}
+.no-data-state.visible { display: block; }
+.no-data-icon {
+  width: 48px;
+  height: 48px;
+  background: rgba(29,58,40,0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+}
+.no-data-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  font-weight: 400;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+.no-data-sub {
+  font-family: 'Source Serif 4', serif;
+  font-size: 13px;
+  color: var(--gray);
+  line-height: 1.7;
+  font-style: italic;
+}
+
+@media (max-width: 700px) {
+  .child-banner { grid-template-columns: 1fr; padding: 28px 24px; }
+  .cb-score-box { display: none; }
+  .cb-name { font-size: 36px; }
+  .summary-strip { grid-template-columns: repeat(2, 1fr); }
+  .ss-cell:nth-child(2) { border-right: none; }
+  .ss-cell:nth-child(3) { border-top: 1px solid var(--border); border-right: 1px solid var(--border); }
+  .ss-cell:nth-child(4) { border-top: 1px solid var(--border); }
+  .sb-grid { grid-template-columns: repeat(2, 1fr); }
+  .sb-cell:nth-child(2) { border-right: none; }
+  .sb-cell:nth-child(3) { border-top: 1px solid var(--border); border-right: 1px solid var(--border); }
+  .sb-cell:nth-child(4) { border-top: 1px solid var(--border); }
+  .sl-row { grid-template-columns: 90px 1fr; }
+  .sl-duration { display: none; }
+  .entry-card { max-width: 100%; }
+  .entry-head, .entry-body { padding: 24px; }
+  .results-wrap { padding: 32px 16px 60px; }
+}
+</style>
+</head>
+<body class="gv-page">
+
+<nav>
+  <div class="nav-left">
+    <a href="index.html" class="jlf-box">JLF</a>
+    <a href="index.html" class="nav-brand">Jamaica Literacy Foundation</a>
+  </div>
+  <ul class="nav-links">
+    <li><a href="ledger.html">Public Ledger</a></li>
+    <li><a href="parishes.html">Parishes</a></li>
+    <li><a href="impact.html">Impact</a></li>
+    <li><a href="transparency.html">Transparency</a></li>
+  </ul>
+  <a href="donate.html" class="nav-cta">Donate</a>
+</nav>
+
+<!-- ── ENTRY STATE ──────────────────────────────── -->
+<div class="entry-wrap" id="entryWrap">
+  <div class="entry-card">
+    <div class="entry-head">
+      <div class="entry-eyebrow">
+        <div class="entry-eyebrow-line"></div>
+        <span class="entry-eyebrow-text">Guardian Access</span>
+      </div>
+      <h1 class="entry-title">Reading <em>History</em></h1>
+      <p class="entry-sub">Enter the reference code from your child's library registration to view their reading progress.</p>
+    </div>
+    <div class="entry-body">
+      <label class="entry-label" for="codeInput">Guardian Reference Code</label>
+      <div class="entry-input-wrap">
+        <input
+          class="entry-input"
+          id="codeInput"
+          type="text"
+          placeholder="e.g. KGN-2026-0041"
+          maxlength="20"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="characters"
+          spellcheck="false"
+        >
+      </div>
+      <button class="entry-btn" id="lookupBtn" onclick="handleLookup()">
+        <div class="spinner"></div>
+        <span class="btn-text">View Reading History</span>
+      </button>
+      <div class="entry-error" id="entryError"></div>
+      <div class="entry-note">
+        <strong>Your code was provided at registration.</strong> If you have lost your code or need assistance, please contact your branch library directly. Child data is displayed in accordance with JLF's <a href="safeguards.html" style="color:var(--green)">safeguarding policy</a>.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── RESULTS STATE ────────────────────────────── -->
+<div class="results-wrap" id="resultsWrap">
+
+  <!-- child identity -->
+  <div class="child-banner">
+    <div>
+      <div class="cb-eyebrow">Reading Record</div>
+      <div class="cb-name" id="childDisplay">K. Brown</div>
+      <div class="cb-meta">
+        <div class="cb-meta-item">Parish: <strong id="childParish">—</strong></div>
+        <div class="cb-meta-item">Age: <strong id="childAge">—</strong></div>
+        <div class="cb-meta-item">Branch: <strong id="childBranch">—</strong></div>
+        <div class="cb-meta-item">Programme Year: <strong id="childYear">—</strong></div>
+      </div>
+    </div>
+    <div class="cb-score-box">
+      <span class="cb-score-label">Current Score</span>
+      <span class="cb-score-val" id="currentScore">—</span>
+      <span class="cb-score-month" id="currentMonth">—</span>
+    </div>
+  </div>
+
+  <!-- summary strip -->
+  <div class="summary-strip">
+    <div class="ss-cell">
+      <span class="ss-label">Sessions</span>
+      <span class="ss-val" id="statSessions">—</span>
+      <span class="ss-sub">library visits</span>
+    </div>
+    <div class="ss-cell">
+      <span class="ss-label">Books Read</span>
+      <span class="ss-val" id="statBooks">—</span>
+      <span class="ss-sub">titles logged</span>
+    </div>
+    <div class="ss-cell">
+      <span class="ss-label">Genres</span>
+      <span class="ss-val" id="statGenres">—</span>
+      <span class="ss-sub">categories explored</span>
+    </div>
+    <div class="ss-cell">
+      <span class="ss-label">Reading Time</span>
+      <span class="ss-val" id="statHours">—</span>
+      <span class="ss-sub" id="statHoursSub">hours this month</span>
+    </div>
+  </div>
+
+  <!-- scoring breakdown — only shown if score data exists -->
+  <div class="score-breakdown" id="scoreBreakdown" style="display:none">
+    <div class="sb-head">Score Breakdown — Current Month</div>
+    <div class="sb-grid">
+      <div class="sb-cell">
+        <span class="sb-factor">Consistency</span>
+        <div class="sb-bar-wrap"><div class="sb-bar-fill" id="barConsistency" style="width:0%"></div></div>
+        <span class="sb-pts" id="ptsConsistency">—</span>
+        <span class="sb-max">of 40 pts</span>
+      </div>
+      <div class="sb-cell">
+        <span class="sb-factor">Volume</span>
+        <div class="sb-bar-wrap"><div class="sb-bar-fill" id="barVolume" style="width:0%"></div></div>
+        <span class="sb-pts" id="ptsVolume">—</span>
+        <span class="sb-max">of 30 pts</span>
+      </div>
+      <div class="sb-cell">
+        <span class="sb-factor">Diversity</span>
+        <div class="sb-bar-wrap"><div class="sb-bar-fill" id="barDiversity" style="width:0%"></div></div>
+        <span class="sb-pts" id="ptsDiversity">—</span>
+        <span class="sb-max">of 20 pts</span>
+      </div>
+      <div class="sb-cell">
+        <span class="sb-factor">Completeness</span>
+        <div class="sb-bar-wrap"><div class="sb-bar-fill" id="barCompleteness" style="width:0%"></div></div>
+        <span class="sb-pts" id="ptsCompleteness">—</span>
+        <span class="sb-max">of 10 pts</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- session log -->
+  <div class="session-log" id="sessionLog">
+    <div class="sl-head">
+      <span class="sl-head-title">Session History</span>
+      <span class="sl-head-count" id="sessionCount">—</span>
+    </div>
+    <div id="sessionRows">
+      <!-- populated by JS -->
+    </div>
+  </div>
+
+  <!-- safeguarding notice -->
+  <div class="sg-notice">
+    <div class="sg-icon">
+      <svg width="10" height="12" viewBox="0 0 10 12" fill="none">
+        <path d="M5 0L0 2V6C0 9 2.5 11.5 5 12C7.5 11.5 10 9 10 6V2L5 0Z" fill="#1D3A28" opacity="0.5"/>
+      </svg>
+    </div>
+    <div class="sg-text">
+      <strong>Safeguarded display.</strong> This record shows only programme participation data. Personal details are protected under JLF's consent and data protection policy. Book titles and session history are visible to authorised guardians only via this reference code. To update consent or raise a concern, contact your branch library.
+    </div>
+  </div>
+
+  <!-- back link -->
+  <div style="margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--border);">
+    <button onclick="showEntry()" style="background:none;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--gray);display:flex;align-items:center;gap:8px;">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+        <path d="M8 1L3 6L8 11" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+      Look up another record
+    </button>
+  </div>
+
+</div>
+
+<!-- ── NO DATA STATE ────────────────────────────── -->
+<div class="no-data-state" id="noDataState">
+  <div class="no-data-icon">
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+      <rect x="2" y="4" width="16" height="12" stroke="#1D3A28" stroke-opacity="0.4" stroke-width="1.2"/>
+      <path d="M6 8H14M6 11H10" stroke="#1D3A28" stroke-opacity="0.4" stroke-width="1.2"/>
+    </svg>
+  </div>
+  <div class="no-data-title">No sessions recorded yet</div>
+  <div class="no-data-sub">This child is registered in the programme but has not yet attended a reading session. Sessions will appear here once they check in at their branch library.</div>
+  <button onclick="showEntry()" style="margin-top:28px;background:none;border:1px solid var(--border);cursor:pointer;font-family:'DM Sans',sans-serif;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--gray);padding:10px 20px;">
+    Back
+  </button>
+</div>
+
+<script>
+
+// ── CONFIG ───────────────────────────────────────
+const API_URL = 'https://wszkv1szd4.execute-api.us-east-1.amazonaws.com';
+
+// ── HELPERS ──────────────────────────────────────
+function calcAge(dob) {
+  const today = new Date();
+  const birth = new Date(dob);
+  let age = today.getFullYear() - birth.getFullYear();
+  const m = today.getMonth() - birth.getMonth();
+  if (m < 0 || (m === 0 && today.getDate() < birth.getDate())) age--;
+  return age;
+}
+
+function formatDate(iso) {
+  const d = new Date(iso);
+  return d.toLocaleDateString('en-JM', { day: '2-digit', month: 'short', year: 'numeric' });
+}
+
+function formatDay(iso) {
+  return new Date(iso).toLocaleDateString('en-JM', { weekday: 'short' }).toUpperCase();
+}
+
+function calcDuration(inAt, outAt) {
+  if (!outAt) return null;
+  const mins = Math.round((new Date(outAt) - new Date(inAt)) / 60000);
+  if (mins < 60) return `${mins}m`;
+  const h = Math.floor(mins / 60);
+  const m = mins % 60;
+  return m > 0 ? `${h}h ${m}m` : `${h}h`;
+}
+
+function initials(firstName, lastName) {
+  return `${firstName.charAt(0)}. ${lastName}`;
+}
+
+// ── UI STATE ─────────────────────────────────────
+function showEntry() {
+  document.getElementById('entryWrap').style.display = '';
+  document.getElementById('resultsWrap').classList.remove('visible');
+  document.getElementById('noDataState').classList.remove('visible');
+  document.getElementById('entryError').classList.remove('visible');
+  document.getElementById('codeInput').value = '';
+  document.getElementById('codeInput').classList.remove('error');
+}
+
+function showError(msg) {
+  const el = document.getElementById('entryError');
+  el.textContent = msg;
+  el.classList.add('visible');
+  document.getElementById('codeInput').classList.add('error');
+  const btn = document.getElementById('lookupBtn');
+  btn.classList.remove('loading');
+  btn.disabled = false;
+}
+
+function renderResults(data) {
+  // Hide entry, show results
+  document.getElementById('entryWrap').style.display = 'none';
+  document.getElementById('resultsWrap').classList.add('visible');
+
+  const child = data.child;
+  const sessions = data.sessions || [];
+  const score = data.score || null;
+
+  // Safeguarded display: first initial + last name
+  document.getElementById('childDisplay').textContent = initials(child.first_name, child.last_name);
+  document.getElementById('childParish').textContent = child.parish;
+  document.getElementById('childAge').textContent = calcAge(child.date_of_birth);
+  document.getElementById('childBranch').textContent = child.branch_name || '—';
+  document.getElementById('childYear').textContent = new Date().getFullYear();
+
+  // Score
+  if (score) {
+    document.getElementById('currentScore').textContent = Math.round(score.total_score);
+    document.getElementById('currentMonth').textContent = score.month_label || 'This month';
+    document.getElementById('scoreBreakdown').style.display = '';
+    setTimeout(() => {
+      document.getElementById('barConsistency').style.width = `${(score.consistency_score / 40) * 100}%`;
+      document.getElementById('barVolume').style.width = `${(score.volume_score / 30) * 100}%`;
+      document.getElementById('barDiversity').style.width = `${(score.diversity_score / 20) * 100}%`;
+      document.getElementById('barCompleteness').style.width = `${(score.completeness_score / 10) * 100}%`;
+      document.getElementById('ptsConsistency').textContent = Math.round(score.consistency_score);
+      document.getElementById('ptsVolume').textContent = Math.round(score.volume_score);
+      document.getElementById('ptsDiversity').textContent = Math.round(score.diversity_score);
+      document.getElementById('ptsCompleteness').textContent = Math.round(score.completeness_score);
+    }, 100);
+  } else {
+    document.getElementById('currentScore').textContent = '—';
+    document.getElementById('currentMonth').textContent = 'No score yet';
+  }
+
+  // Summary stats
+  const completedSessions = sessions.filter(s => s.checked_out_at);
+  const allBooks = sessions.flatMap(s => s.books || []);
+  const genres = new Set(allBooks.map(b => b.genre).filter(Boolean));
+  let totalMins = 0;
+  completedSessions.forEach(s => {
+    if (s.checked_in_at && s.checked_out_at) {
+      totalMins += Math.round((new Date(s.checked_out_at) - new Date(s.checked_in_at)) / 60000);
+    }
+  });
+
+  document.getElementById('statSessions').textContent = sessions.length;
+  document.getElementById('statBooks').textContent = allBooks.length;
+  document.getElementById('statGenres').textContent = genres.size;
+  if (totalMins > 0) {
+    const hrs = (totalMins / 60).toFixed(1);
+    document.getElementById('statHours').textContent = hrs;
+  } else {
+    document.getElementById('statHours').textContent = '—';
+  }
+
+  // Session rows
+  if (sessions.length === 0) {
+    document.getElementById('resultsWrap').classList.remove('visible');
+    document.getElementById('noDataState').classList.add('visible');
+    return;
+  }
+
+  document.getElementById('sessionCount').textContent = `${sessions.length} session${sessions.length !== 1 ? 's' : ''}`;
+
+  const rowsHtml = sessions.map(s => {
+    const books = s.books || [];
+    const duration = calcDuration(s.checked_in_at, s.checked_out_at);
+    const isActive = !s.checked_out_at;
+
+    const booksHtml = books.length > 0
+      ? books.map(b => `
+          <div class="sl-book">
+            <div class="sl-book-dot"></div>
+            <span class="sl-book-title">${b.title}</span>
+            ${b.genre ? `<span class="sl-book-genre">${b.genre}</span>` : ''}
+          </div>`).join('')
+      : `<span class="sl-empty-books">No books logged this session</span>`;
+
+    return `
+      <div class="sl-row">
+        <div>
+          <div class="sl-date">${formatDate(s.checked_in_at)}</div>
+          <div class="sl-date-day">${formatDay(s.checked_in_at)}</div>
+        </div>
+        <div class="sl-books">${booksHtml}</div>
+        <div>
+          <div class="sl-duration">${duration || '—'}</div>
+          ${isActive ? '<span class="sl-active-badge">Active</span>' : ''}
+        </div>
+      </div>`;
+  }).join('');
+
+  document.getElementById('sessionRows').innerHTML = rowsHtml;
+}
+
+// ── LOOKUP ───────────────────────────────────────
+async function handleLookup() {
+  const code = document.getElementById('codeInput').value.trim().toUpperCase();
+  if (!code) {
+    showError('Please enter your guardian reference code.');
+    return;
+  }
+
+  const btn = document.getElementById('lookupBtn');
+  btn.classList.add('loading');
+  btn.disabled = true;
+  document.getElementById('entryError').classList.remove('visible');
+  document.getElementById('codeInput').classList.remove('error');
+
+  try {
+    // ── REAL ENDPOINT (wire when SES + code generation is live) ──────────
+    // const res = await fetch(`${API_URL}/public/guardian/${encodeURIComponent(code)}`);
+    // if (res.status === 404) { showError('Reference code not found. Please check the code and try again.'); return; }
+    // if (!res.ok) throw new Error('Server error');
+    // const data = await res.json();
+    // renderResults(data);
+
+    // ── DEMO DATA (remove when endpoint is live) ──────────────────────────
+    await new Promise(r => setTimeout(r, 900)); // simulate network
+
+    if (code === 'DEMO-INVALID') {
+      showError('Reference code not found. Please check the code and try again.');
+      return;
+    }
+
+    const demoData = {
+      child: {
+        first_name: 'Keisha',
+        last_name: 'Brown',
+        parish: 'Kingston',
+        date_of_birth: '2015-03-15',
+        branch_name: 'Kingston Central Library'
+      },
+      score: {
+        total_score: 72,
+        consistency_score: 32,
+        volume_score: 18,
+        diversity_score: 14,
+        completeness_score: 8,
+        month_label: 'March 2026'
+      },
+      sessions: [
+        {
+          checked_in_at: '2026-03-08T14:00:00',
+          checked_out_at: null,
+          books: []
+        },
+        {
+          checked_in_at: '2027-01-17T14:00:00',
+          checked_out_at: '2027-01-17T15:45:00',
+          books: [
+            { title: "Charlotte's Web", genre: 'Fiction' }
+          ]
+        },
+        {
+          checked_in_at: '2027-01-15T09:00:00',
+          checked_out_at: '2027-01-15T10:30:00',
+          books: [
+            { title: 'Anancy and the Tiger', genre: 'Folklore' },
+            { title: 'The Magic Tree House', genre: 'Adventure' }
+          ]
+        }
+      ]
+    };
+
+    renderResults(demoData);
+    // ── END DEMO DATA ─────────────────────────────────────────────────────
+
+  } catch (err) {
+    showError('Something went wrong. Please try again shortly.');
+    console.error(err);
+  } finally {
+    btn.classList.remove('loading');
+    btn.disabled = false;
+  }
+}
+
+// Allow Enter key to submit
+document.getElementById('codeInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') handleLookup();
+});
+
+// Auto-uppercase as user types
+document.getElementById('codeInput').addEventListener('input', e => {
+  const pos = e.target.selectionStart;
+  e.target.value = e.target.value.toUpperCase();
+  e.target.setSelectionRange(pos, pos);
+});
+
+</script>
+
+</body>
+</html>

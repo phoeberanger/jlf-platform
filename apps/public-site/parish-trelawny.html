@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trelawny Parish — Jamaica Literacy Foundation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&family=JetBrains+Mono:wght@400;500&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.section-cream { background: var(--cream); padding: 72px 64px; }
+.section-white  { background: var(--white);  padding: 72px 64px; }
+.label { display: block; font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray); margin-bottom: 14px; }
+.label-terra { color: var(--terra); }
+hr.rule { width: 36px; height: 2px; background: var(--terra); border: none; margin: 20px 0; display: block; }
+.breadcrumb { display: flex; gap: 8px; align-items: center; margin-bottom: 28px; }
+.breadcrumb span { font-family: 'DM Sans', sans-serif; font-size: 11px; color: var(--gray); letter-spacing: 0.04em; }
+.breadcrumb a { font-family: 'DM Sans', sans-serif; font-size: 11px; color: var(--gray); text-decoration: none; }
+.breadcrumb a:hover { color: var(--terra); }
+.breadcrumb .sep { color: var(--border); }
+.breadcrumb .current { color: var(--terra); }
+.hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+.hero-h1 { font-family: 'Cormorant Garamond', serif; font-size: 56px; font-weight: 500; line-height: 1.05; color: var(--ink); }
+.hero-right-wrap { position: relative; overflow: hidden; }
+.parish-num-bg { font-family: 'Cormorant Garamond', serif; font-size: 140px; font-weight: 400; font-style: italic; color: rgba(29,58,40,0.05); line-height: 1; position: absolute; right: -8px; top: -32px; pointer-events: none; user-select: none; }
+.glance-card { background: white; border: 1px solid var(--border); padding: 28px 28px 24px; position: relative; z-index: 1; }
+.glance-row { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 12px; }
+.glance-row:last-child { border-bottom: none; padding-bottom: 0; margin-bottom: 0; }
+.glance-key { font-family: 'DM Sans', sans-serif; font-size: 12px; color: var(--gray); }
+.glance-val { font-family: 'DM Sans', sans-serif; font-size: 12px; color: var(--ink); font-weight: 500; }
+.glance-val-mono { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--gray); }
+.metric-strip { display: grid; grid-template-columns: repeat(5, 1fr); background: white; border: 1px solid var(--border); }
+.metric-cell { padding: 28px 22px; border-right: 1px solid var(--border); }
+.metric-cell:last-child { border-right: none; }
+.metric-val { font-family: 'Cormorant Garamond', serif; font-size: 40px; font-weight: 500; color: rgba(28,28,26,0.2); line-height: 1; display: block; }
+.metric-unit { font-family: 'DM Sans', sans-serif; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gray); margin-top: 6px; display: block; }
+.metric-note { font-family: 'Source Serif 4', serif; font-size: 11px; font-style: italic; color: var(--gray); margin-top: 6px; display: block; }
+.notice { background: var(--cream); border: 1px solid var(--border); padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; margin-top: 24px; font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.06em; color: var(--gray); }
+.notice a { color: var(--terra); text-decoration: none; }
+table { width: 100%; border-collapse: collapse; }
+thead th { background: var(--green); color: white; font-family: 'DM Sans', sans-serif; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; padding: 11px 16px; text-align: left; }
+tbody td { background: white; padding: 14px 16px; border-bottom: 1px solid var(--border); font-size: 13px; vertical-align: top; line-height: 1.55; }
+tbody tr:last-child td { border-bottom: none; }
+.branch-name { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 500; color: var(--ink); display: block; margin-bottom: 3px; }
+.branch-addr { font-size: 12px; color: var(--gray); line-height: 1.5; }
+.branch-tel { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--gray); display: block; margin-top: 3px; }
+.branch-email { font-family: 'DM Sans', sans-serif; font-size: 11px; color: var(--green); display: block; margin-top: 4px; }
+.hours-row { font-size: 12px; line-height: 1.7; }
+.hours-day { color: var(--ink); font-weight: 500; font-family: 'DM Sans', sans-serif; font-size: 11px; }
+.pill { display: inline-flex; align-items: center; gap: 5px; font-family: 'DM Sans', sans-serif; font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 9px; }
+.pill-green { background: rgba(44,95,46,0.08); color: #2C5F2E; }
+.pill-terra { background: rgba(181,88,60,0.10); color: var(--terra); }
+.pill-gray  { background: rgba(138,132,120,0.10); color: var(--gray); }
+.status-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+.dot-green { background: #2C5F2E; }
+.dot-terra { background: var(--terra); }
+.dot-gray  { background: var(--gray); }
+.svc-tag { display: inline-block; font-family: 'DM Sans', sans-serif; font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 10px; margin: 0 4px 6px 0; border: 1px solid var(--border); color: var(--gray); }
+.coverage-block { background: white; border: 1px solid var(--border); margin-top: 32px; overflow: hidden; }
+.coverage-header { background: var(--cream); border-bottom: 1px solid var(--border); padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; }
+.coverage-header-label { font-family: 'DM Sans', sans-serif; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray); }
+.coverage-body { padding: 24px 32px; }
+.coverage-row { display: grid; grid-template-columns: 180px 1fr 60px; gap: 16px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.coverage-row:last-child { border-bottom: none; }
+.cov-branch { font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500; color: var(--ink); }
+.cov-bar-wrap { height: 4px; background: var(--border); }
+.cov-fill { height: 4px; }
+.cov-pct { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--gray); text-align: right; }
+.honoree-empty { background: white; border: 1px solid var(--border); padding: 48px 40px; text-align: center; margin-top: 32px; }
+.honoree-empty-title { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 500; color: var(--ink); margin-bottom: 10px; }
+.honoree-empty-sub { font-family: 'Source Serif 4', serif; font-size: 13px; color: var(--gray); line-height: 1.7; max-width: 440px; margin: 0 auto; }
+.vitality-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: 1px solid var(--border); margin-top: 40px; }
+.vit-cell { background: white; padding: 24px 22px; border-right: 1px solid var(--border); }
+.vit-cell:last-child { border-right: none; }
+.vit-label { font-family: 'DM Sans', sans-serif; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gray); display: block; margin-bottom: 10px; }
+.vit-val { font-family: 'Cormorant Garamond', serif; font-size: 34px; font-weight: 500; color: rgba(28,28,26,0.2); display: block; line-height: 1; }
+.vit-sub { font-family: 'Source Serif 4', serif; font-size: 12px; font-style: italic; color: var(--gray); margin-top: 6px; display: block; line-height: 1.5; }
+.scoring-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: 1px solid var(--border); margin-top: 32px; }
+.scoring-cell { background: white; padding: 24px; border-right: 1px solid var(--border); }
+.scoring-cell:last-child { border-right: none; }
+.scoring-weight { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 500; color: var(--terra); line-height: 1; display: block; margin-bottom: 6px; }
+.scoring-factor { font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 600; color: var(--ink); text-transform: uppercase; letter-spacing: 0.06em; display: block; margin-bottom: 8px; }
+.scoring-desc { font-family: 'Source Serif 4', serif; font-size: 12px; color: var(--gray); line-height: 1.6; }
+.donor-band { background: var(--green); padding: 56px 64px; }
+.donor-band-inner { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto; gap: 64px; align-items: center; }
+.donor-form { display: flex; flex-direction: column; gap: 10px; min-width: 280px; }
+.donor-input { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); color: white; font-family: 'DM Sans', sans-serif; font-size: 13px; padding: 10px 14px; width: 100%; }
+.donor-input::placeholder { color: rgba(255,255,255,0.35); }
+.donor-submit { background: var(--terra); color: white; border: none; font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 12px 20px; cursor: pointer; }
+.donor-note { font-family: 'DM Sans', sans-serif; font-size: 10px; color: rgba(255,255,255,0.35); letter-spacing: 0.04em; }
+.expand-trigger { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 16px 0; background: none; border: none; border-bottom: 1px solid var(--border); cursor: pointer; text-align: left; }
+.expand-trigger:first-of-type { border-top: 1px solid var(--border); }
+.expand-label { font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; color: var(--ink); letter-spacing: 0.02em; }
+.expand-icon { transition: transform 0.2s; flex-shrink: 0; }
+.expand-icon.open { transform: rotate(180deg); }
+.expand-body { display: none; padding: 20px 0 28px; border-bottom: 1px solid var(--border); }
+.expand-body.open { display: block; }
+.expand-body p { font-size: 13.5px; color: var(--gray); line-height: 1.7; margin-bottom: 10px; max-width: 720px; }
+@media (max-width: 900px) {
+  .hero-grid, .scoring-grid, .vitality-grid { grid-template-columns: 1fr; }
+  .metric-strip { grid-template-columns: 1fr 1fr 1fr; }
+  .section-cream, .section-white { padding: 48px 24px; }
+  .donor-band { padding: 40px 24px; }
+  .donor-band-inner { grid-template-columns: 1fr; gap: 32px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-left">
+    <a href="index.html" class="jlf-box">JLF</a>
+    <a href="index.html" class="nav-brand">Jamaica Literacy Foundation</a>
+  </div>
+  <ul class="nav-links">
+    <li><a href="ledger.html">Public Ledger</a></li>
+    <li><a href="parishes.html" class="active">Parishes</a></li>
+    <li><a href="impact.html">Impact</a></li>
+    <li><a href="transparency.html">Transparency</a></li>
+  </ul>
+  <a href="donate.html" class="nav-cta">Donate</a>
+</nav>
+
+<section class="section-cream">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="parishes.html">Parishes</a>
+      <span class="sep">/</span>
+      <span class="current">Trelawny</span>
+    </div>
+    <span class="label label-terra">Parish Profile</span>
+    <div class="hero-grid">
+      <div>
+        <h1 class="hero-h1">Trelawny</h1>
+        <hr class="rule">
+        <p style="font-size:14px; line-height:1.75; margin-bottom:14px; max-width:460px; color:var(--gray);">The Trelawny Parish Library in Falmouth was first located in an early nineteenth-century structure at the corner of Market Street near the Court House. From 1949 to 1961 both the adult and children's libraries occupied the coach house — a building which originally housed the Northside Club, a social meeting-place for residents of Falmouth during the nineteenth century.</p>
+        <p style="font-size:14px; line-height:1.75; max-width:460px; color:var(--gray); display:none;" id="full-history">In 1961 the two sections of the library were separated and the children's library was transferred to the first floor of the main building. From the library could be seen the Court House, an impressive building in the Georgian style built in 1815 and remodelled after the fire of 1826. Trelawny is home to many of Jamaica's most celebrated athletes, and the JLF programme brings that culture of earned excellence into the library.</p>
+        <a href="#" class="link-arrow" onclick="document.getElementById('full-history').style.display='block'; this.style.display='none'; return false;">Read more →</a>
+      </div>
+      <div class="hero-right-wrap">
+        <div class="parish-num-bg">07</div>
+        <div class="glance-card">
+          <span class="label" style="margin-bottom:16px;">Parish at a Glance</span>
+          <div class="glance-row">
+            <span class="glance-key">Parish capital</span>
+            <span class="glance-val">Falmouth</span>
+          </div>
+          <div class="glance-row">
+            <span class="glance-key">Total library locations</span>
+            <span class="glance-val">5</span>
+          </div>
+          <div class="glance-row">
+            <span class="glance-key">JLF programme status</span>
+            <span class="pill pill-terra" style="font-size:9px;">Pre-Launch</span>
+          </div>
+          <div class="glance-row">
+            <span class="glance-key">Current honouree</span>
+            <span class="glance-val" style="color:var(--gray); font-weight:400; font-style:italic;">Not yet selected</span>
+          </div>
+          <div class="glance-row">
+            <span class="glance-key">Data last updated</span>
+            <span class="glance-val-mono">—</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-white">
+  <div class="container">
+    <span class="label">Snapshot Metrics — Programme Not Yet Active</span>
+    <div class="metric-strip">
+      <div class="metric-cell"><span class="metric-val">—</span><span class="metric-unit">Active readers</span><span class="metric-note">Awaiting programme launch</span></div>
+      <div class="metric-cell"><span class="metric-val">—</span><span class="metric-unit">Sessions this month</span><span class="metric-note">Awaiting programme launch</span></div>
+      <div class="metric-cell"><span class="metric-val">—</span><span class="metric-unit">Books logged</span><span class="metric-note">Awaiting programme launch</span></div>
+      <div class="metric-cell"><span class="metric-val">—</span><span class="metric-unit">Avg sessions / reader</span><span class="metric-note">Target: 4+ / month</span></div>
+      <div class="metric-cell"><span class="metric-val">—</span><span class="metric-unit">Completeness rate</span><span class="metric-note">Sessions with book logged</span></div>
+    </div>
+    <div class="notice">ⓘ&nbsp;&nbsp;Metrics will appear here once the programme is active.&nbsp;&nbsp;<a href="impact.html">Learn about the methodology →</a></div>
+  </div>
+</section>
+
+<section class="section-cream">
+  <div class="container">
+    <span class="label">Branch Libraries</span>
+    <h2 style="font-size:34px; font-weight:500; color:var(--ink); line-height:1.2;">The Trelawny Parish Library<br>has 5 locations across the parish.</h2>
+    <hr class="rule">
+    <table style="margin-top:32px;">
+      <thead><tr><th>Branch</th><th>Contact</th><th>Opening Hours</th><th>JLF Status</th><th>Participation</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>
+            <span class="branch-name">Parish Library</span>
+            <span class="branch-addr">Rodney Street, P.O. Box 44, Falmouth, Trelawny</span>
+          </td>
+          <td>
+            <span class="branch-tel">(876) 954-3306</span>
+            <span class="branch-tel">(876) 954-5688</span>
+            <span class="branch-email">trelawny@jls.gov.jm</span>
+          </td>
+          <td>
+            <div class="hours-row"><span class="hours-day">Mon – Fri</span>&nbsp; 9:00 am – 6:00 pm</div>
+            <div class="hours-row"><span class="hours-day">Saturday</span>&nbsp; 9:00 am – 4:00 pm</div>
+          </td>
+          <td><span class="pill pill-green"><span class="status-dot dot-green"></span>Active</span></td>
+          <td style="font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--gray); font-style:italic;">No data yet</td>
+        </tr>
+        <tr>
+          <td>
+            <span class="branch-name">Albert Town</span>
+            <span class="branch-addr">Albert Town P.O., Trelawny</span>
+          </td>
+          <td>
+            <span class="branch-tel">(876) 610-0784</span>
+            <span class="branch-tel">(876) 954-5688</span>
+          </td>
+          <td>
+            <div class="hours-row"><span class="hours-day">Mon – Fri</span>&nbsp; 9:30 am – 5:30 pm</div>
+            <div class="hours-row"><span class="hours-day">Saturday</span>&nbsp; 9:00 am – 1:00 pm</div>
+          </td>
+          <td><span class="pill pill-green"><span class="status-dot dot-green"></span>Active</span></td>
+          <td style="font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--gray); font-style:italic;">No data yet</td>
+        </tr>
+        <tr>
+          <td>
+            <span class="branch-name">Clark's Town</span>
+            <span class="branch-addr">Clark's Town P.O., Trelawny</span>
+          </td>
+          <td>
+            <span class="branch-tel">(876) 954-1488</span>
+            <span class="branch-tel">(876) 954-5688</span>
+          </td>
+          <td>
+            <div class="hours-row"><span class="hours-day">Mon – Fri</span>&nbsp; 9:30 am – 5:30 pm</div>
+            <div class="hours-row"><span class="hours-day">Saturday</span>&nbsp; Closed</div>
+          </td>
+          <td><span class="pill pill-green"><span class="status-dot dot-green"></span>Active</span></td>
+          <td style="font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--gray); font-style:italic;">No data yet</td>
+        </tr>
+        <tr>
+          <td>
+            <span class="branch-name">Duncans</span>
+            <span class="branch-addr">Duncans P.O., Trelawny</span>
+          </td>
+          <td>
+            <span class="branch-tel">(876) 954-2730</span>
+            <span class="branch-tel">(876) 954-5688</span>
+          </td>
+          <td>
+            <div class="hours-row"><span class="hours-day">Mon – Fri</span>&nbsp; 9:30 am – 5:30 pm</div>
+            <div class="hours-row"><span class="hours-day">Saturday</span>&nbsp; 9:30 am – 3:30 pm</div>
+          </td>
+          <td><span class="pill pill-green"><span class="status-dot dot-green"></span>Active</span></td>
+          <td style="font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--gray); font-style:italic;">No data yet</td>
+        </tr>
+        <tr>
+          <td>
+            <span class="branch-name">Wakefield</span>
+            <span class="branch-addr">Wakefield P.O., Trelawny</span>
+          </td>
+          <td>
+            <span class="branch-tel">(876) 610-2771</span>
+          </td>
+          <td>
+            <div class="hours-row"><span class="hours-day">Mon – Fri</span>&nbsp; 9:30 am – 5:30 pm</div>
+            <div class="hours-row"><span class="hours-day">Saturday</span>&nbsp; Closed</div>
+          </td>
+          <td><span class="pill pill-green"><span class="status-dot dot-green"></span>Active</span></td>
+          <td style="font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--gray); font-style:italic;">No data yet</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="coverage-block">
+      <div class="coverage-header">
+        <span class="coverage-header-label">Reader distribution by branch</span>
+        <span style="font-family:'DM Sans',sans-serif; font-size:10px; color:var(--terra);">No data yet</span>
+      </div>
+      <div class="coverage-body">
+        <div class="coverage-row">
+          <span class="cov-branch">Parish Library</span>
+          <div class="cov-bar-wrap"><div class="cov-fill" style="width:0%; background:var(--border);"></div></div>
+          <span class="cov-pct" style="color:var(--gray); font-style:italic;">—</span>
+        </div>
+        <div class="coverage-row">
+          <span class="cov-branch">Albert Town</span>
+          <div class="cov-bar-wrap"><div class="cov-fill" style="width:0%; background:var(--border);"></div></div>
+          <span class="cov-pct" style="color:var(--gray); font-style:italic;">—</span>
+        </div>
+        <div class="coverage-row">
+          <span class="cov-branch">Clark's Town</span>
+          <div class="cov-bar-wrap"><div class="cov-fill" style="width:0%; background:var(--border);"></div></div>
+          <span class="cov-pct" style="color:var(--gray); font-style:italic;">—</span>
+        </div>
+        <div class="coverage-row">
+          <span class="cov-branch">Duncans</span>
+          <div class="cov-bar-wrap"><div class="cov-fill" style="width:0%; background:var(--border);"></div></div>
+          <span class="cov-pct" style="color:var(--gray); font-style:italic;">—</span>
+        </div>
+        <div class="coverage-row">
+          <span class="cov-branch">Wakefield</span>
+          <div class="cov-bar-wrap"><div class="cov-fill" style="width:0%; background:var(--border);"></div></div>
+          <span class="cov-pct" style="color:var(--gray); font-style:italic;">—</span>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:40px;">
+      <span class="label" style="margin-bottom:12px;">Services offered</span>
+      <div><span class="svc-tag">ICT Access</span> <span class="svc-tag">Free Wi-Fi</span> <span class="svc-tag">Printing & Photocopying</span> <span class="svc-tag">Scanning & Facsimile</span> <span class="svc-tag">Spiral Binding</span> <span class="svc-tag">Reference</span> <span class="svc-tag">Research & Lending</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-white">
+  <div class="container">
+    <span class="label">Monthly Honourees — Trelawny</span>
+    <h2 style="font-size:34px; font-weight:500; color:var(--ink); line-height:1.2;">The most consistent<br>readers this month.</h2>
+    <hr class="rule">
+    <p style="max-width:560px; color:var(--gray); font-size:14px; line-height:1.75; margin-bottom:8px;">Each month, the child with the highest reading score in Trelawny earns a conversation with Jamaica Library Service leadership. Scores are calculated across all active branches in the parish.</p>
+    <div class="honoree-empty">
+      <div class="honoree-empty-title">No honourees recorded yet.</div>
+      <div class="honoree-empty-sub">The first Trelawny honourees will appear here after the programme launches and the first monthly selection cycle completes.</div>
+    </div>
+    <p style="margin-top:24px; font-family:'DM Sans',sans-serif; font-size:11px; color:var(--gray); letter-spacing:0.04em;">Honourees are displayed as first initial, last name, and parish only. See <a href="safeguards.html" style="color:var(--green);">Safeguards</a>.</p>
+  </div>
+</section>
+
+<section class="section-cream">
+  <div class="container">
+    <span class="label">How Scores Are Calculated</span>
+    <h2 style="font-size:34px; font-weight:500; color:var(--ink); line-height:1.2;">Recognition is earned<br>through a weighted formula.</h2>
+    <hr class="rule">
+    <p style="max-width:580px; color:var(--gray); font-size:14px; line-height:1.75;">All factors are capped so children from smaller branches compete fairly against those from larger locations.</p>
+    <div class="scoring-grid">
+      <div class="scoring-cell"><span class="scoring-weight">40%</span><span class="scoring-factor">Consistency</span><span class="scoring-desc">Days visited in the month, capped at 16.</span></div>
+      <div class="scoring-cell"><span class="scoring-weight">30%</span><span class="scoring-factor">Volume</span><span class="scoring-desc">Books completed in the month, capped at 20.</span></div>
+      <div class="scoring-cell"><span class="scoring-weight">20%</span><span class="scoring-factor">Diversity</span><span class="scoring-desc">Distinct genres explored, capped at 5.</span></div>
+      <div class="scoring-cell"><span class="scoring-weight">10%</span><span class="scoring-factor">Completeness</span><span class="scoring-desc">Sessions that include a book log at checkout.</span></div>
+    </div>
+    <p style="margin-top:24px; font-family:'DM Sans',sans-serif; font-size:11px; color:var(--gray); letter-spacing:0.04em;">Rankings are calculated separately for primary (under 12) and secondary (12 and over) age brackets. <a href="transparency.html" style="color:var(--terra);">Full methodology →</a></p>
+  </div>
+</section>
+
+<section class="section-white">
+  <div class="container">
+    <span class="label">Programme Vitality Indicators</span>
+    <h2 style="font-size:34px; font-weight:500; color:var(--ink); line-height:1.2;">Parish-level health<br>at a glance.</h2>
+    <hr class="rule">
+    <div class="vitality-grid">
+      <div class="vit-cell"><span class="vit-label">Retention rate</span><span class="vit-val">—</span><span class="vit-sub">Children active in both current and prior month</span></div>
+      <div class="vit-cell"><span class="vit-label">New enrolments</span><span class="vit-val">—</span><span class="vit-sub">New children registered this month</span></div>
+      <div class="vit-cell"><span class="vit-label">Completeness rate</span><span class="vit-val">—</span><span class="vit-sub">Sessions with a book logged at checkout</span></div>
+      <div class="vit-cell"><span class="vit-label">Branch coverage</span><span class="vit-val">—</span><span class="vit-sub">Active branches with at least 1 session this month</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-cream">
+  <div class="container">
+    <span class="label">Frequently Asked Questions — Trelawny</span>
+    <h2 style="font-size:34px; font-weight:500; color:var(--ink); line-height:1.2;">Common questions about<br>the Trelawny programme.</h2>
+    <hr class="rule">
+    <div style="margin-top:32px;">
+      <button class="expand-trigger" onclick="toggle(this)">
+        <span class="expand-label">How is the Trelawny honouree selected each month?</span>
+        <svg class="expand-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#8A8478" stroke-width="1.5"><path d="M4 6l4 4 4-4"/></svg>
+      </button>
+      <div class="expand-body">
+        <p>At the start of each month, the data pipeline computes weighted scores for every child active in Trelawny in the preceding month. Scores are calculated across all active branches combined — a child from any branch is eligible. The child with the highest score in each age bracket is ranked first.</p>
+        <p>The proposed honouree list is reviewed by a foundation administrator before any name is published. No child is identified publicly until that approval is given and the JLS conversation is scheduled.</p>
+      </div>
+      <button class="expand-trigger" onclick="toggle(this)">
+        <span class="expand-label">Can children from smaller branches compete fairly?</span>
+        <svg class="expand-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#8A8478" stroke-width="1.5"><path d="M4 6l4 4 4-4"/></svg>
+      </button>
+      <div class="expand-body">
+        <p>Yes. The scoring formula uses caps on all factors — a child cannot gain advantage simply by visiting more days than the cap allows. A child at a smaller branch who visits 16 days in a month scores the same on consistency as a child at the Parish Library who visits 22 days.</p>
+        <p>What the formula cannot fully account for is access: a child at a part-time branch has fewer open hours per week. This is a known limitation documented in our methodology. JLF monitors whether branch access disadvantage appears systematically in rankings over time.</p>
+      </div>
+      <button class="expand-trigger" onclick="toggle(this)">
+        <span class="expand-label">How do I connect with Trelawny's programme as a donor?</span>
+        <svg class="expand-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#8A8478" stroke-width="1.5"><path d="M4 6l4 4 4-4"/></svg>
+      </button>
+      <div class="expand-body">
+        <p>Parish-affiliated donors receive monthly summaries specific to Trelawny — participation data, the current honouree, and how contributions are tracking against scholarship targets. You can opt in using the form below.</p>
+        <p>If you are interested in sponsoring the full Trelawny parish scholarship for the programme year, contact the foundation directly. A full scholarship sponsor receives confirmation of disbursement on the public ledger.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="donor-band">
+  <div class="donor-band-inner">
+    <div>
+      <span style="font-family:'DM Sans',sans-serif; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:rgba(255,255,255,0.4); display:block; margin-bottom:14px;">Parish Donor — Trelawny</span>
+      <h2 style="font-size:30px; color:white; font-family:'Cormorant Garamond',serif; font-weight:500; line-height:1.2;">Receive Trelawny's monthly<br>progress directly.</h2>
+      <p style="color:rgba(255,255,255,0.6); font-size:13.5px; margin-top:12px; max-width:460px; line-height:1.7;">Parish-affiliated donors receive a monthly summary: how many children read, which branch led, who was honoured, and how funds are tracking toward the Trelawny year-end scholarship. No marketing. Data only.</p>
+      <p style="font-family:'DM Sans',sans-serif; font-size:11px; color:rgba(255,255,255,0.3); margin-top:14px; letter-spacing:0.03em;">Opt-in is separate from making a donation. You may opt in without donating.</p>
+    </div>
+    <div class="donor-form">
+      <input class="donor-input" type="text" placeholder="Your name">
+      <input class="donor-input" type="email" placeholder="Email address">
+      <select class="donor-input" style="cursor:pointer; appearance:none;">
+        <option value="" disabled selected>Parish connection (optional)</option>
+        <option>I live in Trelawny</option>
+        <option>I have family in Trelawny</option>
+        <option>Diaspora — Trelawny roots</option>
+        <option>No specific connection</option>
+      </select>
+      <button class="donor-submit">Receive Parish Updates</button>
+      <span class="donor-note">Updates sent monthly. Unsubscribe at any time. No third-party sharing.</span>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">Jamaica Literacy Foundation</div>
+      <p class="footer-tagline">An independent nonprofit partnering with Jamaica Library Service to transform reading into a pathway for recognition and opportunity.</p>
+      <div class="footer-meta">Jamaica · Est. 2026</div>
+    </div>
+    <div class="footer-col">
+      <span class="footer-col-head">Navigation</span>
+      <a href="ledger.html">Public Ledger</a>
+      <a href="parishes.html">Parishes</a>
+      <a href="impact.html">Impact</a>
+      <a href="transparency.html">Transparency</a>
+      <a href="safeguards.html">Safeguards</a>
+      <a href="eng-showcase.html">Technical Architecture</a>
+      <a href="history.html">History</a>
+      <a href="media.html">Media</a>
+    </div>
+    <div class="footer-col">
+      <span class="footer-col-head">Trelawny</span>
+      <a href="honourees.html">Monthly Honourees</a>
+      <a href="parishes.html">All Parishes</a>
+      <a href="donate.html">Donate</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Jamaica Literacy Foundation. All rights reserved.</span>
+    <span>Every dollar in. Every dollar out. Publicly recorded.</span>
+  </div>
+</footer>
+
+<script>
+function toggle(btn) {
+  btn.querySelector('.expand-icon').classList.toggle('open');
+  btn.nextElementSibling.classList.toggle('open');
+}
+</script>
+</body>
+</html>

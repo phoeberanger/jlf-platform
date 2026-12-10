@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parishes — Jamaica Literacy Foundation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&family=JetBrains+Mono:wght@400;500&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+
+/* ─── PAGE HEADER ─────────────────────────────────────────── */
+.page-header {
+  padding: 64px 64px 48px;
+  border-bottom: 1px solid var(--border);
+}
+.page-header-inner {
+  max-width: 1080px; margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px; align-items: end;
+}
+.page-header h1 {
+  font-size: 44px; line-height: 1.1; margin-top: 8px;
+}
+
+/* ─── MAP SECTION ─────────────────────────────────────────── */
+.map-section {
+  padding: 40px 64px 32px;
+  background: var(--cream);
+}
+.map-section-inner { max-width: 1080px; margin: 0 auto; }
+.map-shell {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 7;
+  background: var(--white);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.map-shell svg { width: 100%; height: 100%; display: block; }
+.map-tooltip {
+  position: absolute;
+  pointer-events: none;
+  background: var(--green);
+  color: white;
+  padding: 5px 11px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  transform: translate(-50%, -130%);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 80ms ease;
+  z-index: 10;
+}
+.map-tooltip.on { opacity: 1; }
+
+/* ─── PARISH GRID ─────────────────────────────────────────── */
+.parishes-section {
+  padding: 0 64px 64px;
+  background: var(--cream);
+}
+.parishes-section-inner { max-width: 1080px; margin: 0 auto; }
+
+.parishes-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0;
+  border: 1px solid var(--border);
+  background: var(--border);
+}
+.parish-card {
+  background: var(--white);
+  padding: 16px 16px 14px;
+  cursor: pointer;
+  text-decoration: none;
+  display: block;
+  transition: background 100ms;
+  margin: 1px;
+}
+.parish-card:hover,
+.parish-card.hovered { background: var(--cream); }
+.parish-card.active  { background: var(--green); }
+.parish-card.active .parish-card-name,
+.parish-card.active .parish-card-stat-val,
+.parish-card.active .parish-card-stat-label,
+.parish-card.active .parish-card-link { color: white; }
+.parish-card.active .parish-card-divider { background: rgba(255,255,255,0.2); }
+
+.parish-card-name {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11.5px; font-weight: 600;
+  color: var(--ink); line-height: 1.25;
+  margin-bottom: 10px;
+  transition: color 120ms;
+}
+.parish-card-divider {
+  height: 1px; background: var(--border);
+  margin-bottom: 10px;
+  transition: background 120ms;
+}
+.parish-card-stats { display: flex; gap: 10px; }
+.parish-card-stat-val {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px; font-weight: 500;
+  color: var(--ink); line-height: 1;
+  display: block; transition: color 120ms;
+}
+.parish-card-stat-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 8.5px; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--gray);
+  margin-top: 3px; display: block;
+  transition: color 120ms;
+}
+.parish-card.active .parish-card-stat-label { color: rgba(255,255,255,0.6); }
+.parish-card-link {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 9px; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--terra);
+  margin-top: 10px; display: block;
+  transition: color 120ms;
+}
+
+/* ─── MAP LOADING ─────────────────────────────────────────── */
+.map-loading {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--gray);
+}
+
+</style>
+</head>
+<body>
+
+<!-- ── NAV ───────────────────────────────────────────────────── -->
+<nav>
+  <div class="nav-left">
+    <a href="index.html" class="jlf-box">JLF</a>
+    <a href="index.html" class="nav-brand">Jamaica Literacy Foundation</a>
+  </div>
+  <ul class="nav-links">
+    <li><a href="ledger.html">Public Ledger</a></li>
+    <li><a href="parishes.html" class="active">Parishes</a></li>
+    <li><a href="impact.html">Impact</a></li>
+    <li><a href="transparency.html">Transparency</a></li>
+  </ul>
+  <a href="donate.html" class="nav-cta">Donate</a>
+</nav>
+
+<!-- ── PAGE HEADER ───────────────────────────────────────────── -->
+<div class="page-header">
+  <div class="page-header-inner">
+    <div>
+      <span class="label">Parishes</span>
+      <h1>Jamaica's 14 Parishes</h1>
+    </div>
+    <p class="prose">The programme operates across all fourteen parishes, partnering with Jamaica Library Service branches in each community. Select a parish to view branch locations, reading activity, and programme status.</p>
+  </div>
+</div>
+
+<!-- ── MAP ───────────────────────────────────────────────────── -->
+<div class="map-section">
+  <div class="map-section-inner">
+    <div class="map-shell" id="mapShell">
+      <div class="map-loading" id="mapLoading">Loading parish boundaries…</div>
+      <div class="map-tooltip" id="mapTooltip"></div>
+      <svg id="mapSvg"></svg>
+    </div>
+    <a href="honourees.html" class="link-arrow">VIEW PARISH HONOUREES →</a> <br/>
+    <a href="history.html" class="link-arrow">HISTORY OF OUR LIBRARIES →</a>
+  </div>
+</div>
+<!-- ── PARISH GRID ────────────────────────────────────────────── -->
+<div class="parishes-section">
+  <div class="parishes-section-inner">
+    <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:14px;">
+      <span class="label" style="margin-bottom:0;">All Parishes · Programme Status</span>
+      <span style="font-family:'DM Sans',sans-serif; font-size:11px; color:var(--gray);" id="grid-subtitle">Select a parish on the map or below</span>
+    </div>
+    <div class="parishes-grid" id="parishes-grid"></div>
+  </div>
+</div>
+
+<!-- ── FOOTER ─────────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">Jamaica Literacy Foundation</div>
+      <p class="footer-tagline">An independent nonprofit partnering with Jamaica Library Service to transform reading into a pathway for recognition and opportunity.</p>
+      <div class="footer-meta">Jamaica · Est. 2026</div>
+    </div>
+    <div class="footer-col">
+      <span class="footer-col-head">Navigation</span>
+      <a href="ledger.html">Public Ledger</a>
+      <a href="parishes.html">Parishes</a>
+      <a href="impact.html">Impact</a>
+      <a href="transparency.html">Transparency</a>
+      <a href="safeguards.html">Safeguards</a>
+      <a href="eng-showcase.html">Technical Architecture</a>
+      <a href="history.html">History</a>
+      <a href="media.html">Media</a>
+
+      </div>
+    </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Jamaica Literacy Foundation. All rights reserved.</span>
+    <span>Every dollar in. Every dollar out. Publicly recorded.</span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script>
+
+/* ── Parish data ─────────────────────────────────────────────── */
+const PARISHES = [
+  { name: 'Kingston',       readers: 312, libraries: 3, slug: 'kingston'       },
+  { name: 'St. Andrew',     readers: 287, libraries: 5, slug: 'st-andrew'      },
+  { name: 'St. Thomas',     readers: 164, libraries: 3, slug: 'st-thomas'      },
+  { name: 'Portland',       readers: 198, libraries: 4, slug: 'portland'        },
+  { name: 'St. Mary',       readers: 221, libraries: 4, slug: 'st-mary'        },
+  { name: 'St. Ann',        readers: 256, libraries: 5, slug: 'st-ann'         },
+  { name: 'Trelawny',       readers: 183, libraries: 3, slug: 'trelawny'       },
+  { name: 'St. James',      readers: 274, libraries: 4, slug: 'st-james'       },
+  { name: 'Hanover',        readers: 142, libraries: 3, slug: 'hanover'         },
+  { name: 'Westmoreland',   readers: 209, libraries: 4, slug: 'westmoreland'   },
+  { name: 'St. Elizabeth',  readers: 231, libraries: 5, slug: 'st-elizabeth'   },
+  { name: 'Manchester',     readers: 248, libraries: 4, slug: 'manchester'     },
+  { name: 'Clarendon',      readers: 267, libraries: 5, slug: 'clarendon'      },
+  { name: 'St. Catherine',  readers: 301, libraries: 6, slug: 'st-catherine'   },
+];
+
+/* ── Build parish grid ───────────────────────────────────────── */
+function buildGrid() {
+  const grid = document.getElementById('parishes-grid');
+  grid.innerHTML = PARISHES.map(p => `
+    <a class="parish-card" id="card-${p.slug}"
+       href="parish-${p.slug}.html"
+       onmouseenter="onCardHover('${p.slug}', true)"
+       onmouseleave="onCardHover('${p.slug}', false)"
+       onclick="onCardClick(event, '${p.slug}')">
+      <div class="parish-card-name">${p.name}</div>
+      <div class="parish-card-divider"></div>
+      <div class="parish-card-stats">
+        <div class="parish-card-stat">
+          <span class="parish-card-stat-val">${p.readers}</span>
+          <span class="parish-card-stat-label">Readers</span>
+        </div>
+        <div class="parish-card-stat">
+          <span class="parish-card-stat-val">${p.libraries}</span>
+          <span class="parish-card-stat-label">Libraries</span>
+        </div>
+      </div>
+      <span class="parish-card-link">View profile →</span>
+    </a>
+  `).join('');
+}
+
+/* ── Bidirectional linking ───────────────────────────────────── */
+let activeSlug = null;
+
+/* ── Name normalisation — geoBoundaries uses "Saint", cards use "St." ── */
+const GEO_NAME_MAP = {
+  'saint andrew':   'st-andrew',
+  'saint thomas':   'st-thomas',
+  'saint mary':     'st-mary',
+  'saint ann':      'st-ann',
+  'saint james':    'st-james',
+  'saint elizabeth':'st-elizabeth',
+  'saint catherine':'st-catherine',
+  'kingston':       'kingston',
+  'portland':       'portland',
+  'trelawny':       'trelawny',
+  'hanover':        'hanover',
+  'westmoreland':   'westmoreland',
+  'manchester':     'manchester',
+  'clarendon':      'clarendon',
+};
+
+function nameToSlug(name) {
+  const key = name.toLowerCase().replace(/\./g, '').trim();
+  if (GEO_NAME_MAP[key]) return GEO_NAME_MAP[key];
+  // fallback: handle "st. andrew" style too
+  const normalised = key.replace(/^st\.\s+/, 'st-').replace(/\s+/g, '-');
+  return normalised;
+}
+
+function slugToParish(slug) {
+  return PARISHES.find(p => p.slug === slug);
+}
+
+// Card → Map
+function onCardHover(slug, on) {
+  highlightMapParish(slug, on ? 'hover' : 'none');
+}
+
+function onCardClick(e, slug) {
+  e.preventDefault();
+  setActive(slug);
+  window.location.href = `parish-${slug}.html`;
+}
+
+// Map → Card
+function onMapHover(slug, on) {
+  const card = document.getElementById(`card-${slug}`);
+  if (!card) return;
+  if (slug !== activeSlug) card.classList.toggle('hovered', on);
+}
+
+function onMapClick(slug) {
+  setActive(slug === activeSlug ? null : slug);
+}
+
+function setActive(slug) {
+  // clear all
+  document.querySelectorAll('.parish-card').forEach(c => {
+    c.classList.remove('active', 'hovered');
+  });
+  activeSlug = slug;
+  if (slug) {
+    const card = document.getElementById(`card-${slug}`);
+    if (card) {
+      card.classList.add('active');
+      card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+    const p = slugToParish(slug);
+    document.getElementById('grid-subtitle').textContent =
+      p ? `${p.name} — ${p.readers} active readers across ${p.libraries} libraries` : 'Select a parish on the map or below';
+  } else {
+    document.getElementById('grid-subtitle').textContent = 'Select a parish on the map or below';
+  }
+  highlightMapParish(slug, 'selected');
+}
+
+/* ── Map rendering ───────────────────────────────────────────── */
+let mapParishes = null;
+
+function highlightMapParish(slug, mode) {
+  if (!mapParishes) return;
+  mapParishes.each(function(d) {
+    const pSlug = nameToSlug(featureName(d));
+    const el = d3.select(this);
+    if (mode === 'hover') {
+      el.classed('parish-hover', pSlug === slug);
+    } else if (mode === 'selected') {
+      el.classed('parish-selected', pSlug === slug);
+      if (pSlug !== slug) el.classed('parish-hover', false);
+    } else {
+      el.classed('parish-hover', false);
+    }
+  });
+}
+
+function featureName(f) {
+  return (
+    f.properties?.shapeName ||
+    f.properties?.shapeNAME ||
+    f.properties?.NAME_1 ||
+    f.properties?.name ||
+    'Unknown'
+  );
+}
+
+function render(geojson) {
+  const shell = document.getElementById('mapShell');
+  const svg   = d3.select('#mapSvg');
+  const tip   = document.getElementById('mapTooltip');
+
+  const width  = shell.clientWidth;
+  const height = shell.clientHeight;
+
+  svg.attr('viewBox', `0 0 ${width} ${height}`);
+
+  const projection = d3.geoMercator();
+  const path = d3.geoPath(projection);
+  projection.fitSize([width * 0.94, height * 0.88], geojson);
+
+  // Center
+  const b = path.bounds(geojson);
+  const cx = (b[0][0] + b[1][0]) / 2;
+  const cy = (b[0][1] + b[1][1]) / 2;
+  const [tx, ty] = projection.translate();
+  projection.translate([tx + (width / 2 - cx), ty + (height / 2 - cy)]);
+
+  svg.selectAll('*').remove();
+
+  // Subtle texture fill (parchment feel)
+  const defs = svg.append('defs');
+  defs.append('pattern')
+    .attr('id', 'grain')
+    .attr('width', 4).attr('height', 4)
+    .attr('patternUnits', 'userSpaceOnUse')
+    .append('rect')
+    .attr('width', 4).attr('height', 4)
+    .attr('fill', '#D6D0C7');
+
+  const g = svg.append('g');
+
+  mapParishes = g.selectAll('path')
+    .data(geojson.features)
+    .join('path')
+    .attr('class', 'map-parish')
+    .attr('d', path);
+
+  mapParishes
+    .on('mouseenter', function(event, d) {
+      const slug = nameToSlug(featureName(d));
+      if (slug !== activeSlug) d3.select(this).classed('parish-hover', true);
+      onMapHover(slug, true);
+      tip.textContent = featureName(d);
+      positionTip(event);
+      tip.classList.add('on');
+    })
+    .on('mousemove', function(event) {
+      positionTip(event);
+    })
+    .on('mouseleave', function(event, d) {
+      const slug = nameToSlug(featureName(d));
+      d3.select(this).classed('parish-hover', false);
+      onMapHover(slug, false);
+      tip.classList.remove('on');
+    })
+    .on('click', function(event, d) {
+      const slug = nameToSlug(featureName(d));
+      onMapClick(slug);
+      // Navigate to parish profile
+      window.location.href = `parish-${slug}.html`;
+    });
+
+  function positionTip(event) {
+    const rect = shell.getBoundingClientRect();
+    tip.style.left = `${event.clientX - rect.left}px`;
+    tip.style.top  = `${event.clientY - rect.top}px`;
+  }
+
+  document.getElementById('mapLoading').style.display = 'none';
+}
+
+async function initMap() {
+  const ZIP = 'https://www.geoboundaries.org/data/geoBoundaries-2_0_1/JAM/ADM1/geoBoundaries-2_0_1-JAM-ADM1-all.zip';
+  try {
+    const res  = await fetch(ZIP);
+    const buf  = await res.arrayBuffer();
+    const zip  = await JSZip.loadAsync(buf);
+    const key  = Object.keys(zip.files).find(n => n.toLowerCase().endsWith('.geojson'));
+    const text = await zip.files[key].async('string');
+    render(JSON.parse(text));
+  } catch(e) {
+    document.getElementById('mapLoading').textContent = 'Map unavailable — parish data still shown below.';
+    console.error(e);
+  }
+}
+
+buildGrid();
+initMap();
+</script>
+
+<style>
+/* Map parish path styles — needs to be after D3 renders */
+.map-parish {
+  fill: #C8C2B8;
+  stroke: #F2EDE4;
+  stroke-width: 1.5;
+  cursor: pointer;
+  transition: fill 120ms ease;
+}
+.map-parish.parish-hover {
+  fill: #4a7c5e;
+}
+.map-parish.parish-selected {
+  fill: #1D3A28;
+}
+</style>
+
+</body>
+</html>

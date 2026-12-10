@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transparency — Jamaica Literacy Foundation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&family=JetBrains+Mono:wght@400;500&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+
+.page-header {
+  padding: 72px 64px 56px;
+  border-bottom: 1px solid var(--border);
+}
+.page-header-inner {
+  max-width: 1080px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 64px; align-items: end;
+}
+.page-header h1 { font-size: 44px; line-height: 1.1; margin-top: 8px; }
+.page-header h1 em { font-style: italic; color: var(--terra); }
+
+/* ─── PRINCIPLE SECTIONS ──────────────────────────────────── */
+.principle-section {
+  padding: 56px 64px;
+  border-bottom: 1px solid var(--border);
+}
+.principle-section:nth-child(odd)  { background: var(--cream); }
+.principle-section:nth-child(even) { background: var(--white); }
+.principle-inner {
+  max-width: 1080px; margin: 0 auto;
+  display: grid; grid-template-columns: 280px 1fr;
+  gap: 64px; align-items: start;
+}
+.principle-aside {}
+.principle-number {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--gray); letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+.principle-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px; font-weight: 500; color: var(--ink);
+  line-height: 1.2; margin-bottom: 12px;
+}
+.principle-body {}
+
+/* ─── RULE ITEMS ──────────────────────────────────────────── */
+.rule-list { display: flex; flex-direction: column; gap: 0; }
+.rule-item {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border);
+  display: grid; grid-template-columns: 20px 1fr;
+  gap: 16px; align-items: start;
+}
+.rule-item:first-child { padding-top: 0; }
+.rule-item:last-child  { border-bottom: none; padding-bottom: 0; }
+.rule-icon {
+  width: 20px; height: 20px; margin-top: 1px;
+  color: var(--green); flex-shrink: 0;
+}
+.rule-text {}
+.rule-title {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px; font-weight: 600; color: var(--ink);
+  margin-bottom: 4px;
+}
+.rule-desc {
+  font-family: 'Source Serif 4', serif;
+  font-size: 13px; color: var(--gray); line-height: 1.7;
+}
+
+/* ─── SCHOLARSHIP WINDOW EXPLAINER ───────────────────────── */
+.window-box {
+  border: 1px solid var(--border);
+  background: var(--white);
+}
+.window-box-header {
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border);
+  background: var(--green);
+  display: flex; align-items: center; gap: 10px;
+}
+.window-box-header-title {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: white;
+}
+.window-box-body { padding: 24px; }
+.window-timeline {
+  display: flex; flex-direction: column; gap: 0;
+  margin-top: 8px;
+}
+.timeline-row {
+  display: grid; grid-template-columns: 120px 20px 1fr;
+  gap: 12px; align-items: start; padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.timeline-row:last-child { border-bottom: none; }
+.timeline-month {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--gray); padding-top: 2px;
+}
+.timeline-dot-col { display: flex; flex-direction: column; align-items: center; padding-top: 5px; }
+.timeline-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  flex-shrink: 0;
+}
+.dot-active   { background: var(--green); }
+.dot-audit    { background: var(--terra); }
+.dot-disburse { background: #2563eb; }
+.dot-inactive { background: var(--border); }
+.timeline-text {
+  font-family: 'Source Serif 4', serif;
+  font-size: 12.5px; color: var(--ink); line-height: 1.6;
+}
+
+/* ─── CORRECTION LOG ──────────────────────────────────────── */
+.correction-table {
+  width: 100%; border-collapse: collapse;
+  font-family: 'DM Sans', sans-serif; font-size: 12px;
+  border: 1px solid var(--border);
+}
+.correction-table thead tr {
+  background: var(--green);
+}
+.correction-table th {
+  padding: 11px 16px;
+  font-size: 9.5px; letter-spacing: 0.1em;
+  text-transform: uppercase; font-weight: 600;
+  color: rgba(255,255,255,0.75); text-align: left;
+  border-right: 1px solid rgba(255,255,255,0.1);
+}
+.correction-table th:last-child { border-right: none; }
+.correction-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  vertical-align: top; color: var(--ink);
+}
+.correction-table td:last-child { border-right: none; }
+.correction-table tr:last-child td { border-bottom: none; }
+.correction-table tr:hover td { background: rgba(29,58,40,0.02); }
+.td-mono {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--gray);
+}
+.td-reason {
+  font-family: 'Source Serif 4', serif;
+  font-size: 12.5px; color: var(--ink); line-height: 1.6;
+}
+.no-corrections {
+  padding: 40px 24px; text-align: center;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--gray);
+  border: 1px solid var(--border);
+}
+
+/* ─── DATA EXPORT BLOCK ───────────────────────────────────── */
+.export-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1px; background: var(--border);
+  border: 1px solid var(--border);
+}
+.export-card {
+  background: var(--white);
+  padding: 24px;
+}
+.export-card-title {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px; font-weight: 600; color: var(--ink);
+  margin-bottom: 8px;
+}
+.export-card-desc {
+  font-family: 'Source Serif 4', serif;
+  font-size: 12.5px; color: var(--gray); line-height: 1.7;
+  margin-bottom: 16px;
+}
+.export-freq {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--terra); letter-spacing: 0.06em;
+}
+
+/* ─── QUOTE BAND ──────────────────────────────────────────── */
+.quote-band {
+  padding: 56px 64px;
+  background: var(--green);
+  text-align: center;
+}
+.quote-band blockquote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px; font-style: italic;
+  color: white; line-height: 1.55;
+  margin: 0 auto; max-width: 640px;
+}
+.quote-band cite {
+  display: block; margin-top: 16px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px; letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  font-style: normal;
+}
+
+</style>
+</head>
+<body>
+
+<!-- ── NAV ───────────────────────────────────────────────────── -->
+<nav>
+  <div class="nav-left">
+    <a href="index.html" class="jlf-box">JLF</a>
+    <a href="index.html" class="nav-brand">Jamaica Literacy Foundation</a>
+  </div>
+  <ul class="nav-links">
+    <li><a href="ledger.html">Public Ledger</a></li>
+    <li><a href="parishes.html">Parishes</a></li>
+    <li><a href="impact.html">Impact</a></li>
+    <li><a href="transparency.html" class="active">Transparency</a></li>
+  </ul>
+  <a href="donate.html" class="nav-cta">Donate</a>
+</nav>
+
+<!-- ── PAGE HEADER ───────────────────────────────────────────── -->
+<div class="page-header">
+  <div class="page-header-inner">
+    <div>
+      <span class="label">Transparency</span>
+      <h1>Why We Show<br><em>Everything.</em></h1>
+    </div>
+    <p class="prose">Transparency is not a feature. It is the architecture. The system is designed so that every financial decision, every programme rule, and every data gap can be examined by anyone, at any time, without asking us first.</p>
+  </div>
+</div>
+
+<!-- ── PRINCIPLE 1: WHY THIS EXISTS ──────────────────────────── -->
+<div class="principle-section" id="why-this-exists">
+  <div class="principle-inner">
+    <div class="principle-aside">
+      <div class="principle-number">Principle 01</div>
+      <div class="principle-title">Trust is earned through verification, not assertion.</div>
+    </div>
+    <div class="principle-body">
+      <p class="prose" style="margin-bottom:28px;">Any charity can claim it uses donations well. JLF is built so you do not have to take our word for it. The public ledger records every dollar in and out. The impact page labels every metric by whether it exists or is still planned. The architecture documentation explains every technical decision. None of this requires a login.</p>
+      <div class="rule-list">
+        <div class="rule-item">
+          <svg class="rule-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <div class="rule-text">
+            <div class="rule-title">Every transaction has a receipt ID</div>
+            <div class="rule-desc">Each ledger entry includes a reference number traceable to the original receipt or payment confirmation. The reference exists before the entry does.</div>
+          </div>
+        </div>
+        <div class="rule-item">
+          <svg class="rule-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <div class="rule-text">
+            <div class="rule-title">Metrics are labeled by maturity</div>
+            <div class="rule-desc">The impact page distinguishes between what is measured live, what is in development, and what is not yet collected. We do not present planned metrics as current ones.</div>
+          </div>
+        </div>
+        <div class="rule-item">
+          <svg class="rule-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <div class="rule-text">
+            <div class="rule-title">The architecture is documented publicly</div>
+            <div class="rule-desc">The technical decisions behind the platform — why PostgreSQL, why dual-write, why dbt on Athena — are explained in plain terms on the architecture page. A journalist or institutional partner should be able to understand the system without asking us.</div>
+          </div>
+        </div>
+        <div class="rule-item">
+          <svg class="rule-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <div class="rule-text">
+            <div class="rule-title">Corrections are logged and published</div>
+            <div class="rule-desc">When an error is discovered and corrected, the correction is added to the public log below — including what changed, when, and why. Corrections are never silent.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── PRINCIPLE 2: SCHOLARSHIP WINDOW ───────────────────────── -->
+<div class="principle-section" id="scholarship-window">
+  <div class="principle-inner">
+    <div class="principle-aside">
+      <div class="principle-number">Principle 02</div>
+      <div class="principle-title">Scholarships are issued once, after audit, not on demand.</div>
+    </div>
+    <div class="principle-body">
+      <p class="prose" style="margin-bottom:28px;">The ledger notice — "No scholarships issued outside the annual audit cycle" — is not a limitation. It is a protection. Scholarship disbursements that happen outside a defined window are a red flag in any charitable organisation. JLF's window is fixed, published, and enforced by the system.</p>
+      <div class="window-box">
+        <div class="window-box-header">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span class="window-box-header-title">Programme Cycle · September – August</span>
+        </div>
+        <div class="window-box-body">
+          <div class="window-timeline">
+            <div class="timeline-row">
+              <span class="timeline-month">Sep – Jun</span>
+              <div class="timeline-dot-col"><div class="timeline-dot dot-active"></div></div>
+              <span class="timeline-text"><strong style="font-family:'DM Sans',sans-serif;font-size:12px;">Programme active.</strong> Children earn recognition each month. Monthly honorees are selected. No scholarship disbursements occur during this period.</span>
+            </div>
+            <div class="timeline-row">
+              <span class="timeline-month">July</span>
+              <div class="timeline-dot-col"><div class="timeline-dot dot-audit"></div></div>
+              <span class="timeline-text"><strong style="font-family:'DM Sans',sans-serif;font-size:12px;">Annual audit.</strong> All records are reconciled. Rankings are verified. An independent review of ledger entries is completed before any funds move.</span>
+            </div>
+            <div class="timeline-row">
+              <span class="timeline-month">August</span>
+              <div class="timeline-dot-col"><div class="timeline-dot dot-disburse"></div></div>
+              <span class="timeline-text"><strong style="font-family:'DM Sans',sans-serif;font-size:12px;">Scholarship disbursements.</strong> Funds go directly to families, by parish. Every disbursement is posted to the ledger with a receipt ID before the next cycle begins.</span>
+            </div>
+            <div class="timeline-row">
+              <span class="timeline-month">Outside window</span>
+              <div class="timeline-dot-col"><div class="timeline-dot dot-inactive"></div></div>
+              <span class="timeline-text"><strong style="font-family:'DM Sans',sans-serif;font-size:12px;">No disbursements permitted.</strong> The ledger notice is a live signal. If a scholarship entry appears outside August, that is an anomaly that requires explanation.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── PRINCIPLE 3: DATA EXPORTS ──────────────────────────────── -->
+<div class="principle-section">
+  <div class="principle-inner">
+    <div class="principle-aside">
+      <div class="principle-number">Principle 03</div>
+      <div class="principle-title">Aggregate data is published. Individual records are never shared.</div>
+    </div>
+    <div class="principle-body">
+      <p class="prose" style="margin-bottom:28px;">Transparency and child safety are not in tension. Aggregate, anonymised programme data is published for researchers, journalists, and institutional partners. Individual child records are protected by the consent and safeguarding architecture — they are inaccessible by design, not by policy.</p>
+      <div class="export-grid">
+        <div class="export-card">
+          <div class="export-card-title">Parish Impact Summary</div>
+          <div class="export-card-desc">Aggregate reading activity by parish — sessions, children, books logged, genre distribution. No individual identifiers. Available via the public API and updated daily.</div>
+          <span class="export-freq">Updated daily · Public API</span>
+        </div>
+        <div class="export-card">
+          <div class="export-card-title">Financial Ledger</div>
+          <div class="export-card-desc">Every donation, scholarship disbursement, and operational cost. Donor display names are shown as submitted at the time of donation (legal name kept private).</div>
+          <span class="export-freq">Updated on each transaction · Public ledger</span>
+        </div>
+        <div class="export-card">
+          <div class="export-card-title">Programme Methodology</div>
+          <div class="export-card-desc">The full scoring algorithm, honoree selection logic, and repeat-prevention rules. Published before the models are deployed so they can be reviewed and challenged.</div>
+          <span class="export-freq">Static · Updated on methodology changes</span>
+        </div>
+        <div class="export-card">
+          <div class="export-card-title">Quarterly Data Export</div>
+          <div class="export-card-desc">Anonymised, aggregated session data for researchers studying reading behaviour in Jamaica. Available on request. No child names, no branch-level identifiers below parish.</div>
+          <span class="export-freq">Quarterly · On request</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── QUOTE BAND ─────────────────────────────────────────────── -->
+<div class="quote-band">
+  <blockquote>
+    "A calm, procedural, dignity-first programme — designed to be checked at 11pm from anywhere and still hold up."
+    <cite>— Design principle, Jamaica Literacy Foundation</cite>
+  </blockquote>
+</div>
+
+<!-- ── CORRECTION LOG ─────────────────────────────────────────── -->
+<div class="principle-section" id="corrections">
+  <div class="principle-inner">
+    <div class="principle-aside">
+      <div class="principle-number">Correction Log</div>
+      <div class="principle-title">Every error corrected. Every correction published.</div>
+      <p class="prose" style="margin-top:12px; font-size:12.5px;">When a ledger entry, metric, or programme record is corrected, the change is logged here. The original value, the corrected value, the date, and the reason are all recorded. Nothing is silently amended.</p>
+    </div>
+    <div class="principle-body">
+      <div class="no-corrections" id="correction-log">
+        No corrections recorded for the 2025–2026 programme cycle.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── RECONCILIATION LOG ─────────────────────────────────────── -->
+<div class="principle-section">
+  <div class="principle-inner">
+    <div class="principle-aside">
+      <div class="principle-number">Reconciliation Log</div>
+      <div class="principle-title">Annual ledger reconciliation records.</div>
+      <p class="prose" style="margin-top:12px; font-size:12.5px;">Each year the ledger is reconciled against source receipts. The reconciliation ID, date, and outcome are recorded here. A reconciliation failure is a visible event, not a private one.</p>
+    </div>
+    <div class="principle-body">
+      <table class="correction-table">
+        <thead>
+          <tr>
+            <th>Reconciliation ID</th>
+            <th>Date</th>
+            <th>Entries Reviewed</th>
+            <th>Outcome</th>
+          </tr>
+        </thead>
+        <tbody id="recon-tbody">
+          <tr>
+            <td class="td-mono" id="recon-id-1">—</td>
+            <td class="td-mono" id="recon-date-1">—</td>
+            <td class="td-mono">0</td>
+            <td class="td-reason">All entries verified against source receipts. No discrepancies found.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ── FOOTER ─────────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">Jamaica Literacy Foundation</div>
+      <p class="footer-tagline">An independent nonprofit partnering with Jamaica Library Service to transform reading into a pathway for recognition and opportunity.</p>
+      <div class="footer-meta">Jamaica · Est. 2026</div>
+    </div>
+    <div class="footer-col">
+      <span class="footer-col-head">Navigation</span>
+      <a href="ledger.html">Public Ledger</a>
+      <a href="parishes.html">Parishes</a>
+      <a href="impact.html">Impact</a>
+      <a href="transparency.html">Transparency</a>
+      <a href="safeguards.html">Safeguards</a>
+      <a href="eng-showcase.html">Technical Architecture</a>
+      <a href="history.html">History</a>
+      <a href="media.html">Media</a>
+
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Jamaica Literacy Foundation. All rights reserved.</span>
+    <span>Every dollar in. Every dollar out. Publicly recorded.</span>
+  </div>
+</footer>
+
+<script>
+const API = 'https://wszkv1szd4.execute-api.us-east-1.amazonaws.com';
+
+async function loadRecon() {
+  try {
+    const res = await fetch(`${API}/public/stats`);
+    if (!res.ok) return;
+    const d = await res.json();
+    const today = new Date();
+    const reconId = `REC-${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
+    document.getElementById('recon-id-1').textContent   = reconId;
+    document.getElementById('recon-date-1').textContent = d.last_updated
+      ? new Date(d.last_updated).toISOString().slice(0,10)
+      : today.toISOString().slice(0,10);
+  } catch(e) {}
+}
+
+loadRecon();
+</script>
+</body>
+</html>

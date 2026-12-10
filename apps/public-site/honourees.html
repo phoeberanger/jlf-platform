@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monthly Honorees — Jamaica Literacy Foundation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&family=Source+Serif 4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&family=JetBrains+Mono:wght@400;500&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+
+/* ─── PAGE HEADER ─────────────────────────────────────────── */
+.hon-header {
+  padding: 72px 64px 56px; border-bottom: 1px solid var(--border);
+  background: var(--cream);
+}
+.hon-header-inner {
+  max-width: 1080px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: end;
+}
+.hon-header h1 { font-size: 40px; line-height: 1.15; margin: 8px 0 0; }
+
+/* ─── FILTER BAR ──────────────────────────────────────────── */
+.filter-bar {
+  padding: 24px 64px; border-bottom: 1px solid var(--border);
+  background: var(--white);
+}
+.filter-bar-inner {
+  max-width: 1080px; margin: 0 auto;
+  display: flex; align-items: center; gap: 12px;
+}
+.filter-label {
+  font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray);
+  margin-right: 4px; flex-shrink: 0;
+}
+.filter-select {
+  border: 1px solid var(--border); padding: 8px 32px 8px 12px;
+  font-family: 'DM Sans', sans-serif; font-size: 12px; color: var(--ink);
+  background: var(--white); appearance: none; cursor: pointer; outline: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%238A8478' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 10px center;
+  transition: border-color 150ms;
+}
+.filter-select:focus { border-color: var(--green); }
+
+/* ─── RESULTS AREA ────────────────────────────────────────── */
+.results-wrap {
+  max-width: 1080px; margin: 0 auto; padding: 48px 64px 80px;
+}
+
+/* empty state */
+.empty-state {
+  padding: 80px 0; text-align: center;
+}
+.empty-state-title {
+  font-family: 'Cormorant Garamond', serif; font-size: 22px;
+  font-weight: 500; color: var(--ink); margin-bottom: 10px;
+}
+.empty-state-sub {
+  font-family: 'Source Serif 4', serif; font-size: 13px;
+  color: var(--gray); line-height: 1.7; max-width: 440px; margin: 0 auto;
+}
+
+/* honoree grid */
+.honorees-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1px; background: var(--border); border: 1px solid var(--border);
+}
+.honoree-card {
+  background: var(--white); padding: 24px;
+}
+.honoree-card-parish {
+  font-family: 'DM Sans', sans-serif; font-size: 9.5px; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray);
+  margin-bottom: 4px; display: flex; align-items: center; gap: 7px;
+}
+.parish-dot {
+  width: 5px; height: 5px; background: var(--green); flex-shrink: 0;
+}
+.honoree-card-bracket {
+  font-family: 'DM Sans', sans-serif; font-size: 9px;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--terra); margin-bottom: 10px;
+}
+.honoree-card-name {
+  font-family: 'Cormorant Garamond', serif; font-size: 22px;
+  font-weight: 500; color: var(--ink); line-height: 1.2; margin-bottom: 6px;
+}
+.honoree-card-meta {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px;
+  color: var(--gray); display: flex; gap: 10px; align-items: center;
+}
+.honoree-card-score { color: var(--terra); }
+.honoree-card-divider {
+  color: var(--border);
+}
+
+/* ─── HOW IT WORKS ────────────────────────────────────────── */
+.how-section {
+  border-top: 1px solid var(--border); background: var(--cream);
+  padding: 56px 64px;
+}
+.how-inner {
+  max-width: 1080px; margin: 0 auto;
+  display: grid; grid-template-columns: 280px 1fr; gap: 64px;
+}
+.how-quote {
+  font-family: 'Cormorant Garamond', serif; font-size: 18px;
+  font-style: italic; color: var(--ink); line-height: 1.55;
+  margin-bottom: 16px;
+}
+.how-desc {
+  font-family: 'Source Serif 4', serif; font-size: 13px;
+  color: var(--gray); line-height: 1.7;
+}
+.steps-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;
+}
+.step { border-top: 2px solid var(--terra); padding-top: 16px; }
+.step-num {
+  font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray);
+  margin-bottom: 10px;
+}
+.step-title {
+  font-family: 'Cormorant Garamond', serif; font-size: 20px;
+  font-weight: 500; color: var(--ink); line-height: 1.2; margin-bottom: 10px;
+}
+.step-body {
+  font-family: 'Source Serif 4', serif; font-size: 12.5px;
+  color: var(--gray); line-height: 1.65;
+}
+
+/* ─── PRIVACY NOTE ────────────────────────────────────────── */
+.privacy-bar {
+  border-top: 1px solid var(--border); background: var(--white);
+  padding: 20px 64px;
+}
+.privacy-bar-inner {
+  max-width: 1080px; margin: 0 auto;
+  font-family: 'Source Serif 4', serif; font-size: 12px;
+  color: var(--gray); line-height: 1.65; font-style: italic;
+}
+.privacy-bar-inner a { color: var(--green); text-decoration: none; }
+.privacy-bar-inner a:hover { text-decoration: underline; }
+
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-left">
+    <a href="index.html" class="jlf-box">JLF</a>
+    <a href="index.html" class="nav-brand">Jamaica Literacy Foundation</a>
+  </div>
+  <ul class="nav-links">
+    <li><a href="ledger.html">Public Ledger</a></li>
+    <li><a href="parishes.html">Parishes</a></li>
+    <li><a href="impact.html">Impact</a></li>
+    <li><a href="transparency.html">Transparency</a></li>
+  </ul>
+  <a href="donate.html" class="nav-cta">Donate</a>
+</nav>
+
+<!-- ── HEADER ─────────────────────────────────────────────────── -->
+<div class="hon-header">
+  <div class="hon-header-inner">
+    <div>
+      <span class="label">Monthly Honourees</span>
+      <h1>Readers recognised<br>by Jamaica Library<br>Service.</h1>
+    </div>
+    <p class="prose">Each month, the most consistent readers from each parish earn a conversation with JLS leadership. Recognition is earned, not given — ranked by consistency, volume, diversity, and completeness of reading logs.</p>
+  </div>
+</div>
+
+<!-- ── FILTERS ────────────────────────────────────────────────── -->
+<div class="filter-bar">
+  <div class="filter-bar-inner">
+    <span class="filter-label">Filter by:</span>
+    <select class="filter-select" id="filter-parish" onchange="renderResults()">
+      <option value="">All Parishes</option>
+      <option>Kingston</option>
+      <option>St. Andrew</option>
+      <option>St. Thomas</option>
+      <option>Portland</option>
+      <option>St. Mary</option>
+      <option>St. Ann</option>
+      <option>Trelawny</option>
+      <option>St. James</option>
+      <option>Hanover</option>
+      <option>Westmoreland</option>
+      <option>St. Elizabeth</option>
+      <option>Manchester</option>
+      <option>Clarendon</option>
+      <option>St. Catherine</option>
+    </select>
+    <select class="filter-select" id="filter-bracket" onchange="renderResults()">
+      <option value="">All Age Groups</option>
+      <option value="primary">Primary (under 12)</option>
+      <option value="secondary">Secondary (12 and over)</option>
+    </select>
+    <select class="filter-select" id="filter-period" onchange="renderResults()">
+      <option value="2026-03">March 2026</option>
+      <option value="2026-02">February 2026</option>
+      <option value="2026-01">January 2026</option>
+      <option value="2025-12">December 2025</option>
+      <option value="2025-11">November 2025</option>
+      <option value="2025-10">October 2025</option>
+      <option value="2025-09">September 2025</option>
+    </select>
+  </div>
+</div>
+
+<!-- ── RESULTS ────────────────────────────────────────────────── -->
+<div class="results-wrap" id="results-wrap">
+  <!-- populated by JS -->
+</div>
+
+<!-- ── HOW IT WORKS ───────────────────────────────────────────── -->
+<div class="how-section">
+  <div class="how-inner">
+    <div>
+      <span class="label">How it works</span>
+      <p class="how-quote">"Recognising young readers, funding scholarships, and strengthening the libraries that serve their communities."</p>
+      <p class="how-desc">The Jamaica Literacy Foundation operates a measurable system that recognises reading, supports young learners, and strengthens the libraries that serve their communities.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step">
+        <div class="step-num">Step 01</div>
+        <div class="step-title">Children read consistently.</div>
+        <div class="step-body">Librarians log each child's activity — books, visits, time spent. The system tracks consistency, not just volume. A child who visits twice a week for months outranks one who reads twenty books in a single week.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">Step 02</div>
+        <div class="step-title">Top readers are recognised.</div>
+        <div class="step-body">Each month, the most consistent readers from each parish are identified through a weighted formula: 40% consistency, 30% volume, 20% genre diversity, 10% completeness. These children earn conversations with Jamaica Library Service leadership.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">Step 03</div>
+        <div class="step-title">Scholarships and libraries benefit.</div>
+        <div class="step-body">At year's end, top readers receive scholarships funded by donors with parish ties. The money goes directly to families. Every transaction is recorded on the public ledger. Additional funding helps participating libraries improve their spaces and remain vibrant hubs of learning.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── PRIVACY NOTE ───────────────────────────────────────────── -->
+<div class="privacy-bar">
+  <div class="privacy-bar-inner">
+    Honourees are displayed as first initial, last name, and parish only — for example, <em>A. Thompson · St. Ann</em>. Full names and contact details are never published. Photo consent is obtained separately before any image is displayed. See <a href="safeguards.html">Safeguards</a> for the full data protection policy.
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">Jamaica Literacy Foundation</div>
+      <p class="footer-tagline">An independent nonprofit partnering with Jamaica Library Service to transform reading into a pathway for recognition and opportunity.</p>
+      <div class="footer-meta">Jamaica · Est. 2026</div>
+    </div>
+    <div class="footer-col">
+      <span class="footer-col-head">Navigation</span>
+      <a href="ledger.html">Public Ledger</a>
+      <a href="parishes.html">Parishes</a>
+      <a href="impact.html">Impact</a>
+      <a href="transparency.html">Transparency</a>
+      <a href="safeguards.html">Safeguards</a>
+      <a href="eng-showcase.html">Technical Architecture</a>
+      <a href="history.html">History</a>
+      <a href="media.html">Media</a>
+
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Jamaica Literacy Foundation. All rights reserved.</span>
+    <span>Every dollar in. Every dollar out. Publicly recorded.</span>
+  </div>
+</footer>
+
+<script>
+// When the API is live, replace HONOREE_DATA with a fetch to /public/honorees
+// Expected shape: { "2026-03": [ { display, parish, bracket, score, period }, ... ] }
+const HONOREE_DATA = {};
+
+function renderResults() {
+  const parish  = document.getElementById('filter-parish').value;
+  const bracket = document.getElementById('filter-bracket').value;
+  const period  = document.getElementById('filter-period').value;
+  const wrap    = document.getElementById('results-wrap');
+
+  const all = HONOREE_DATA[period] || [];
+  const filtered = all.filter(h => {
+    if (parish  && h.parish  !== parish)  return false;
+    if (bracket && h.bracket !== bracket) return false;
+    return true;
+  });
+
+  if (filtered.length === 0) {
+    wrap.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-state-title">No honourees recorded yet.</div>
+        <div class="empty-state-sub">The first monthly honourees will appear here after the programme launches and the first selection cycle completes.</div>
+      </div>`;
+    return;
+  }
+
+  const cards = filtered.map(h => `
+    <div class="honoree-card">
+      <div class="honoree-card-parish"><span class="parish-dot"></span>${h.parish}</div>
+      <div class="honoree-card-bracket">${h.bracket === 'primary' ? 'Primary · Under 12' : 'Secondary · 12 and over'}</div>
+      <div class="honoree-card-name">${h.display}</div>
+      <div class="honoree-card-meta">
+        <span class="honoree-card-score">${h.score} pts</span>
+        <span class="honoree-card-divider">·</span>
+        <span>${formatPeriod(h.period)}</span>
+      </div>
+    </div>`).join('');
+
+  wrap.innerHTML = `<div class="honorees-grid">${cards}</div>`;
+}
+
+function formatPeriod(key) {
+  if (!key) return '';
+  const [y, m] = key.split('-');
+  const months = ['','January','February','March','April','May','June','July','August','September','October','November','December'];
+  return `${months[parseInt(m)]} ${y}`;
+}
+
+renderResults();
+</script>
+
+</body>
+</html>

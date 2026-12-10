@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Engineering — Jamaica Literacy Foundation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&family=JetBrains+Mono:wght@400;500&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream:  #F2EDE4;
+    --green:  #1D3A28;
+    --terra:  #B5583C;
+    --gray:   #8A8478;
+    --ink:    #1C1C1A;
+    --border: #DDD8D0;
+    --white:  #FFFFFF;
+  }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Source Serif 4', serif;
+    font-size: 13.5px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── NAV ─────────────────────────────────────────── */
+  nav {
+    height: 56px;
+    background: var(--green);
+    padding: 0 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-left { display: flex; align-items: center; gap: 10px; }
+ /* .jlf-box {
+    width: 28px;
+  height: 28px;
+  border: 1.5px solid rgba(255,255,255,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Libre Baskerville', serif;
+  font-size: 13px;
+  color: rgba(255,255,255,0.75);
+  flex-shrink: 0;
+  text-decoration: none;
+
+  } */
+  .nav-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400; font-size: 18px; color: white;
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex; gap: 32px; list-style: none;
+  }
+  .nav-links a {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px; color: rgba(255,255,255,0.65);
+    text-decoration: none;
+  }
+  .nav-links a.active { color: white; }
+  .nav-cta {
+    background: var(--terra); color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 9px 20px; border: none; cursor: pointer;
+    text-decoration: none;
+  }
+
+  /* ─── LAYOUT ──────────────────────────────────────── */
+  .container { max-width: 1080px; margin: 0 auto; }
+  .section { padding: 88px 64px; }
+  .section-alt { background: var(--white); }
+  .section-dark { background: var(--green); }
+
+  /* ─── LABELS ─────────────────────────────────────── */
+  .label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--gray);
+    margin-bottom: 14px; display: block;
+  }
+  .label-terra { color: var(--terra); }
+
+  /* ─── TERRA RULE ─────────────────────────────────── */
+  .terra-rule {
+    width: 36px; height: 2px;
+    background: var(--terra);
+    margin: 20px 0; border: none; display: block;
+  }
+
+  /* ─── HEADINGS ───────────────────────────────────── */
+  h1, h2, h3, h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500; color: var(--ink);
+  }
+  h1 { font-size: 54px; line-height: 1.1; }
+  h2 { font-size: 38px; line-height: 1.2; }
+  h3 { font-size: 22px; }
+  h4 { font-size: 18px; }
+
+  /* ─── HERO (TWO-COLUMN) ──────────────────────────── */
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: start;
+    padding-top: 24px;
+  }
+  .hero-prose {
+    font-family: 'Source Serif 4', serif;
+    font-size: 14px; line-height: 1.75;
+    color: var(--gray);
+  }
+  .hero-prose p + p { margin-top: 16px; }
+
+  /* ─── PIPELINE DIAGRAM ───────────────────────────── */
+  .pipeline-wrap {
+    background: var(--white);
+    border: 1px solid var(--border);
+    padding: 40px 48px;
+    margin-top: 48px;
+    overflow-x: auto;
+  }
+  .pipeline {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    min-width: 860px;
+  }
+  .pipe-stage {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .pipe-header {
+    background: var(--green);
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 9px; letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 8px 16px;
+    text-align: center;
+  }
+  .pipe-body {
+    border: 1px solid var(--border);
+    border-top: none;
+    padding: 20px 16px;
+    flex: 1;
+  }
+  .pipe-stage + .pipe-stage { margin-left: -1px; }
+  .pipe-item {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px; color: var(--ink);
+    line-height: 1.6;
+    padding: 3px 0;
+  }
+  .pipe-item-dim { color: var(--gray); }
+  .pipe-arrow {
+    display: flex;
+    align-items: center;
+    padding: 0 8px;
+    padding-top: 38px;
+    color: var(--terra);
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .pipe-sub {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 9px; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--gray);
+    margin-top: 12px; padding: 0 16px;
+    display: block;
+  }
+  .pipe-tag {
+    display: inline-block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 9px; letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    margin-top: 8px;
+  }
+  .pipe-tag-terra { background: rgba(181,88,60,0.1); color: var(--terra); }
+  .pipe-tag-green { background: rgba(29,58,40,0.08); color: var(--green); }
+
+  /* ─── STEP COLUMNS ───────────────────────────────── */
+  .step-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 0;
+    padding-top: 40px;
+  }
+  .step-col { padding: 0 32px 0 0; }
+  .step-col:last-child { padding-right: 0; }
+  .step-col + .step-col { padding-left: 0; }
+  .step-rule {
+    width: 100%; height: 2px;
+    background: var(--terra);
+    border: none; display: block;
+    margin-bottom: 0;
+  }
+  .step-num {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px; letter-spacing: 0.1em;
+    color: var(--terra); display: block;
+    margin-top: 12px; margin-bottom: 8px;
+  }
+  .step-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500; font-size: 20px;
+    color: var(--ink); margin-bottom: 12px;
+    line-height: 1.3;
+  }
+  .step-body {
+    font-family: 'Source Serif 4', serif;
+    font-size: 13.5px; color: var(--gray);
+    line-height: 1.7;
+  }
+  .step-intro {
+    font-family: 'Source Serif 4', serif;
+    font-size: 14px; color: var(--gray);
+    line-height: 1.75; font-style: italic;
+    padding-right: 24px;
+  }
+
+  /* ─── DBT MODEL GRID ─────────────────────────────── */
+  .dbt-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 40px;
+  }
+  .dbt-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    padding: 24px 28px;
+    margin: -1px 0 0 -1px;
+  }
+  .dbt-card-head {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500; font-size: 17px;
+    color: var(--ink); margin-bottom: 4px;
+  }
+  .dbt-role-badge {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--gray);
+    margin-bottom: 14px; display: block;
+  }
+  .dbt-model {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: var(--ink);
+    padding: 4px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center;
+    justify-content: space-between;
+    line-height: 1.5;
+  }
+  .dbt-model:last-child { border-bottom: none; }
+  .dbt-model-pending { color: var(--gray); }
+  .dbt-status-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-left: 8px;
+  }
+  .dot-green { background: #2C7A4B; }
+  .dot-gray  { background: var(--border); }
+  .dbt-note {
+    font-family: 'Source Serif 4', serif;
+    font-size: 12px; color: var(--gray);
+    font-style: italic; margin-top: 12px;
+    line-height: 1.6;
+  }
+
+  /* ─── TABLE ──────────────────────────────────────── */
+  table { width: 100%; border-collapse: collapse; margin-top: 32px; }
+  thead th {
+    background: var(--green); color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px; letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 10px 16px; text-align: left;
+  }
+  tbody td {
+    background: white; padding: 13px 16px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13.5px; vertical-align: top;
+    line-height: 1.6;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  td.mono {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+  }
+  .tag-req {
+    background: rgba(181,88,60,0.1); color: var(--terra);
+    font-family: 'DM Sans', sans-serif; font-size: 9px;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 3px 8px;
+  }
+  .tag-opt {
+    background: rgba(44,95,46,0.08); color: #2C5F2E;
+    font-family: 'DM Sans', sans-serif; font-size: 9px;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 3px 8px;
+  }
+
+  /* ─── INFO NOTICE ────────────────────────────────── */
+  .info-bar {
+    background: var(--cream); border: 1px solid var(--border);
+    padding: 12px 24px; display: flex;
+    justify-content: space-between; align-items: center;
+    margin-top: 32px;
+  }
+  .info-bar-left {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px; letter-spacing: 0.08em; color: var(--gray);
+  }
+  .info-bar-right {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px; letter-spacing: 0.06em; color: var(--terra);
+    cursor: pointer; white-space: nowrap; margin-left: 24px;
+  }
+
+  /* ─── EXPAND/COLLAPSE ────────────────────────────── */
+  .expand-trigger {
+    display: flex; justify-content: space-between;
+    align-items: center; width: 100%;
+    padding: 16px 0; background: none; border: none;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer; text-align: left;
+  }
+  .expand-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px; font-weight: 500;
+    color: var(--ink); letter-spacing: 0.02em;
+  }
+  .expand-icon {
+    transition: transform 0.2s; flex-shrink: 0;
+  }
+  .expand-icon.open { transform: rotate(180deg); }
+  .expand-body {
+    padding: 20px 0 28px;
+    border-bottom: 1px solid var(--border);
+    display: none;
+  }
+  .expand-body.open { display: block; }
+  .expand-body p {
+    font-family: 'Source Serif 4', serif;
+    font-size: 13.5px; color: var(--gray); line-height: 1.7;
+    margin-bottom: 12px;
+  }
+  .expand-body p:last-child { margin-bottom: 0; }
+  .code-block {
+    background: var(--ink); color: #A8C5A0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px; line-height: 1.7;
+    padding: 20px 24px; margin-top: 16px;
+    overflow-x: auto;
+  }
+  .code-comment { color: #5A6E58; }
+  .code-key { color: #B5583C; }
+  .code-val { color: #C9A96A; }
+  .code-fn { color: #7BAFD4; }
+
+  /* ─── METRICS ROW ────────────────────────────────── */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-top: 48px;
+    border: 1px solid var(--border);
+  }
+  .metric-cell {
+    padding: 32px 28px;
+    border-right: 1px solid var(--border);
+    background: var(--white);
+  }
+  .metric-cell:last-child { border-right: none; }
+  .metric-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px; font-weight: 500;
+    color: var(--ink); line-height: 1;
+    margin-bottom: 8px;
+  }
+  .metric-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--gray);
+  }
+  .metric-sub {
+    font-family: 'Source Serif 4', serif;
+    font-size: 12px; color: var(--gray);
+    font-style: italic; margin-top: 6px;
+    line-height: 1.5;
+  }
+
+  /* ─── EVIDENCE ROWS ──────────────────────────────── */
+  .evidence-row {
+    display: flex; align-items: flex-start;
+    gap: 16px; padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .ev-arrow {
+    color: var(--terra);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px; flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .ev-title {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px; font-weight: 500; color: var(--ink);
+    margin-bottom: 3px;
+  }
+  .ev-desc {
+    font-family: 'Source Serif 4', serif;
+    font-size: 13.5px; color: var(--gray); line-height: 1.55;
+  }
+
+  /* ─── API DOCS ───────────────────────────────────── */
+  .api-endpoint {
+    border: 1px solid var(--border);
+    margin-bottom: -1px;
+    background: var(--white);
+  }
+  .api-header {
+    display: flex; align-items: center;
+    gap: 14px; padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .api-method {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; font-weight: 500;
+    padding: 3px 9px; letter-spacing: 0.04em;
+  }
+  .method-get { background: rgba(44,122,75,0.1); color: #2C7A4B; }
+  .method-post { background: rgba(181,88,60,0.1); color: var(--terra); }
+  .api-path {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px; color: var(--ink);
+  }
+  .api-desc {
+    font-family: 'Source Serif 4', serif;
+    font-size: 13px; color: var(--gray);
+    margin-left: auto;
+  }
+  .api-body { padding: 16px 20px 20px; }
+  .api-param {
+    display: flex; gap: 16px; align-items: baseline;
+    padding: 6px 0; border-bottom: 1px solid var(--border);
+  }
+  .api-param:last-child { border-bottom: none; }
+  .param-name {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px; color: var(--ink);
+    min-width: 140px; flex-shrink: 0;
+  }
+  .param-type {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px; color: var(--gray);
+    min-width: 60px; flex-shrink: 0;
+  }
+  .param-desc {
+    font-family: 'Source Serif 4', serif;
+    font-size: 12.5px; color: var(--gray);
+  }
+
+  /* ─── DARK SECTION ───────────────────────────────── */
+  .section-dark h2,
+  .section-dark h3,
+  .section-dark h4 { color: white; }
+  .section-dark .label { color: rgba(255,255,255,0.4); }
+  .section-dark .label-terra { color: rgba(181,88,60,0.9); }
+  .section-dark .terra-rule { background: rgba(181,88,60,0.7); }
+  .section-dark .hero-prose { color: rgba(255,255,255,0.6); }
+  .dark-card {
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 28px;
+    margin-top: 32px;
+  }
+  .dark-code {
+    background: rgba(0,0,0,0.3); color: #A8C5A0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px; line-height: 1.7;
+    padding: 20px 24px; margin-top: 16px;
+    overflow-x: auto;
+  }
+
+  /* ─── FOOTER ─────────────────────────────────────── */
+  footer {
+    background: var(--green);
+    padding: 64px;
+  }
+  .footer-grid {
+    max-width: 1080px; margin: 0 auto;
+    display: grid; grid-template-columns: 35% 1fr 1fr;
+    gap: 48px;
+  }
+  .footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400; font-size: 22px; color: white;
+  }
+  .footer-tagline {
+    font-family: 'Source Serif 4', serif;
+    font-size: 13px; color: rgba(255,255,255,0.6);
+    line-height: 1.65; margin-top: 12px;
+  }
+  .footer-meta {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px; color: rgba(255,255,255,0.35);
+    letter-spacing: 0.08em; margin-top: 16px;
+  }
+  .footer-col-head {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px; color: rgba(255,255,255,0.35);
+    letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 16px; display: block;
+  }
+  .footer-col a {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px; color: rgba(255,255,255,0.6);
+    line-height: 2.2; text-decoration: none;
+  }
+  .footer-bottom {
+    max-width: 1080px; margin: 48px auto 0;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 24px;
+    display: flex; justify-content: space-between;
+  }
+  .footer-bottom span {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px; color: rgba(255,255,255,0.35);
+  }
+
+  /* ─── SECTION JUMP NAV ───────────────────────────── */
+  .page-nav {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 0 64px;
+    display: flex; gap: 0;
+    overflow-x: auto;
+    position: sticky; top: 56px; z-index: 90;
+  }
+  .page-nav a {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px; color: var(--gray);
+    text-decoration: none; padding: 14px 20px;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .page-nav a:hover,
+  .page-nav a.active {
+    color: var(--ink); border-bottom-color: var(--terra);
+  }
+
+  /* ─── GITHUB CARD ────────────────────────────────── */
+  .github-card {
+    background: var(--white); border: 1px solid var(--border);
+    padding: 32px 36px; display: flex;
+    align-items: flex-start; gap: 28px;
+    margin-top: 40px;
+  }
+  .github-icon {
+    width: 44px; height: 44px; flex-shrink: 0;
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--ink);
+  }
+  .github-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500; font-size: 20px; color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .github-desc {
+    font-family: 'Source Serif 4', serif;
+    font-size: 13.5px; color: var(--gray); line-height: 1.65;
+  }
+  .github-link {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px; letter-spacing: 0.06em;
+    color: var(--terra); text-decoration: none;
+    text-transform: uppercase; display: block; margin-top: 14px;
+  }
+
+  /* ─── RESPONSIVE ─────────────────────────────────── */
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    .section { padding: 56px 24px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+    .step-grid { grid-template-columns: 1fr 1fr; row-gap: 40px; }
+    .dbt-grid { grid-template-columns: 1fr 1fr; }
+    .metrics-grid { grid-template-columns: 1fr 1fr; }
+    footer { padding: 48px 24px; }
+    .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+    .page-nav { padding: 0 24px; }
+    .pipeline-wrap { padding: 24px; }
+    table { font-size: 12px; }
+    .github-card { flex-direction: column; gap: 16px; }
+  }
+
+  @media (max-width: 600px) {
+    h1 { font-size: 36px; }
+    h2 { font-size: 28px; }
+    .step-grid { grid-template-columns: 1fr; }
+    .dbt-grid { grid-template-columns: 1fr; }
+    .metrics-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- ── NAV ──────────────────────────────────────────── -->
+<nav>
+  <div class="nav-left">
+    <a href="index.html" class="jlf-box">JLF</a>
+    <a href="index.html" class="nav-brand">Jamaica Literacy Foundation</a>
+  </div>
+  <ul class="nav-links">
+    <li><a href="ledger.html">Public Ledger</a></li>
+    <li><a href="parishes.html">Parishes</a></li>
+    <li><a href="impact.html">Impact</a></li>
+    <li><a href="transparency.html" class="active">Transparency</a></li>
+  </ul>
+  <a href="donate.html" class="nav-cta">Donate</a>
+</nav>
+
+<!-- ── PAGE NAV ──────────────────────────────────────── -->
+<div class="page-nav">
+  <a href="#architecture" class="active">Architecture</a>
+  <a href="#pipeline">Pipeline</a>
+  <a href="#models">dbt Models</a>
+  <a href="#governance">Governance</a>
+  <a href="#access">Access Control</a>
+  <a href="#reliability">Reliability</a>
+  <a href="#observability">Observability</a>
+  <a href="#api">Public API</a>
+  <a href="#exports">Open Data</a>
+  <a href="#methodology">Methodology Repo</a>
+</div>
+
+<!-- ── HERO ──────────────────────────────────────────── -->
+<section class="section" id="architecture">
+  <div class="container">
+    <span class="label label-terra">Data Engineering · Platform Architecture</span>
+    <div class="hero-grid">
+      <div>
+        <h1>How the data behind JLF works</h1>
+        <h4> — Conceptualized, architected, and built by <a href="https://phoeberanger.com" target="_blank" style="color:#235f43;" rel="noopener" >Phoebe Ranger</a>. </h4>
+        <hr class="terra-rule">
+        <h4 style="font-family:'Cormorant Garamond',serif; font-weight:400; font-style:italic; color:var(--terra); font-size:20px; line-height:1.4; margin-top:0;">
+          Every reading session. Every ranking. Every scholarship selection. All of it is tracked, tested, and auditable.
+        </h4>
+      </div>
+      <div class="hero-prose">
+        <p>JLF's data platform is designed around a single obligation: that any number we report to a donor, a parent, or Jamaica Library Service leadership can be traced back to its source event—a child checking in at a library branch, a librarian logging a book title, a session closing.</p>
+        <p>This page documents the architecture that makes that traceability possible. It is written for donors who want to understand what they are trusting, for program leadership who depend on the rankings, and for engineers who will eventually maintain or extend the system.</p>
+        <p>Nothing here is obfuscated. The pipeline stages, transformation logic, testing regimen, access controls, and approval workflows are all described exactly as they are implemented.</p>
+      </div>
+    </div>
+
+    <!-- Metrics -->
+    <div class="metrics-grid">
+      <div class="metric-cell">
+        <div class="metric-val">100%</div>
+        <div class="metric-label">Pipeline success rate</div>
+        <div class="metric-sub">EC2 cron daily runs</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-val">29</div>
+        <div class="metric-label">dbt tests passing</div>
+        <div class="metric-sub">Uniqueness, non-null, referential integrity, accepted values</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-val">Dual</div>
+        <div class="metric-label">Write pattern</div>
+        <div class="metric-sub">Every event written to PostgreSQL and S3 Bronze simultaneously</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-val">6 AM</div>
+        <div class="metric-label">Daily pipeline run</div>
+        <div class="metric-sub">Jamaica time — reports ready before library branches open</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PIPELINE DIAGRAM ───────────────────────────────── -->
+<section class="section section-alt" id="pipeline">
+  <div class="container">
+    <span class="label">End-to-End Data Pipeline</span>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start;">
+      <div>
+        <h2>Ingestion to insight, fully automated</h2>
+        <hr class="terra-rule">
+        <p class="hero-prose" style="margin-top:0;">From the moment a librarian checks in a child to the moment a donor sees a parish impact figure, no human intervention is required. The pipeline runs end to end on a schedule, with tests at every layer that prevent corrupt or incomplete data from advancing downstream.</p>
+      </div>
+      <div class="hero-prose">
+        <p>The architecture separates operational data (PostgreSQL) from analytical data (S3 + Athena + dbt). This is a deliberate engineering choice: reporting queries never contend with live library transactions, and the analytical layer can be rebuilt from scratch at any time from immutable Bronze events.</p>
+        <p>Each stage has a defined contract. Data that fails a contract is flagged and held — it does not silently corrupt downstream reports.</p>
+      </div>
+    </div>
+
+    <div class="pipeline-wrap">
+      <div class="pipeline">
+
+        <!-- Stage 1: Ingestion -->
+        <div class="pipe-stage">
+          <div class="pipe-header">01 · Ingestion</div>
+          <div class="pipe-body">
+            <div class="pipe-item">PWA / Librarian Portal</div>
+            <div class="pipe-item pipe-item-dim">offline-capable PWA</div>
+            <div class="pipe-item">IndexedDB queue</div>
+            <div class="pipe-item pipe-item-dim">background sync</div>
+            <div class="pipe-item">Service Worker</div>
+            <div class="pipe-item pipe-item-dim">dedup on reconnect</div>
+          </div>
+          <span class="pipe-sub">Events queued locally<br>until connectivity</span>
+          <span class="pipe-tag pipe-tag-terra">Offline-first</span>
+        </div>
+
+        <div class="pipe-arrow">→</div>
+
+        <!-- Stage 2: API + Outbox -->
+        <div class="pipe-stage">
+          <div class="pipe-header">02 · API + Outbox</div>
+          <div class="pipe-body">
+            <div class="pipe-item">API Gateway (HTTP)</div>
+            <div class="pipe-item pipe-item-dim">JWT authorizer</div>
+            <div class="pipe-item">Lambda · jlf-api</div>
+            <div class="pipe-item pipe-item-dim">PostgreSQL + outbox row</div>
+            <div class="pipe-item">Relay Worker · 1 min</div>
+            <div class="pipe-item pipe-item-dim">FOR UPDATE SKIP LOCKED → SQS</div>
+          </div>
+          <span class="pipe-sub">Atomic write: business record<br>+ outbox in one transaction</span>
+          <span class="pipe-tag pipe-tag-green">ACID-safe</span>
+        </div>
+
+        <div class="pipe-arrow">→</div>
+
+        <!-- Stage 3: Bronze -->
+        <div class="pipe-stage">
+          <div class="pipe-header">03 · Bronze · Raw</div>
+          <div class="pipe-body">
+            <div class="pipe-item">S3 · jlf-data-bronze</div>
+            <div class="pipe-item pipe-item-dim">Object Lock (WORM)</div>
+            <div class="pipe-item">Partition projection</div>
+            <div class="pipe-item pipe-item-dim">year= / month= / day=</div>
+            <div class="pipe-item">PostgreSQL</div>
+            <div class="pipe-item pipe-item-dim">operational source</div>
+          </div>
+          <span class="pipe-sub">Bronze Writer Lambda consumes SQS.<br>Deterministic S3 key. Idempotent.</span>
+          <span class="pipe-tag pipe-tag-terra">Immutable</span>
+        </div>
+
+        <div class="pipe-arrow">→</div>
+
+        <!-- Stage 4: Silver -->
+        <div class="pipe-stage">
+          <div class="pipe-header">04 · Silver · Clean</div>
+          <div class="pipe-body">
+            <div class="pipe-item">dbt · staging models</div>
+            <div class="pipe-item pipe-item-dim">stg_checkout_events</div>
+            <div class="pipe-item pipe-item-dim">stg_checkouts</div>
+            <div class="pipe-item">dbt · mart models</div>
+            <div class="pipe-item pipe-item-dim">fact_sessions</div>
+            <div class="pipe-item pipe-item-dim">dim_books</div>
+          </div>
+          <span class="pipe-sub">Tested at every model.<br>29 tests passing.</span>
+          <span class="pipe-tag pipe-tag-green">29 tests</span>
+        </div>
+
+        <div class="pipe-arrow">→</div>
+
+        <!-- Stage 5: Gold -->
+        <div class="pipe-stage">
+          <div class="pipe-header">05 · Gold · Ranked</div>
+          <div class="pipe-body">
+            <div class="pipe-item">fct_monthly_scores</div>
+            <div class="pipe-item pipe-item-dim">weighted algorithm</div>
+            <div class="pipe-item">fct_monthly_rankings</div>
+            <div class="pipe-item pipe-item-dim">parish · age bracket</div>
+            <div class="pipe-item">rpt_branch_daily</div>
+            <div class="pipe-item pipe-item-dim">program leadership</div>
+          </div>
+          <span class="pipe-sub">Human approval gate<br>before honoree write.</span>
+          <span class="pipe-tag pipe-tag-terra">Approval gated</span>
+        </div>
+
+        <div class="pipe-arrow">→</div>
+
+        <!-- Stage 6: Serving -->
+        <div class="pipe-stage">
+          <div class="pipe-header">06 · Serving</div>
+          <div class="pipe-body">
+            <div class="pipe-item">Metabase</div>
+            <div class="pipe-item pipe-item-dim">branch dashboards</div>
+            <div class="pipe-item">Public Site API</div>
+            <div class="pipe-item pipe-item-dim">impact stats · donor wall</div>
+            <div class="pipe-item">Guardian View</div>
+            <div class="pipe-item pipe-item-dim">read-only history</div>
+          </div>
+          <span class="pipe-sub">Read-only. No writes<br>from serving layer.</span>
+          <span class="pipe-tag pipe-tag-green">Read-only</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-bar" style="margin-top:24px;">
+      <div class="info-bar-left">ⓘ &nbsp; THE BRONZE LAYER CAN NEVER BE MODIFIED OR DELETED AFTER WRITE — S3 OBJECT LOCK ENFORCES THIS AT THE STORAGE LEVEL</div>
+      <div class="info-bar-right">WHY THIS MATTERS →</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── DBT MODELS ──────────────────────────────────────── -->
+<section class="section" id="models">
+  <div class="container">
+    <span class="label">Transformation Layer · dbt on Athena</span>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start;">
+      <div>
+        <h2>What dbt models exist and what they do</h2>
+        <hr class="terra-rule">
+      </div>
+      <p class="hero-prose" style="margin-top:8px;">dbt (data build tool) is the transformation layer between raw Bronze events and the rankings and reports that program leadership and donors see. Every model is a versioned SQL file. Every model is tested. No model advances to production if its tests fail.</p>
+    </div>
+
+    <div class="dbt-grid">
+      <!-- Staging -->
+      <div class="dbt-card">
+        <div class="dbt-card-head">Staging Layer</div>
+        <span class="dbt-role-badge">Raw → Clean · Rename · Type-cast</span>
+        <div class="dbt-model"><span>stg_checkout_events</span><span class="dbt-status-dot dot-green"></span></div>
+        <div class="dbt-model"><span>stg_checkouts</span><span class="dbt-status-dot dot-green"></span></div>
+        <p class="dbt-note">Normalizes raw Bronze events. Renames columns to consistent snake_case. Casts timestamps. Applies no business logic — staging models are a direct mirror of the source with clean contracts.</p>
+      </div>
+
+      <!-- Marts -->
+      <div class="dbt-card">
+        <div class="dbt-card-head">Mart Layer</div>
+        <span class="dbt-role-badge">Clean → Business logic applied</span>
+        <div class="dbt-model"><span>fact_sessions</span><span class="dbt-status-dot dot-green"></span></div>
+        <div class="dbt-model"><span>dim_books</span><span class="dbt-status-dot dot-green"></span></div>
+        <div class="dbt-model"><span>fact_session_books</span><span class="dbt-status-dot dot-green"></span></div>
+        <p class="dbt-note">One row per reading session with all session attributes resolved. dim_books is the book dimension — deduplicated titles with genre classification. fact_session_books is the bridge table linking sessions to books.</p>
+      </div>
+
+      <!-- Reporting -->
+      <div class="dbt-card">
+        <div class="dbt-card-head">Reporting Layer</div>
+        <span class="dbt-role-badge">Metabase · Leadership dashboards</span>
+        <div class="dbt-model"><span>rpt_branch_daily</span><span class="dbt-status-dot dot-green"></span></div>
+        <div class="dbt-model"><span>rpt_bronze_health_daily</span><span class="dbt-status-dot dot-green"></span></div>
+        <div class="dbt-model"><span>rpt_silver_health_daily</span><span class="dbt-status-dot dot-green"></span></div>
+        <p class="dbt-note">Branch daily activity for program leadership. Bronze and Silver health checks expose pipeline failures in Metabase before they affect downstream reports.</p>
+      </div>
+
+      <!-- Gold: Scores -->
+      <div class="dbt-card">
+        <div class="dbt-card-head">Gold · Scoring</div>
+        <span class="dbt-role-badge">Monthly program output · Live · jlf_gold · partitioned</span>
+        <div class="dbt-model"><span>fct_monthly_scores</span><span class="dbt-status-dot dot-green"></span></div>
+        <div class="dbt-model"><span>int_monthly_metrics</span><span class="dbt-status-dot dot-green"></span></div>
+        <p class="dbt-note">Applies the four-factor weighted scoring algorithm: consistency 40%, volume 30%, diversity 20%, completeness 10%. Intermediate model aggregates per-child metrics before score calculation. Deployed to jlf_gold schema, partitioned, returning data.</p>
+      </div>
+
+      <!-- Gold: Rankings -->
+      <div class="dbt-card">
+        <div class="dbt-card-head">Gold · Rankings</div>
+        <span class="dbt-role-badge">Parish · Age bracket · Live · jlf_gold</span>
+        <div class="dbt-model"><span>fct_monthly_rankings</span><span class="dbt-status-dot dot-green"></span></div>
+        <p class="dbt-note">ROW_NUMBER() OVER (PARTITION BY parish, age_bracket ORDER BY total_score DESC). Rank 1 per partition = monthly honouree candidate. Repeat-selection prevention logic prevents any child from dominating the programme. Step Functions reads this model as the basis for the approval workflow.</p>
+      </div>
+
+      <!-- Tests -->
+      <div class="dbt-card">
+        <div class="dbt-card-head">Test Coverage</div>
+        <span class="dbt-role-badge">29 tests · 100% passing</span>
+        <div class="dbt-model"><span>unique</span><span class="dbt-status-dot dot-green"></span></div>
+        <div class="dbt-model"><span>not_null</span><span class="dbt-status-dot dot-green"></span></div>
+        <div class="dbt-model"><span>relationships</span><span class="dbt-status-dot dot-green"></span></div>
+        <div class="dbt-model"><span>accepted_values</span><span class="dbt-status-dot dot-green"></span></div>
+        <p class="dbt-note">If any test fails, the pipeline run aborts. Reports and dashboards do not update. Leadership is notified before they see stale data — they never see silently wrong data.</p>
+      </div>
+    </div>
+
+    <!-- dbt scoring SQL block -->
+    <div style="margin-top:40px;">
+      <span class="label">Scoring Algorithm · Exact SQL Implementation</span>
+      <div class="code-block">
+<span class="code-comment">-- fct_monthly_scores.sql</span>
+<span class="code-comment">-- Four-factor weighted score. All factors capped at 1.0 before weight applied.</span>
+
+SELECT
+    child_id,
+    parish,
+    age_bracket,
+    month,
+
+    <span class="code-comment">-- Factor 1: Consistency (40%) — regular library visits reward discipline</span>
+    <span class="code-fn">LEAST</span>(visit_days / <span class="code-val">16.0</span>, <span class="code-val">1.0</span>) * <span class="code-val">40</span> AS consistency_score,
+
+    <span class="code-comment">-- Factor 2: Volume (30%) — total books completed</span>
+    <span class="code-fn">LEAST</span>(books_completed / <span class="code-val">20.0</span>, <span class="code-val">1.0</span>) * <span class="code-val">30</span> AS volume_score,
+
+    <span class="code-comment">-- Factor 3: Diversity (20%) — range of genres explored</span>
+    <span class="code-fn">LEAST</span>(distinct_genres / <span class="code-val">5.0</span>, <span class="code-val">1.0</span>) * <span class="code-val">20</span> AS diversity_score,
+
+    <span class="code-comment">-- Factor 4: Completeness (10%) — proper session checkout with book logged</span>
+    (<span class="code-val">1.0</span> - empty_sessions / <span class="code-fn">NULLIF</span>(total_sessions, <span class="code-val">0</span>)) * <span class="code-val">10</span> AS completeness_score,
+
+    <span class="code-comment">-- Total</span>
+    consistency_score + volume_score + diversity_score + completeness_score AS total_score
+
+FROM {{ ref('int_monthly_metrics') }}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── GOVERNANCE ──────────────────────────────────────── -->
+<section class="section section-alt" id="governance">
+  <div class="container">
+    <span class="label label-terra">Monthly Workflow · Orchestration & Human Approval</span>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; margin-bottom:40px;">
+      <div>
+        <h2>No honoree is selected without a human approving it</h2>
+        <hr class="terra-rule">
+      </div>
+      <p class="hero-prose" style="margin-top:8px;">Automation handles data quality. Humans make the final call. The Step Functions state machine can pause for days waiting for an approval signal — it does not time out, and it does not proceed without it. This is the engineering translation of the program's core principle: earned recognition requires human judgment, not just an algorithm.</p>
+    </div>
+
+    <!-- Step flow -->
+    <div class="step-grid">
+      <div class="step-col">
+        <p class="step-intro">The monthly workflow is triggered automatically on the 1st of each month by EventBridge. It runs through five stages, with a mandatory pause at the human approval gate before any data reaches the honorees table or guardian notifications.</p>
+      </div>
+      <div class="step-col">
+        <hr class="step-rule">
+        <span class="step-num">01</span>
+        <div class="step-heading">EventBridge triggers Step Functions</div>
+        <p class="step-body">On the 1st of each month, EventBridge fires a scheduled rule that starts the honoree selection state machine. This is fully automatic — no manual initiation required.</p>
+      </div>
+      <div class="step-col">
+        <hr class="step-rule">
+        <span class="step-num">02</span>
+        <div class="step-heading">dbt builds Gold layer models</div>
+        <p class="step-body">Step Functions invokes dbt to run fct_monthly_scores and fct_monthly_rankings for the closed month. All 29 tests must pass. If any test fails, the state machine aborts and escalates — no partial honoree lists are generated.</p>
+      </div>
+      <div class="step-col">
+        <hr class="step-rule">
+        <span class="step-num">03</span>
+        <div class="step-heading">Human approval gate</div>
+        <p class="step-body">The state machine enters a wait state using the Step Functions callback token pattern. It sends the candidate honoree list via SNS to program leadership and halts. It does not proceed until a signed approval token is returned — this can take hours or days.</p>
+      </div>
+    </div>
+
+    <!-- Expand: what happens on approval -->
+    <div style="margin-top:40px;">
+      <button class="expand-trigger" onclick="toggleExpand(this)">
+        <span class="expand-label">What happens when leadership approves</span>
+        <svg class="expand-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#8A8478" stroke-width="1.5"><path d="M4 6l4 4 4-4"/></svg>
+      </button>
+      <div class="expand-body">
+        <p>When leadership submits the approval token, Step Functions resumes execution immediately. The state machine:</p>
+        <p>1. Writes the approved children to the <code style="font-family:'JetBrains Mono',monospace; font-size:11.5px;">monthly_honorees</code> table in PostgreSQL with the approving user's identity recorded.</p>
+        <p>2. Triggers SES notifications to guardian email addresses registered for each honoree child — congratulations messages with program details.</p>
+        <p>3. Triggers a regeneration of the public honorees page on the public site.</p>
+        <p>4. Writes a completion event to the Bronze layer with the full approval audit trail including approver identity, timestamp, and any override notes.</p>
+        <p>None of these steps execute if the approval gate is not passed. There is no way to write to monthly_honorees outside of this workflow without direct database access, which requires AWS credentials.</p>
+      </div>
+
+      <button class="expand-trigger" onclick="toggleExpand(this)">
+        <span class="expand-label">Repeat-selection prevention logic</span>
+        <svg class="expand-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#8A8478" stroke-width="1.5"><path d="M4 6l4 4 4-4"/></svg>
+      </button>
+      <div class="expand-body">
+        <p>Before the candidate honoree list is sent for approval, the state machine checks each rank-1 candidate against the <code style="font-family:'JetBrains Mono',monospace; font-size:11.5px;">monthly_honorees</code> table for their recent selection history. A child who has been selected in the past three months is automatically skipped in favor of the rank-2 candidate in the same parish and age bracket.</p>
+        <p>This is enforced at the data layer — it is not a UI control or a policy document. The ranking model's SQL uses a window function over the honorees table to calculate selection recency. No amount of reading volume can override this constraint.</p>
+        <p>The logic exists to distribute recognition across the broadest possible group of consistent readers, not to reward only the highest-scoring few indefinitely.</p>
+      </div>
+
+      <button class="expand-trigger" onclick="toggleExpand(this)">
+        <span class="expand-label">What happens if the approval is rejected or overridden</span>
+        <svg class="expand-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#8A8478" stroke-width="1.5"><path d="M4 6l4 4 4-4"/></svg>
+      </button>
+      <div class="expand-body">
+        <p>Leadership may reject individual honoree selections or the full list. In either case, the state machine returns to a review state and presents the rank-2 candidates for the affected parishes. Rejections require a documented reason — the reason is written to the audit log in Bronze and is permanently retained.</p>
+        <p>Overrides — where leadership selects a child who is not the algorithm's rank-1 pick — are also permitted, but require explicit documentation. The override reason, the original algorithmic recommendation, and the final selection are all written to the Bronze layer. This is visible in the public methodology documentation.</p>
+        <p>JLF's position is that algorithmic rankings should inform human judgment, not replace it — especially when working with children in communities where context matters that no data model captures.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── IMMUTABLE STORAGE ───────────────────────────────── -->
+<section class="section section-dark" id="storage">
+  <div class="container">
+    <span class="label label-terra">Bronze Layer · Immutable Event Store</span>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start;">
+      <div>
+        <h2 style="color:white;">Once written, the record cannot be changed</h2>
+        <hr class="terra-rule">
+        <p class="hero-prose">S3 Object Lock in WORM (Write Once, Read Many) mode is configured on the jlf-data-bronze-dev bucket. This is enforced at the AWS storage level — not application-level policy. Even an administrator with full AWS credentials cannot delete or modify a Bronze object within its retention window.</p>
+      </div>
+      <div>
+        <p class="hero-prose" style="margin-top:8px;">The Bronze layer exists because operational databases are mutable. A bug in application code, a poorly written migration, or a data quality error in PostgreSQL can corrupt historical records silently. Bronze is the insurance policy: a faithful copy of every event exactly as it was received, frozen in time.</p>
+        <p class="hero-prose" style="margin-top:16px;">If JLF ever needs to re-derive any historical ranking or session count — for an audit, a dispute, or a retrospective analysis — the Bronze layer provides the raw material to reconstruct every transformation from scratch.</p>
+      </div>
+    </div>
+
+    <div class="dark-code" style="margin-top:40px;">
+<span class="code-comment"># Bronze bucket: partition projection structure</span>
+<span class="code-comment"># Athena auto-discovers partitions — no MSCK REPAIR TABLE ever needed</span>
+
+s3://jlf-data-bronze-dev/
+  checkout_events/
+    year=2026/
+      month=02/
+        day=15/
+          event_librarian-id_timestamp.json     <span class="code-comment"># one file per event</span>
+
+  reading_sessions/
+    year=2026/month=02/day=15/
+      session_child-id_timestamp.json
+
+  monthly_honoree_approvals/
+    year=2026/month=02/
+      approval_approver-id_timestamp.json       <span class="code-comment"># full approval audit trail</span>
+
+<span class="code-comment"># Object Lock: COMPLIANCE mode, 90-day minimum retention</span>
+<span class="code-comment"># Events are additionally signed with verified librarian_id from JWT</span>
+    </div>
+
+    <div class="info-bar" style="background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.1); margin-top:32px;">
+      <div class="info-bar-left" style="color:rgba(255,255,255,0.45);">ⓘ &nbsp; DUAL-WRITE MEANS POSTGRESQL AND S3 BRONZE RECEIVE EVERY EVENT — NEITHER IS THE BACKUP OF THE OTHER. BOTH ARE PRIMARY.</div>
+      <div class="info-bar-right">ARCHITECTURE RATIONALE →</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ACCESS CONTROL ──────────────────────────────────── -->
+<section class="section" id="access">
+  <div class="container">
+    <span class="label">Role-Based Access Control</span>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; margin-bottom:40px;">
+      <div>
+        <h2>Every person sees exactly what their role requires</h2>
+        <hr class="terra-rule">
+      </div>
+      <p class="hero-prose" style="margin-top:8px;">Child safety requires that data access is constrained by default, not permissive by default. A librarian in Kingston cannot see records from a branch in Montego Bay. A donor can see aggregate impact data but never individual child records. Identity is verified cryptographically at the API Gateway level on every request — no session cookies, no shared credentials.</p>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Role</th>
+          <th>Identity Verification</th>
+          <th>Data Access</th>
+          <th>Can Write</th>
+          <th>Child PII</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Librarian</strong></td>
+          <td class="mono">Cognito JWT · branch-mapped</td>
+          <td>Their branch children only. Active sessions. Their reading logs.</td>
+          <td><span class="tag-req">Sessions · Logs</span></td>
+          <td><span class="tag-req">Yes — branch only</span></td>
+        </tr>
+        <tr>
+          <td><strong>Parish Coordinator</strong></td>
+          <td class="mono">Cognito JWT · parish-scoped</td>
+          <td>All branches in their parish. Parish leaderboard. Branch comparisons.</td>
+          <td><span class="tag-opt">None</span></td>
+          <td><span class="tag-req">Aggregated only</span></td>
+        </tr>
+        <tr>
+          <td><strong>JLS Leadership</strong></td>
+          <td class="mono">Cognito JWT · admin group</td>
+          <td>All parishes. Conversation queue. Intelligence dashboard. Approval workflow.</td>
+          <td><span class="tag-req">Approval tokens</span></td>
+          <td><span class="tag-req">Yes — full</span></td>
+        </tr>
+        <tr>
+          <td><strong>Foundation Admin</strong></td>
+          <td class="mono">Cognito JWT · admin group</td>
+          <td>Everything. Configuration. Override audit log.</td>
+          <td><span class="tag-req">Full — audited</span></td>
+          <td><span class="tag-req">Yes — full</span></td>
+        </tr>
+        <tr>
+          <td><strong>Guardian / Parent</strong></td>
+          <td class="mono">Cognito JWT · child-linked</td>
+          <td>Their child's reading history only. Read-only.</td>
+          <td><span class="tag-opt">None</span></td>
+          <td><span class="tag-req">Own child only</span></td>
+        </tr>
+        <tr>
+          <td><strong>Donor</strong></td>
+          <td class="mono">Donor Portal auth</td>
+          <td>Aggregate impact stats by parish. Donation history. Public ledger.</td>
+          <td><span class="tag-opt">None</span></td>
+          <td><span class="tag-opt">Never</span></td>
+        </tr>
+        <tr>
+          <td><strong>Public</strong></td>
+          <td class="mono">None required</td>
+          <td>Public ledger. Aggregate impact numbers. Honoree display (consent-gated).</td>
+          <td><span class="tag-opt">None</span></td>
+          <td><span class="tag-opt">Never</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="info-bar">
+      <div class="info-bar-left">ⓘ &nbsp; LIBRARIAN IDENTITY IS RESOLVED VIA COGNITO SUB → LIBRARIANS TABLE MAPPING. A JWT THAT DOESN'T MAP TO A REGISTERED LIBRARIAN RETURNS 403 BEFORE ANY DATA IS ACCESSED.</div>
+      <div class="info-bar-right">AUTH ARCHITECTURE →</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── RELIABILITY ─────────────────────────────────────── -->
+<section class="section section-alt" id="reliability">
+  <div class="container">
+    <span class="label label-terra">Sync Reliability · Offline-First Architecture</span>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; margin-bottom:48px;">
+      <div>
+        <h2>Sessions don't disappear when the internet does</h2>
+        <hr class="terra-rule">
+      </div>
+      <p class="hero-prose" style="margin-top:8px;">Jamaica's library branches vary significantly in connectivity quality. A system that requires a live internet connection for every event write would lose data every time a branch's connection drops during a session. The PWA is designed from the ground up to treat connectivity as optional — the librarian experience is identical whether the branch has internet or not.</p>
+    </div>
+
+    <!-- Evidence rows -->
+    <div class="evidence-row">
+      <div class="ev-arrow">→</div>
+      <div>
+        <div class="ev-title">IndexedDB local queue</div>
+        <div class="ev-desc">Every event — check-in, checkout, book log — is written to IndexedDB in the browser first. The API call is the secondary write. If the API call fails, the event stays in the queue. It is not lost.</div>
+      </div>
+    </div>
+    <div class="evidence-row">
+      <div class="ev-arrow">→</div>
+      <div>
+        <div class="ev-title">Service Worker background sync</div>
+        <div class="ev-desc">The Service Worker registers a background sync tag on every queued event. When connectivity is restored — even if the browser tab has been closed and reopened — the Service Worker wakes and flushes the queue to the API automatically. No librarian action required.</div>
+      </div>
+    </div>
+    <div class="evidence-row">
+      <div class="ev-arrow">→</div>
+      <div>
+        <div class="ev-title">Deduplication on sync</div>
+        <div class="ev-desc">If a sync attempt partially succeeds before the connection drops again, events carry stable client-generated IDs. The API applies a unique constraint at the database level — duplicate submissions are silently rejected, not double-written. The librarian never sees an error from this.</div>
+      </div>
+    </div>
+    <div class="evidence-row">
+      <div class="ev-arrow">→</div>
+      <div>
+        <div class="ev-title">Auto-checkout protection</div>
+        <div class="ev-desc">A child cannot have two active sessions simultaneously. The PostgreSQL unique partial index enforces one open session per child at the database level. If a session is never manually closed, an automated job closes it at end of day to prevent orphaned records from inflating session counts.</div>
+      </div>
+    </div>
+    <div class="evidence-row" style="border-bottom:none;">
+      <div class="ev-arrow">→</div>
+      <div>
+        <div class="ev-title">Offline UI state</div>
+        <div class="ev-desc">The PWA displays a clear indicator when operating in offline mode. Librarians can see their queued, unsynced events and their count. The queue count reaches zero only when all events are confirmed written to the API. This is visible confirmation that no data has been lost.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── OBSERVABILITY ───────────────────────────────────── -->
+<section class="section" id="observability">
+  <div class="container">
+    <span class="label">Observability · Pipeline Health Monitoring</span>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; margin-bottom:40px;">
+      <div>
+        <h2>Pipeline failures are visible before they reach reports</h2>
+        <hr class="terra-rule">
+      </div>
+      <p class="hero-prose" style="margin-top:8px;">Two Metabase dashboards — Branch Performance and Pipeline Health — provide continuous visibility into both program activity and data infrastructure health. Program leadership uses Branch Performance daily. Engineering uses Pipeline Health to catch failures before they affect downstream rankings or donor-facing reports.</p>
+    </div>
+
+    <div class="step-grid">
+      <div class="step-col">
+        <p class="step-intro">The monitoring philosophy: a silent failure is worse than a noisy one. Every layer of the pipeline surfaces its health state into a dashboard. Degradation is visible immediately.</p>
+      </div>
+      <div class="step-col">
+        <hr class="step-rule">
+        <span class="step-num">01</span>
+        <div class="step-heading">rpt_bronze_health_daily</div>
+        <p class="step-body">Counts expected vs. actual Bronze events by event type and day. A gap between expected and actual signals an outbox pipeline failure — relay worker stalled, SQS backlog, or Bronze Writer Lambda error. Surfaces in Metabase as a row-count trend with conditional colouring on shortfalls.</p>
+      </div>
+      <div class="step-col">
+        <hr class="step-rule">
+        <span class="step-num">02</span>
+        <div class="step-heading">rpt_silver_health_daily</div>
+        <p class="step-body">Compares Silver mart row counts against Bronze source counts. If transformation produces fewer rows than expected — due to a failed model, a broken join, or a new data type — the delta is visible before reports pull from Silver.</p>
+      </div>
+      <div class="step-col">
+        <hr class="step-rule">
+        <span class="step-num">03</span>
+        <div class="step-heading">dbt source freshness</div>
+        <p class="step-body">The dbt pipeline runs source freshness checks before any model executes. If the PostgreSQL source tables have not been updated within an expected window — indicating a possible API or sync failure — the job fails fast with a freshness alert rather than running models on stale data.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:40px;">
+      <div class="evidence-row">
+        <div class="ev-arrow">→</div>
+        <div>
+          <div class="ev-title">EC2 cron · daily 6AM Jamaica time · 100% success rate since launch</div>
+          <div class="ev-desc">dbt seed → dbt run → dbt test, with source freshness. If any step fails, subsequent steps are skipped. The failure is logged in to server and visible in the Pipeline Health dashboard within minutes of the run window.</div>
+        </div>
+      </div>
+      <div class="evidence-row" style="border-bottom:none;">
+        <div class="ev-arrow">→</div>
+        <div>
+          <div class="ev-title">Planned: automated alerting via SNS + SES</div>
+          <div class="ev-desc">The current monitoring surface is Metabase dashboards — humans must look. The next phase adds automated CloudWatch alarms on Lambda error rates and webhook notifications on job failure, which will trigger SES emails to the engineering contact without requiring anyone to open a dashboard.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PUBLIC API ──────────────────────────────────────── -->
+<section class="section section-alt" id="api">
+  <div class="container">
+    <span class="label label-terra">Public API · Aggregated Impact Data</span>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; margin-bottom:40px;">
+      <div>
+        <h2>What the public can query, and what they cannot</h2>
+        <hr class="terra-rule">
+      </div>
+      <p class="hero-prose" style="margin-top:8px;">The public API serves only aggregated, anonymized data. No child name, no guardian contact, no individual reading record is accessible via any public endpoint. Unauthenticated requests receive aggregate statistics only. This is enforced at the API Gateway level before Lambda is invoked — there is no application-level logic to misuse.</p>
+    </div>
+
+    <!-- API Endpoints -->
+    <div class="api-endpoint">
+      <div class="api-header">
+        <span class="api-method method-get">GET</span>
+        <span class="api-path">/public/impact</span>
+        <span class="api-desc">Program-wide aggregate statistics</span>
+      </div>
+      <div class="api-body">
+        <div class="api-param">
+          <span class="param-name">total_children</span>
+          <span class="param-type">integer</span>
+          <span class="param-desc">Total registered children across all branches</span>
+        </div>
+        <div class="api-param">
+          <span class="param-name">total_sessions</span>
+          <span class="param-type">integer</span>
+          <span class="param-desc">Cumulative library reading sessions logged</span>
+        </div>
+        <div class="api-param">
+          <span class="param-name">total_books_logged</span>
+          <span class="param-type">integer</span>
+          <span class="param-desc">Total book titles recorded across all sessions</span>
+        </div>
+        <div class="api-param">
+          <span class="param-name">parishes_active</span>
+          <span class="param-type">integer</span>
+          <span class="param-desc">Number of parishes with active participation this month</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="api-endpoint" style="margin-top:-1px;">
+      <div class="api-header">
+        <span class="api-method method-get">GET</span>
+        <span class="api-path">/public/impact/{parish}</span>
+        <span class="api-desc">Parish-level statistics</span>
+      </div>
+      <div class="api-body">
+        <div class="api-param">
+          <span class="param-name">parish</span>
+          <span class="param-type">string</span>
+          <span class="param-desc">Parish slug e.g. <code style="font-family:'JetBrains Mono',monospace;font-size:11px;">saint-james</code>, <code style="font-family:'JetBrains Mono',monospace;font-size:11px;">kingston</code></span>
+        </div>
+        <div class="api-param">
+          <span class="param-name">active_readers</span>
+          <span class="param-type">integer</span>
+          <span class="param-desc">Children with at least one session this month</span>
+        </div>
+        <div class="api-param">
+          <span class="param-name">sessions_this_month</span>
+          <span class="param-type">integer</span>
+          <span class="param-desc">Total sessions logged in the current month</span>
+        </div>
+        <div class="api-param">
+          <span class="param-name">top_genre</span>
+          <span class="param-type">string</span>
+          <span class="param-desc">Most frequently logged book genre this month</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="api-endpoint" style="margin-top:-1px;">
+      <div class="api-header">
+        <span class="api-method method-get">GET</span>
+        <span class="api-path">/public/honorees/{year}/{month}</span>
+        <span class="api-desc">Monthly honorees · consent-filtered</span>
+      </div>
+      <div class="api-body">
+        <div class="api-param">
+          <span class="param-name">display</span>
+          <span class="param-type">string</span>
+          <span class="param-desc">First initial + last name e.g. <code style="font-family:'JetBrains Mono',monospace;font-size:11px;">A. Thompson</code> — returned only if public recognition consent is on file</span>
+        </div>
+        <div class="api-param">
+          <span class="param-name">age_bracket</span>
+          <span class="param-type">string</span>
+          <span class="param-desc"><code style="font-family:'JetBrains Mono',monospace;font-size:11px;">primary</code> or <code style="font-family:'JetBrains Mono',monospace;font-size:11px;">secondary</code></span>
+        </div>
+        <div class="api-param">
+          <span class="param-name">parish</span>
+          <span class="param-type">string</span>
+          <span class="param-desc">Parish name</span>
+        </div>
+        <div class="api-param">
+          <span class="param-name">total_score</span>
+          <span class="param-type">decimal</span>
+          <span class="param-desc">Final weighted score out of 100</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-bar">
+      <div class="info-bar-left">ⓘ &nbsp; IF A CHILD'S GUARDIAN HAS NOT GIVEN PUBLIC RECOGNITION CONSENT, THAT CHILD'S RECORD IS REPLACED WITH { "display": "anonymous", "parish": "..." } IN API RESPONSES</div>
+      <div class="info-bar-right">CONSENT MODEL →</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── OPEN DATA ───────────────────────────────────────── -->
+<section class="section" id="exports">
+  <div class="container">
+    <span class="label">Open Data · Aggregated Exports</span>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; margin-bottom:40px;">
+      <div>
+        <h2>Researchers and journalists can verify the numbers</h2>
+        <hr class="terra-rule">
+      </div>
+      <p class="hero-prose" style="margin-top:8px;">Aggregate, anonymized data exports are published quarterly. Individual child records are never exported. The exports are designed for researchers studying reading behavior, journalists covering education in Jamaica, and institutional partners like JLS who need the data in machine-readable form for their own reporting.</p>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Export</th>
+          <th>Granularity</th>
+          <th>Frequency</th>
+          <th>Format</th>
+          <th>Contains PII</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Parish participation summary</strong></td>
+          <td>Parish · Month</td>
+          <td>Monthly</td>
+          <td class="mono">CSV · JSON</td>
+          <td><span class="tag-opt">No</span></td>
+        </tr>
+        <tr>
+          <td><strong>Branch activity totals</strong></td>
+          <td>Branch · Month</td>
+          <td>Monthly</td>
+          <td class="mono">CSV · JSON</td>
+          <td><span class="tag-opt">No</span></td>
+        </tr>
+        <tr>
+          <td><strong>Genre distribution</strong></td>
+          <td>Parish · Genre · Month</td>
+          <td>Quarterly</td>
+          <td class="mono">CSV</td>
+          <td><span class="tag-opt">No</span></td>
+        </tr>
+        <tr>
+          <td><strong>Score distribution</strong></td>
+          <td>Age bracket · Parish</td>
+          <td>Monthly</td>
+          <td class="mono">CSV</td>
+          <td><span class="tag-opt">No</span></td>
+        </tr>
+        <tr>
+          <td><strong>Honoree list</strong></td>
+          <td>Honoree · Month</td>
+          <td>Monthly</td>
+          <td class="mono">JSON</td>
+          <td><span class="tag-req">First initial + last name · Consent-gated</span></td>
+        </tr>
+        <tr>
+          <td><strong>Financial ledger</strong></td>
+          <td>Transaction level</td>
+          <td>Real-time</td>
+          <td class="mono">JSON · CSV</td>
+          <td><span class="tag-opt">Donor name or Anonymous</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ── METHODOLOGY REPO ────────────────────────────────── -->
+<section class="section section-alt" id="methodology">
+  <div class="container">
+    <span class="label label-terra">Open Source · Methodology Repository</span>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; margin-bottom:40px;">
+      <div>
+        <h2>The code behind the rankings is public</h2>
+        <hr class="terra-rule">
+        <p class="hero-prose" style="margin-top:0;">Credibility in any recognition program depends on the selection methodology being inspectable by people who care enough to look. JLF's dbt repository is public. The SQL that produces the scores and rankings is the same SQL that runs in production — there is no gap between what is documented and what executes.</p>
+      </div>
+      <div class="hero-prose">
+        <p>Anyone can read the fct_monthly_scores model, understand exactly how the four scoring factors are weighted and capped, and verify that the model matches the methodology described on this page. Anyone can read the fct_monthly_rankings model and verify the ROW_NUMBER() partitioning logic. Anyone can read the approval workflow documentation and understand the conditions under which a rank-1 candidate can be replaced.</p>
+        <p style="margin-top:16px;">This transparency is not aspirational. The dbt tests that run daily are the same constraints documented here. If the implementation ever diverges from the documentation, the tests will fail first.</p>
+      </div>
+    </div>
+
+    <div class="github-card">
+      <div class="github-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+        </svg>
+      </div>
+      <div>
+        <div class="github-title">github.com/phoeberanger/jlf-dbt</div>
+        <div class="github-desc">The complete dbt project: all staging, mart, reporting, and Gold models. Source definitions with freshness expectations. Schema YAML files with all 29 test definitions. Complete documentation of every model's purpose, inputs, and outputs. Readable by anyone — no GitHub account required.</div>
+        <a href="https://github.com/phoeberanger/jlf-dbt" class="github-link">View repository →</a>
+      </div>
+    </div>
+
+    <!-- What the repo contains -->
+    <div style="margin-top:40px;">
+      <span class="label">What the repository contains</span>
+
+      <div class="evidence-row">
+        <div class="ev-arrow">→</div>
+        <div>
+          <div class="ev-title">models/ — All dbt SQL transformations</div>
+          <div class="ev-desc">Staging, mart, reporting, and Gold models. Every model has a corresponding schema.yml file with column descriptions and test definitions. The scoring algorithm and ranking logic are fully readable SQL.</div>
+        </div>
+      </div>
+      <div class="evidence-row">
+        <div class="ev-arrow">→</div>
+        <div>
+          <div class="ev-title">sources.yml — Source freshness contracts</div>
+          <div class="ev-desc">Documents the expected freshness windows for each upstream source table. If PostgreSQL hasn't been updated within the defined window, the pipeline aborts before running models on stale data.</div>
+        </div>
+      </div>
+      <div class="evidence-row">
+        <div class="ev-arrow">→</div>
+        <div>
+          <div class="ev-title">seeds/ — Reference data</div>
+          <div class="ev-desc">Parish names, age bracket definitions, and scoring weight parameters. Stored as CSV seeds in version control — any change to scoring weights is recorded as a git commit with a timestamp and author.</div>
+        </div>
+      </div>
+      <div class="evidence-row" style="border-bottom:none;">
+        <div class="ev-arrow">→</div>
+        <div>
+          <div class="ev-title">METHODOLOGY.md — Plain language description</div>
+          <div class="ev-desc">A non-technical explanation of every scoring decision: why consistency is weighted at 40%, what the genre diversity cap prevents, how repeat-selection prevention works, and what conditions allow an algorithmic rank-1 to be overridden. Written for donors and program leadership, not just engineers.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ──────────────────────────────────────────── -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">Jamaica Literacy Foundation</div>
+      <p class="footer-tagline">An independent nonprofit partnering with Jamaica Library Service to transform reading into a pathway for recognition and opportunity.</p>
+      <div class="footer-meta">Jamaica · Est. 2026</div>
+    </div>
+    <div class="footer-col">
+      <span class="footer-col-head">Navigation</span>
+      <a href="ledger.html">Public Ledger</a>
+      <a href="parishes.html">Parishes</a>
+      <a href="impact.html">Impact</a>
+      <a href="transparency.html">Transparency</a>
+      <a href="safeguards.html">Safeguards</a>
+      <a href="eng-showcase.html">Technical Architecture</a>
+      <a href="history.html">History</a>
+      <a href="media.html">Media</a>
+
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Jamaica Literacy Foundation. All rights reserved.</span>
+    <span>Every dollar in. Every dollar out. Publicly recorded.</span>
+  </div>
+</footer>
+
+<script>
+  function toggleExpand(btn) {
+    const body = btn.nextElementSibling;
+    const icon = btn.querySelector('.expand-icon');
+    const isOpen = body.classList.contains('open');
+    body.classList.toggle('open', !isOpen);
+    icon.classList.toggle('open', !isOpen);
+  }
+
+  // Sticky page-nav active state on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.page-nav a');
+
+  function updateNav() {
+    let current = '';
+    sections.forEach(sec => {
+      if (window.scrollY >= sec.offsetTop - 130) current = sec.id;
+    });
+    navLinks.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  }
+
+  window.addEventListener('scroll', updateNav, { passive: true });
+  updateNav();
+</script>
+
+</body>
+</html>

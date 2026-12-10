@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jamaica Literacy Foundation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&family=JetBrains+Mono:wght@400;500&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+
+/* ─── HERO ────────────────────────────────────────────────── */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background-image: url('assets/hero-child.jpeg');
+  background-size: cover;
+  background-position: center 30%;
+}
+.hero-bg::after {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(to right,  rgba(29,58,40,0.92) 0%, rgba(29,58,40,0.72) 55%, rgba(29,58,40,0.35) 100%),
+    linear-gradient(to bottom, rgba(29,58,40,0.35) 0%, transparent 40%, rgba(29,58,40,0.65) 100%);
+}
+/* Decorative vertical line */
+.hero-vline {
+  position: absolute;
+  left: 8%;
+  top: 0; bottom: 0;
+  width: 1px;
+  background: rgba(255,255,255,0.1);
+  transform-origin: top;
+  animation: vline-grow 1.4s 0.5s cubic-bezier(0.22,1,0.36,1) both;
+}
+@keyframes vline-grow {
+  from { transform: scaleY(0); }
+  to   { transform: scaleY(1); }
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 0 64px;
+  max-width: 1080px;
+  width: 100%;
+  margin: 0 auto;
+  padding-bottom: 140px; /* room for stats bar */
+}
+.hero-eyebrow {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px; letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 28px; display: block;
+  animation: fade-up 0.6s 0.2s both;
+}
+.hero h1 {
+  color: white;
+  font-size: 72px;
+  line-height: 1.05;
+  max-width: 560px;
+  animation: fade-up 0.9s 0.4s cubic-bezier(0.22,1,0.36,1) both;
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--terra);
+}
+.hero-rule {
+  width: 40px; height: 2px;
+  background: var(--terra);
+  border: none;
+  margin: 36px 0;
+  transform-origin: left;
+  animation: rule-grow 0.8s 0.8s both;
+  display: block;
+}
+@keyframes rule-grow {
+  from { transform: scaleX(0); opacity: 0; }
+  to   { transform: scaleX(1); opacity: 1; }
+}
+.hero-sub {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px; line-height: 1.65; font-weight: 300;
+  color: rgba(255,255,255,0.75);
+  max-width: 420px;
+  margin-bottom: 44px;
+  animation: fade-up 0.8s 0.9s both;
+}
+.hero-actions {
+  display: flex; gap: 20px; align-items: center;
+  animation: fade-up 0.8s 1.1s both;
+}
+.btn-hero-solid {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--green);
+  background: white;
+  padding: 14px 28px;
+  text-decoration: none;
+  transition: opacity 200ms;
+}
+.btn-hero-solid:hover { opacity: 0.88; }
+.btn-hero-ghost {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px; font-weight: 500;
+  color: rgba(255,255,255,0.65);
+  text-decoration: none; letter-spacing: 0.04em;
+  display: inline-flex; align-items: center; gap: 6px;
+  transition: color 200ms;
+}
+.btn-hero-ghost:hover { color: white; }
+.btn-hero-ghost span { display: inline-block; transition: transform 200ms; }
+.btn-hero-ghost:hover span { transform: translateX(3px); }
+
+/* Stats bar — inside hero, pinned to bottom */
+.hero-stats {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  z-index: 2;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  animation: fade-up 0.8s 1.4s both;
+}
+.hero-stats-inner {
+  max-width: 1080px; margin: 0 auto;
+  padding: 0 64px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  divide-x: 1px solid rgba(255,255,255,0.1);
+}
+.hero-stat {
+  padding: 24px 0;
+  padding-right: 32px;
+  border-right: 1px solid rgba(255,255,255,0.1);
+}
+.hero-stat:last-child { border-right: none; }
+.hero-stat:first-child { padding-left: 0; }
+.hero-stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px; font-weight: 500;
+  color: white; line-height: 1; display: block;
+}
+.hero-stat-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px; letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  margin-top: 5px; display: block;
+}
+
+/* Scroll indicator */
+.hero-scroll {
+  position: absolute;
+  bottom: 120px; right: 48px;
+  z-index: 2;
+  display: flex; flex-direction: column;
+  align-items: center; gap: 12px;
+}
+.hero-scroll-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 9px; letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+  writing-mode: vertical-lr;
+}
+.hero-scroll-line {
+  width: 1px; height: 48px;
+  background: rgba(255,255,255,0.15);
+  overflow: hidden; position: relative;
+}
+.hero-scroll-line::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 40%;
+  background: rgba(255,255,255,0.55);
+  animation: scroll-drop 2s ease-in-out infinite;
+}
+@keyframes scroll-drop {
+  0%   { transform: translateY(0); }
+  100% { transform: translateY(250%); }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── WHY IT MATTERS ──────────────────────────────────────── */
+.matters-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 0;
+  border: 1px solid var(--border);
+  margin-top: 48px;
+}
+.matters-stat {
+  padding: 28px 28px 24px;
+  border-right: 1px solid var(--border);
+}
+.matters-stat:last-child { border-right: none; }
+.matters-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px; font-weight: 500;
+  color: var(--ink); line-height: 1;
+  display: block;
+}
+.matters-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px; color: var(--gray);
+  margin-top: 6px; display: block; line-height: 1.4;
+}
+.matters-link {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px; color: var(--terra);
+  text-decoration: none; display: block;
+  margin-top: 14px; letter-spacing: 0.02em;
+}
+.matters-link:hover { text-decoration: underline; }
+
+/* ─── RECENT ACTIVITY CARD ────────────────────────────────── */
+.activity-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  padding: 0;
+  overflow: hidden;
+}
+.activity-card-head {
+  background: var(--green);
+  padding: 14px 24px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: rgba(255,255,255,0.55);
+  display: flex; justify-content: space-between;
+  align-items: center;
+}
+.activity-card-head span:last-child { color: rgba(255,255,255,0.3); font-size: 9px; }
+.activity-row {
+  display: flex; justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--border);
+  font-family: 'DM Sans', sans-serif; font-size: 12px;
+}
+.activity-row:last-child { border-bottom: none; }
+.activity-row-label { color: var(--gray); font-size: 11px; }
+.activity-row-val { color: var(--ink); font-weight: 500; }
+.activity-row-val-terra { color: var(--terra); }
+
+/* ─── LEDGER SECTION ──────────────────────────────────────── */
+.ledger-section-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: start;
+}
+.ledger-status-card {
+  border: 1px solid var(--border);
+  background: var(--white);
+  overflow: hidden;
+}
+.ledger-status-head {
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.ledger-status-title {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--gray);
+}
+.ledger-row {
+  display: flex; justify-content: space-between;
+  padding: 11px 24px;
+  border-bottom: 1px solid var(--border);
+  font-family: 'DM Sans', sans-serif; font-size: 12px;
+}
+.ledger-row:last-child { border-bottom: none; }
+.ledger-row-key { color: var(--gray); font-size: 11.5px; }
+.ledger-row-val { color: var(--ink); font-weight: 500; font-size: 12px; }
+.ledger-row-val-terra {
+  color: var(--terra);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+}
+.last-updated {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10.5px; color: var(--gray);
+  margin-top: 20px;
+  letter-spacing: 0.02em;
+}
+
+/* ─── PROOF COLUMNS ───────────────────────────────────────── */
+.proof-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0;
+  border: 1px solid var(--border);
+  margin-top: 48px;
+  background: var(--white);
+}
+.proof-col {
+  padding: 36px 32px;
+  border-right: 1px solid var(--border);
+}
+.proof-col:last-child { border-right: none; }
+.proof-icon {
+  display: block;
+  margin-bottom: 16px;
+  color: var(--terra);
+  flex-shrink: 0;
+}
+.proof-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px; font-weight: 500; color: var(--ink);
+  margin-bottom: 12px;
+}
+.proof-body {
+  font-family: 'Source Serif 4', serif;
+  font-size: 13px; line-height: 1.7; color: var(--gray);
+  margin-bottom: 20px;
+}
+
+/* ─── PHOTO BREAK ─────────────────────────────────────────── */
+.photo-break {
+  height: 340px;
+  overflow: hidden;
+  position: relative;
+}
+.photo-break img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+  filter: brightness(0.82);
+}
+
+/* ─── HOW IT WORKS ────────────────────────────────────────── */
+.how-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 64px;
+  align-items: start;
+}
+.steps-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0;
+  border-top: 1px solid var(--border);
+  padding-top: 32px;
+  margin-top: 32px;
+}
+.step-col {
+  padding: 0 32px 0 0;
+  border-right: 1px solid var(--border);
+  margin-right: 32px;
+}
+.step-col:last-child {
+  border-right: none; padding-right: 0; margin-right: 0;
+}
+.step-num {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--terra);
+  margin-bottom: 16px; display: block;
+}
+.step-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px; font-weight: 500; color: var(--ink);
+  margin-bottom: 12px; line-height: 1.2;
+}
+.step-body {
+  font-family: 'Source Serif 4', serif;
+  font-size: 13px; line-height: 1.7; color: var(--gray);
+}
+
+/* ─── QUOTE BAND ──────────────────────────────────────────── */
+.quote-band {
+  background: var(--green);
+  padding: 96px 64px;
+  position: relative;
+  overflow: hidden;
+}
+.quote-band::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 47px,
+    rgba(255,255,255,0.04) 47px,
+    rgba(255,255,255,0.04) 48px
+  ),
+  repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 47px,
+    rgba(255,255,255,0.04) 47px,
+    rgba(255,255,255,0.04) 48px
+  );
+}
+.quote-inner {
+  position: relative;
+  max-width: 680px; margin: 0 auto;
+  text-align: center;
+}
+.quote-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px; font-style: italic;
+  color: white; line-height: 1.3;
+  font-weight: 400;
+}
+.quote-text em { color: var(--terra); }
+.quote-sub {
+  font-family: 'Source Serif 4', serif;
+  font-size: 14px; color: rgba(255,255,255,0.5);
+  margin-top: 28px; line-height: 1.65;
+}
+
+</style>
+</head>
+<body>
+
+<!-- ── NAV ───────────────────────────────────────────────────── -->
+<nav>
+  <div class="nav-left">
+    <a href="index.html" class="jlf-box">JLF</a>
+    <a href="index.html" class="nav-brand">Jamaica Literacy Foundation</a>
+  </div>
+  <ul class="nav-links">
+    <li><a href="ledger.html">Public Ledger</a></li>
+    <li><a href="parishes.html">Parishes</a></li>
+    <li><a href="impact.html">Impact</a></li>
+    <li><a href="transparency.html">Transparency</a></li>
+  </ul>
+  <a href="donate.html" class="nav-cta">Donate</a>
+</nav>
+
+<!-- ── HERO ──────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-vline"></div>
+
+  <div class="hero-content">
+    <span class="hero-eyebrow">Est. 2026 · Jamaica</span>
+    <h1>The Literacy<br><em>Foundation.</em></h1>
+    <hr class="hero-rule">
+    <p class="hero-sub">Building a future grounded in verifiable data and unwavering transparency.</p>
+    <div class="hero-actions">
+      <a href="#how-it-works" class="btn-hero-solid">How It Works</a>
+      <a href="ledger.html" class="btn-hero-ghost">View Public Records <span>→</span></a>
+    </div>
+  </div>
+
+  <!-- Stats bar pinned to bottom of hero -->
+  <div class="hero-stats">
+    <div class="hero-stats-inner">
+      <div class="hero-stat">
+        <span class="hero-stat-num">14</span>
+        <span class="hero-stat-label">Active Parishes</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num" id="stat-children">—</span>
+        <span class="hero-stat-label">Children Enrolled</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num" id="stat-sessions">—</span>
+        <span class="hero-stat-label">Reading Sessions Logged</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">100%</span>
+        <span class="hero-stat-label">Publicly Tracked</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="hero-scroll">
+    <span class="hero-scroll-label">Scroll</span>
+    <div class="hero-scroll-line"></div>
+  </div>
+</section>
+
+
+<!-- ── WHY IT MATTERS ─────────────────────────────────────────── -->
+<section class="section">
+  <div class="container">
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start;">
+
+      <div>
+        <span class="label">What's happening now</span>
+        <h2>A real-time snapshot of reading activity and resource allocation across Jamaica's parishes.</h2>
+        <hr class="terra-rule">
+        <p class="prose" style="margin-top:0;">
+          Every number here is drawn from the operational database. Librarians log sessions in real time.
+          The data is never rounded, never estimated.
+        </p>
+      </div>
+
+      <div>
+        <div class="activity-card">
+          <div class="activity-card-head">
+            <span>Programme Activity</span>
+            <span id="activity-timestamp">—</span>
+          </div>
+
+          <div class="activity-row">
+            <span class="activity-row-label">Enrolled children</span>
+            <span class="activity-row-val" id="card-children">—</span>
+          </div>
+
+          <div class="activity-row">
+            <span class="activity-row-label">Libraries participating</span>
+            <span class="activity-row-val" id="card-libraries">—</span>
+          </div>
+
+          <div class="activity-row">
+            <span class="activity-row-label">Children recognized this month</span>
+            <span class="activity-row-val" id="card-honorees">—</span>
+          </div>
+
+          <div class="activity-row" style="border-bottom:none;">
+            <span class="activity-row-label">Scholarships to be awarded this cycle</span>
+            <span class="activity-row-val activity-row-val-terra" id="card-scholarships">—</span>
+          </div>
+        </div>
+        <hr class="terra-rule" style="margin-top:20px;">
+        <a href="donate.html" class="link-arrow">Add a scholarship →</a>
+
+      </div>
+
+    </div>
+  </div>
+</section>    
+
+</section>
+
+<!-- ── LEDGER SECTION ─────────────────────────────────────────── -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="ledger-section-inner">
+      <div>
+        <span class="label label-terra">Verification &amp; Transparency</span>
+        <h2>Every dollar in.<br>Every dollar out.<br>Publicly recorded.</h2>
+        <hr class="terra-rule">
+        <p class="prose" style="margin-top:0; margin-bottom:24px;">JLF maintains a complete public record of all donations, scholarship disbursements, and operational expenditures. Any transaction can be independently verified at any time.</p>
+        <a href="ledger.html" class="btn-outline-green">View the Public Ledger →</a>
+        <p class="last-updated" id="ledger-last-updated">Last verified: checking…</p>
+      </div>
+      <div>
+        <div class="ledger-status-card">
+          <div class="ledger-status-head">
+            <span class="ledger-status-title">Programme Status</span>
+            <span class="pill-active">Active</span>
+          </div>
+          <div class="ledger-row">
+            <span class="ledger-row-key">Program Cycle</span>
+            <span class="ledger-row-val">2025–2026</span>
+          </div>
+          <div class="ledger-row">
+            <span class="ledger-row-key">Registrations Status</span>
+            <span class="ledger-row-val">● Active</span>
+          </div>
+          <div class="ledger-row">
+            <span class="ledger-row-key">Last Data Refresh</span>
+            <span class="ledger-row-val" id="ledger-refresh">Daily at 6:00 AM Jamaica time</span>
+          </div>
+          <div class="ledger-row">
+            <span class="ledger-row-key">Parishes Active</span>
+            <span class="ledger-row-val">—</span>
+          </div>
+          <div class="ledger-row" style="border-bottom:none;">
+            <span class="ledger-row-key">Data Integrity</span>
+            <span class="ledger-row-val-terra ledger-row-val">Immutable Bronze layer · Object Lock</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── PROOF CARDS ─────────────────────────────────────────────── -->
+<section class="section">
+  <div class="container">
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:24px;">
+      <div class="card">
+        <svg class="proof-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/>
+        </svg>
+        <div class="proof-title">Instant Proof</div>
+        <p class="proof-body">Donation receipt with timestamp, persistent reference ID, and posting confirmation.</p>
+        <a href="donate.html" class="link-arrow">View sample receipt →</a>
+      </div>
+      <div class="card">
+        <svg class="proof-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+        </svg>
+        <div class="proof-title">Parish-Level Proof</div>
+        <p class="proof-body">Programme activity can be viewed by parish through recognised readers, scholarship allocations, and ledger entries associated with each parish.</p>
+        <a href="parishes.html" class="link-arrow">View parish activity →</a>
+      </div>
+      <div class="card">
+        <svg class="proof-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+        </svg>
+        <div class="proof-title">Institutional Proof</div>
+        <p class="proof-body">Governance records show how programme and financial records are maintained over time, including reconciliation references, correction history, and system status indicators.</p>
+        <a href="transparency.html" class="link-arrow">View transparency →</a>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="photo-break">
+  <img src="assets/curved-library.avif" alt="Library shelves">
+</div>
+
+<!-- ── HOW IT WORKS ───────────────────────────────────────────── -->
+<section class="section" id="how-it-works">
+  <div class="container">
+    <div class="how-grid">
+      <div>
+        <span class="label">How It Works</span>
+        <h2 style="font-style:italic;">"Recognising young readers, funding scholarships, and strengthening the libraries that serve their communities."</h2>
+        <hr class="terra-rule">
+        <p class="prose" style="margin-top:0;">The Jamaica Literacy Foundation operates a measurable system that recognises reading, supports young learners, and strengthens the libraries that serve their communities.</p>
+      </div>
+      <div>
+        <div class="steps-grid">
+          <div class="step-col">
+            <span class="step-num">Step 01</span>
+            <div class="step-title">Children read consistently.</div>
+            <p class="step-body">Librarians log each child's activity — books, visits, time spent. The system tracks consistency not just volume. A child who visits twice a week for months outranks one who reads twenty books in a single week.</p>
+          </div>
+          <div class="step-col">
+            <span class="step-num">Step 02</span>
+            <div class="step-title">Top readers are recognised.</div>
+            <p class="step-body">Each month, the most consistent readers from each parish are identified through a weighted formula: 40% consistency, 30% volume, 20% genre diversity, 10% completeness. These children earn conversations with Jamaica Library Service leadership.</p>
+          </div>
+          <div class="step-col">
+            <span class="step-num">Step 03</span>
+            <div class="step-title">Scholarships and libraries benefit.</div>
+            <p class="step-body">At cycle year's end, top readers receive scholarships funded by donors with parish ties. The money goes directly to families. Additional funding helps participating libraries improve their spaces and remain vibrant and modern hubs of learning.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── QUOTE BAND ─────────────────────────────────────────────── -->
+<section class="quote-band">
+  <div class="quote-inner">
+    <span class="label label-white" style="margin-bottom:32px; display:block;">From the Programme</span>
+    <p class="quote-text">"You can verify this is real — <em>immediately, and anytime later.</em>"</p>
+    <p class="quote-sub">JLF is a scrutiny-ready national institution: a calm, procedural, dignity-first programme designed to be checked at 11pm from Toronto and still hold up.</p>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">Jamaica Literacy Foundation</div>
+      <p class="footer-tagline">An independent nonprofit partnering with Jamaica Library Service to transform reading into a pathway for recognition and opportunity.</p>
+      <div class="footer-meta">Jamaica · Est. 2026</div>
+    </div>
+    <div class="footer-col">
+      <span class="footer-col-head">Navigation</span>
+      <a href="ledger.html">Public Ledger</a>
+      <a href="parishes.html">Parishes</a>
+      <a href="impact.html">Impact</a>
+      <a href="transparency.html">Transparency</a>
+      <a href="safeguards.html">Safeguards</a>
+      <a href="eng-showcase.html">Technical Architecture</a>
+      <a href="history.html">History</a>
+      <a href="media.html">Media</a>
+
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Jamaica Literacy Foundation. All rights reserved.</span>
+    <span>Every dollar in. Every dollar out. Publicly recorded.</span>
+  </div>
+</footer>
+
+<style>
+/* btn-outline-green only needed on homepage */
+.btn-outline-green {
+  display: inline-block;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--green);
+  border: 1px solid rgba(29,58,40,0.35);
+  padding: 11px 24px;
+  text-decoration: none;
+  transition: background 150ms;
+}
+.btn-outline-green:hover { background: rgba(29,58,40,0.05); }
+</style>
+
+<script>
+const API = 'https://wszkv1szd4.execute-api.us-east-1.amazonaws.com';
+
+async function loadStats() {
+  try {
+    const res = await fetch(`${API}/public/stats`);
+    if (!res.ok) return;
+    const d = await res.json();
+
+    const fmt = n => n != null ? Number(n).toLocaleString() : '—';
+
+    // hero stats bar
+    document.getElementById('stat-children').textContent    = fmt(d.total_children);
+    document.getElementById('stat-sessions').textContent    = fmt(d.total_sessions);
+
+    // activity card
+    document.getElementById('card-children').textContent    = fmt(d.total_children);
+    document.getElementById('card-libraries').textContent   = fmt(d.total_libraries);
+    document.getElementById('card-scholarships').textContent = fmt(d.scholarships_awarded ?? 0);
+    document.getElementById('card-honorees').textContent    = fmt(d.honorees_this_month);
+
+    // stat row
+    document.getElementById('ms-children').textContent     = fmt(d.total_children);
+    document.getElementById('ms-libraries').textContent    = fmt(d.total_libraries);
+    document.getElementById('ms-scholarships').textContent = fmt(d.scholarships_awarded ?? 0);
+    document.getElementById('ms-honorees').textContent     = fmt(d.honorees_this_month);
+
+    // timestamp
+    if (d.last_updated) {
+      const dt = new Date(d.last_updated);
+      document.getElementById('activity-timestamp').textContent =
+        dt.toLocaleDateString('en-JM', { year:'numeric', month:'short', day:'numeric' });
+      document.getElementById('ledger-last-updated').textContent =
+        'Last verified: ' + dt.toLocaleDateString('en-JM', { year:'numeric', month:'long', day:'numeric' });
+    }
+  } catch(e) {
+    // fail silently — dashes remain
+  }
+}
+
+loadStats();
+</script>
+</body>
+</html>
