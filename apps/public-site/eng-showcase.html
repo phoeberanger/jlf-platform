@@ -708,24 +708,24 @@
     <!-- Metrics: verifiable facts, dated -->
     <div class="metrics-grid">
       <div class="metric-cell">
-        <div class="metric-val">57</div>
-        <div class="metric-label">Checks on every push</div>
-        <div class="metric-sub">Every model and test, run by GitHub Actions on synthetic data (December 2026)</div>
-      </div>
-      <div class="metric-cell">
-        <div class="metric-val">2</div>
-        <div class="metric-label">Engines, one codebase</div>
-        <div class="metric-sub">Athena in production, DuckDB locally and in CI, with results proven identical</div>
-      </div>
-      <div class="metric-cell">
-        <div class="metric-val">5</div>
-        <div class="metric-label">Selection faults fixed</div>
-        <div class="metric-sub">Found in a self-audit, each now guarded by a test that fails if it returns</div>
-      </div>
-      <div class="metric-cell">
         <div class="metric-val">0</div>
-        <div class="metric-label">Credentials in CI</div>
-        <div class="metric-sub">The test pipeline needs no AWS account and holds no keys</div>
+        <div class="metric-label">Events lost to a failed write, by design</div>
+        <div class="metric-sub">The outbox commits each event in the same transaction as its record; SQS retries and a dead-letter queue deliver it</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-val">7</div>
+        <div class="metric-label">Years every event is kept</div>
+        <div class="metric-sub">S3 Object Lock in Governance mode: tamper-proof, yet erasable when a guardian asks</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-val">1</div>
+        <div class="metric-label">Human approval before any honouree</div>
+        <div class="metric-sub">Step Functions waits up to seven days; with no decision, nothing is published</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-val">44</div>
+        <div class="metric-label">Data tests on every push</div>
+        <div class="metric-sub">Golden tests plant known cases in synthetic data and check the exact outcome</div>
       </div>
     </div>
   </div>
